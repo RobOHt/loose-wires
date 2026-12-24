@@ -136,6 +136,8 @@ export function Checker() {
   );
 }
 
+const many = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+
 /** Sets JSON, calls and file names apart from the words around them. */
 function withCode(text: string) {
   return text.split(/(\{ .* \}|getNodes\("[^"]+"\)|fetch\("[^"]+"\)|"(?:proj|app|agent|flow|team|template)-[^"]*"|"@[^"]*"|\b[\w./-]+\.(?:json|tsx|ts)\b)/).map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part));
@@ -150,7 +152,7 @@ function Result({ report, lit, onLit }: { report: Report; lit: Finding | null; o
       <p className={`verdict ${loose.length ? "bad" : "good"}`}>
         {loose.length ? `${loose.length} loose ${loose.length === 1 ? "wire" : "wires"}` : "Everything is connected"}
         <small>
-          {projects.length} {projects.length === 1 ? "list" : "lists"}, {items.filter((item) => item.kind === "agent").length} helper, {items.filter((item) => item.kind === "automation").length} automation, {apps.length} app
+          {[many(projects.length, "list"), many(items.filter((item) => item.kind === "agent").length, "helper"), many(items.filter((item) => item.kind === "automation").length, "automation"), many(apps.length, "app")].join(", ")}
           {look > 0 && `, ${look} more to look at`}
         </small>
       </p>

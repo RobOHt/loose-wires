@@ -57,7 +57,7 @@ async function walk(page: Page, name: string, phone: boolean) {
   await page.getByRole("button", { name: "Scaffold kit, patched template" }).click();
   ok(`${name}: the patched sample is connected`, await settle(/Everything is connected/));
   await page.getByRole("button", { name: "The template's own example" }).click();
-  ok(`${name}: the template's example has two loose wires`, await settle(/2 loose wires/));
+  ok(`${name}: the template's example has two loose wires`, (await settle(/2 loose wires/)) && /2 lists, 2 helpers, 2 automations, 1 app/.test(await verdict()), await verdict());
 
   await page.locator('input[type="file"]').setInputFiles(kit);
   ok(`${name}: a .tsk file is read, and the misspelled column is found`, (await settle(/1 loose wire/)) && /"Nett"/.test(await page.locator(".findings").innerText()));

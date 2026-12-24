@@ -27,7 +27,7 @@ A check for Taskade App Kits, a trial with ten customers, and two patches.
 
 ## The patches
 
-- [`patches/app-kit-template.patch`](patches/app-kit-template.patch) goes on `main` (`3e120a0`) with pull request #7 (`d41c297`) merged. It fixes the app's id and the order of the ids, adds the missing instructions and an example app that reads a list, and makes `npm run build` say what to write instead. The template's 52 checks pass, and there are 19 new ones.
+- [`patches/app-kit-template.patch`](patches/app-kit-template.patch) goes on `main` with pull request #7 (`d41c297`) merged. The trial used `main` at `3e120a0`, and the patch and its tests also pass on `855667a` from later that day. It fixes the app's id and the order of the ids, adds the missing instructions and an example app that reads a list, and makes `npm run build` say what to write instead. The template's 52 checks pass, and there are 19 new ones.
 - [`patches/mcp-v2-generator.patch`](patches/mcp-v2-generator.patch) goes on [taskade/mcp](https://github.com/taskade/mcp) `07eb164`. The v2 generator fails for 7 of the 62 actions in its own spec, `getProject` and `listProjects` among them, because one pattern takes `Project/properties/icon` for a schema name. With the patch all 62 generate, the 186 tests pass with 63 new ones, and the file it generates today does not change.
 
 ## Check your own kit
