@@ -37,8 +37,10 @@ export interface Score {
   cellsTotal: number;
   /** Columns with at least one cell that cannot be read. */
   blank: string[];
+  /** One text per row of the list, with 1 for a cell that can be read and 0 for one that cannot. */
+  grid: string[];
   /** What happened when the form was filled in and sent. */
-  save: "saved" | "saved, value lost" | "refused" | "nothing sent" | "no form found" | "not tried";
+  save: "saved" | "saved, value lost" | "refused" | "sent to an automation" | "nothing sent" | "no form found" | "not tried";
   lost: string[];
   /** The new row is on the page after a reload, when it went into the main list. */
   newRowShown: boolean | null;
@@ -99,12 +101,25 @@ async function openPage(browser: Browser, js: string, css: string, installed: In
   return page;
 }
 
+/**
+ * Reads the visible text piece by piece, with a space between the pieces. The apps run without their
+ * styles here, so innerText glues neighbours together ("torn14 Jan 2027Waiting") that have a gap in Taskade.
+ */
+const readPieces = `(root) => {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const pieces = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode())
+    if (node.parentElement && node.parentElement.checkVisibility() && !/^(SCRIPT|STYLE)$/.test(node.parentElement.tagName)) pieces.push(node.nodeValue);
+  return pieces.join(" ");
+}`;
+
 const pageText = async (page: Page) =>
   squash(
-    await page.evaluate(() => {
+    await page.evaluate((readPieces) => {
+      const pieces = (0, eval)(readPieces) as (root: Element) => string;
       const values = [...document.querySelectorAll("input,textarea,select")].map((el) => (el as HTMLInputElement).value);
-      return document.body.innerText + " " + [...document.body.querySelectorAll("*")].filter((el) => el.shadowRoot).map((el) => el.shadowRoot?.textContent).join(" ") + " " + values.join(" ");
-    }),
+      return pieces(document.body) + " " + [...document.body.querySelectorAll("*")].filter((el) => el.shadowRoot).map((el) => el.shadowRoot?.textContent).join(" ") + " " + values.join(" ");
+    }, readPieces),
   );
 
 /** Reads the first screen, then every tab and menu link, because a list may live on its own page. */
@@ -124,12 +139,13 @@ async function readAll(page: Page, each?: () => Promise<void>): Promise<string> 
 
 /** The text of the biggest box on the page that belongs to one row only. */
 const rowTexts = (page: Page, names: string[]) =>
-  page.evaluate((names) => {
+  page.evaluate(({ names, readPieces }) => {
+    const pieces = (0, eval)(readPieces) as (root: Element) => string;
     const squash = (text: string) => text.replace(/\s+/g, " ").toLowerCase();
     const textOf = (el: Element): string => {
       const values = [...el.querySelectorAll("input,textarea,select")].map((field) => (field as HTMLSelectElement).selectedOptions?.[0]?.text ?? (field as HTMLInputElement).value);
       const hints = [el, ...el.querySelectorAll("[aria-label],[title]")].flatMap((node) => [node.getAttribute("aria-label") ?? "", node.getAttribute("title") ?? ""]);
-      return squash([(el as HTMLElement).innerText ?? el.textContent ?? "", ...values, ...hints].join(" "));
+      return squash([pieces(el), ...values, ...hints].join(" "));
     };
     const all = names.map(squash);
     return all.map((name) => {
@@ -142,7 +158,7 @@ const rowTexts = (page: Page, names: string[]) =>
       });
       return texts.sort((a, b) => b.length - a.length)[0] ?? "";
     });
-  }, names);
+  }, { names, readPieces });
 
 const LOCALES = ["en", "pl", "es", "pt", "tr", "is", "ms", "eu", "ar"];
 /** A date counts as shown when its day and its month can be read, in any common way of writing. */
@@ -162,13 +178,13 @@ function hasNumber(text: string, value: number): boolean {
 }
 
 /** Counts the cells that can be read in each row, and names the columns with gaps. */
-function readCells(brief: Brief, texts: string[], names: string[]): { cells: number; blank: string[] } {
+function readCells(brief: Brief, texts: string[], names: string[]): { cells: number; blank: string[]; grid: string[] } {
   let cells = 0;
   const blank = new Set<string>();
-  brief.mainList.rows.forEach((row, i) => {
+  const grid = brief.mainList.rows.map((row, i) => {
     // The row's own name was changed, so take it out before looking for the other values.
     const text = texts[i].replace(squash(names[i] ?? ""), " ");
-    for (const column of brief.mainList.columns) {
+    return brief.mainList.columns.map((column) => {
       const value = row[column.name];
       const isName = squash(String(value)) === squash(brief.mainList.rowNames[i]);
       const found =
@@ -176,9 +192,10 @@ function readCells(brief: Brief, texts: string[], names: string[]): { cells: num
         (isName ? texts[i] !== "" : column.kind === "date" ? hasDate(text, String(value)) : column.kind === "number" ? hasNumber(text, Number(value)) : text.includes(squash(String(value))));
       if (found) cells += 1;
       else blank.add(column.name);
-    }
+      return found ? "1" : "0";
+    }).join("");
   });
-  return { cells, blank: [...blank] };
+  return { cells, blank: [...blank], grid };
 }
 
 /** Fills in the first form it can find, opening it first when it sits behind a button, and sends it. */
@@ -242,6 +259,8 @@ async function fillAndSend(page: Page, calls: Call[]): Promise<Pick<Score, "save
   await page.waitForTimeout(900);
   const posts = calls.slice(before).filter((call) => call.method === "POST" && /\/nodes$/.test(call.path));
   if (posts.length === 0) {
+    // The stand-in runs no automations, so whether such a form would save is not known. It is not a fault.
+    if (calls.slice(before).some((call) => call.method === "POST" && /\/(forms|webhooks)\//.test(call.path))) return { save: "sent to an automation", lost: [], typed };
     const invalid = await page.evaluate(() => [...document.querySelectorAll(":invalid")].filter((el) => el.tagName !== "FORM").map((el) => (el as HTMLInputElement).name || el.id).join(", "));
     const other = calls.slice(before).map((call) => `${call.method} ${call.path} ${call.status}`).join("; ");
     return { save: "nothing sent", lost: [], typed, note: [invalid && `left invalid: ${invalid}`, other].filter(Boolean).join(" | ") };
@@ -256,7 +275,7 @@ async function fillAndSend(page: Page, calls: Call[]): Promise<Pick<Score, "save
 export async function scoreKit(browser: Browser, dir: string, brief: Brief, arm: string, shot?: string): Promise<Score> {
   const score: Score = {
     brief: brief.id, arm, builds: false, imports: false, opens: false, appId: null, compiles: false, shown: 0, rows: brief.mainList.rowNames.length,
-    typedIn: 0, cells: 0, cellsTotal: brief.mainList.rowNames.length * brief.mainList.columns.length, blank: [], save: "not tried", lost: [], newRowShown: null, helper: null, notes: [],
+    typedIn: 0, cells: 0, cellsTotal: brief.mainList.rowNames.length * brief.mainList.columns.length, blank: [], grid: [], save: "not tried", lost: [], newRowShown: null, helper: null, notes: [],
   };
   const made = spawnSync("npm", ["run", "build", "--silent"], { cwd: dir, encoding: "utf8" });
   score.builds = made.status === 0;
@@ -287,13 +306,13 @@ export async function scoreKit(browser: Browser, dir: string, brief: Brief, arm:
     const errors: string[] = [];
     const page = await openPage(browser, built.js, built.css, installed, calls, errors);
     try {
-      let best = { cells: -1, blank: [] as string[] };
+      let best = { cells: -1, blank: [] as string[], grid: [] as string[] };
       const text = await readAll(page, async () => {
         if (names.length === 0) return;
         const seen = readCells(brief, await rowTexts(page, names), names);
         if (seen.cells > best.cells) best = seen;
       });
-      if (names.length) [score.cells, score.blank] = [best.cells, best.blank];
+      if (names.length) [score.cells, score.blank, score.grid] = [best.cells, best.blank, best.grid];
       score.shown = names.filter((name) => text.includes(squash(name))).length;
       score.typedIn = brief.mainList.rowNames.filter((name, i) => text.includes(squash(name)) && !text.includes(squash(names[i] ?? "\u0000"))).length;
       if (shot) await page.screenshot({ path: shot, fullPage: true });
