@@ -1,0 +1,29 @@
+{
+  "version": "2",
+  "flowTitle": "Broken tools go to Being Fixed",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Condition changes to Broken",
+    "valid": false,
+    "settings": {
+      "pieceName": "@taskade/piece-taskade",
+      "triggerName": "task.custom_attribute_updated",
+      "input": { "projectId": "proj-tool-shelf", "fieldId": "@condition" }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Set Status to Being Fixed",
+      "valid": false,
+      "settings": {
+        "pieceName": "@taskade/piece-taskade",
+        "actionName": "updateCustomFields",
+        "input": { "projectId": "proj-tool-shelf", "fields": { "@status": "being-fixed" } }
+      }
+    }
+  ],
+  "variables": {
+    "proj-tool-shelf": { "id": "proj-tool-shelf", "rank": "a0", "type": "string", "format": "taskade-project-id" }
+  }
+}

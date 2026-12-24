@@ -1,0 +1,13 @@
+{
+  "formatVersion": "1.0",
+  "name": "Routes Up Now",
+  "version": "1.0.0",
+  "author": "Iker",
+  "description": "The routes on the wall of a climbing gym in Bilbao, loose hold reports with an email to the setters, and a route helper.",
+  "tags": [
+    "climbing",
+    "routes"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

@@ -1,0 +1,283 @@
+{
+  "type": "root",
+  "fields": {
+    "@grade": {
+      "type": "string",
+      "displayName": "Grade"
+    },
+    "@seton": {
+      "type": "DateTime",
+      "title": "Set on"
+    },
+    "@status": {
+      "type": "Select",
+      "displayName": "Status",
+      "options": {
+        "open": {
+          "id": "open",
+          "name": "Open",
+          "color": "#22c55e",
+          "rank": "0"
+        },
+        "check": {
+          "id": "check",
+          "name": "Check needed",
+          "color": "#f59e0b",
+          "rank": "1"
+        },
+        "down": {
+          "id": "down",
+          "name": "Coming down",
+          "color": "#ef4444",
+          "rank": "2"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "routes-heading",
+      "text": {
+        "ops": [
+          {
+            "insert": "Routes Up Now"
+          },
+          {
+            "insert": "\n"
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": [
+        {
+          "type": "text",
+          "id": "route-1",
+          "text": {
+            "ops": [
+              {
+                "insert": "Abuela Con Prisa"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "5c",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-30"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "open"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "route-2",
+          "text": {
+            "ops": [
+              {
+                "insert": "Pulpo Eléctrico"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "6b",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-21"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "open"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "route-3",
+          "text": {
+            "ops": [
+              {
+                "insert": "The Quiet Dentist"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "7a",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-14"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "check"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "route-4",
+          "text": {
+            "ops": [
+              {
+                "insert": "Sopa Fría"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "6b",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-10-05"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "down"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "route-5",
+          "text": {
+            "ops": [
+              {
+                "insert": "Lunes Otra Vez"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "6a+",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-21"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "open"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "route-6",
+          "text": {
+            "ops": [
+              {
+                "insert": "No Mires Abajo"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "7b",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-16"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "open"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "route-7",
+          "text": {
+            "ops": [
+              {
+                "insert": "Tres Tornillos"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "6c",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-23"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "check"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "route-8",
+          "text": {
+            "ops": [
+              {
+                "insert": "Moscas Y Miel"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@grade": "5a",
+            "@seton": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-02"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "open"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": "2",
+  "flowTitle": "Ready for a home: email the photographer",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Status changes (set: only when it becomes Ready for a home)",
+    "valid": false,
+    "settings": {
+      "pieceName": "@taskade/piece-taskade",
+      "triggerName": "task.custom_attribute_updated",
+      "input": {
+        "projectId": "proj-foster-cats",
+        "fieldId": "@status"
+      }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Email the photographer (add the cat and foster home to the message)",
+      "valid": false,
+      "settings": {
+        "pieceName": "@taskade/piece-gmail",
+        "actionName": "sendEmail",
+        "input": {
+          "to": "photos@example.com",
+          "subject": "A foster cat is ready for a home",
+          "bodyText": "Hello,\n\nA cat is ready for a home. Could you come and take photos?\n\nCat: [insert the cat]\nFoster home: [insert the foster home]\n\nThank you!"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "root",
+  "fields": {
+    "@phone": {
+      "type": "string",
+      "displayName": "Phone"
+    },
+    "@cat": {
+      "type": "string",
+      "displayName": "Cat"
+    },
+    "@pets": {
+      "type": "Select",
+      "displayName": "Other pets",
+      "options": {
+        "yes": {
+          "id": "yes",
+          "name": "Yes",
+          "color": "#0ea5e9",
+          "rank": "0"
+        },
+        "no": {
+          "id": "no",
+          "name": "No",
+          "color": "#94a3b8",
+          "rank": "1"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "adoption-requests-root",
+      "text": {
+        "ops": [
+          {
+            "insert": "Adoption Requests"
+          },
+          {
+            "insert": "\n"
+          }
+        ]
+      },
+      "children": [],
+      "format": {
+        "node": "h1",
+        "children": null
+      }
+    }
+  ]
+}

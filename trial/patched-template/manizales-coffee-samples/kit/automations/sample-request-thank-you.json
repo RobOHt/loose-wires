@@ -1,0 +1,34 @@
+{
+  "version": "2",
+  "flowTitle": "Sample Request Thank You",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Task Added to Sample Requests",
+    "valid": false,
+    "settings": {
+      "pieceName": "@taskade/piece-taskade",
+      "triggerName": "task.added",
+      "input": {
+        "projectId": "proj-sample-requests"
+      }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Send thank-you email (Gmail)",
+      "valid": false,
+      "settings": {
+        "pieceName": "@taskade/piece-gmail",
+        "actionName": "sendEmail",
+        "input": {
+          "to": [
+            "{{trigger.Email}}"
+          ],
+          "subject": "Thank you for your sample request: {{trigger.Lot}}",
+          "bodyText": "Thank you for asking for a sample of our lot {{trigger.Lot}}. We received your request.\n\nWith gratitude from Manizales"
+        }
+      }
+    }
+  ]
+}

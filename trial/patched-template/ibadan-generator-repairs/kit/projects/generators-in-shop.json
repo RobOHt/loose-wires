@@ -1,0 +1,318 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@kva": {
+        "type": "number",
+        "displayName": "kva"
+      },
+      "@fault": {
+        "type": "string",
+        "displayName": "fault"
+      },
+      "@balance": {
+        "type": "number",
+        "displayName": "balance"
+      },
+      "@promised": {
+        "type": "DateTime",
+        "title": "promised date"
+      },
+      "@status": {
+        "type": "Select",
+        "displayName": "status",
+        "options": {
+          "came": {
+            "id": "came",
+            "name": "just came in",
+            "color": "#94a3b8",
+            "rank": "0"
+          },
+          "parts": {
+            "id": "parts",
+            "name": "waiting for parts",
+            "color": "#f59e0b",
+            "rank": "1"
+          },
+          "bench": {
+            "id": "bench",
+            "name": "on the bench",
+            "color": "#0ea5e9",
+            "rank": "2"
+          },
+          "ready": {
+            "id": "ready",
+            "name": "ready",
+            "color": "#22c55e",
+            "rank": "3"
+          },
+          "collected": {
+            "id": "collected",
+            "name": "collected",
+            "color": "#64748b",
+            "rank": "4"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "root-generators",
+        "text": {
+          "ops": [
+            {
+              "insert": "generators in shop"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "format": {
+          "node": "h1",
+          "children": null
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "gen-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "mama tolani bakery"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@kva": 10,
+              "@fault": "not charging",
+              "@balance": 15000,
+              "@promised": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-19"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "bench"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "gen-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "alhaja risikat cold room"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@kva": 20,
+              "@fault": "oil leak",
+              "@balance": 42000,
+              "@promised": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-22"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "parts"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "gen-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "engr kolade bashorun"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@kva": 3.5,
+              "@fault": "hard to start",
+              "@balance": 0,
+              "@promised": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-08"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "ready"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "gen-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "chief odunlami guest house"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@kva": 27,
+              "@fault": "smoking and losing power",
+              "@balance": 68000,
+              "@promised": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-29"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "parts"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "gen-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "mr festus barbing saloon"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@kva": 2.5,
+              "@fault": "bad carburettor",
+              "@balance": 6500,
+              "@promised": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-05"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "ready"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "gen-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "early mango nursery school"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@kva": 7.5,
+              "@fault": "burnt coil",
+              "@balance": 23000,
+              "@promised": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-15"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "bench"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "gen-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "deaconess uduak tailoring"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@kva": 5,
+              "@fault": "no light coming out",
+              "@balance": 0,
+              "@promised": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-22"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "collected"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

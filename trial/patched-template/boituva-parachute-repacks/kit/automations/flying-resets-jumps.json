@@ -1,0 +1,107 @@
+{
+  "version": "2",
+  "flowTitle": "Rig set to Flying: jumps back to 0",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Status of a rig changes",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-taskade",
+      "pieceVersion": "1.0.0",
+      "triggerName": "task.custom_attribute_updated",
+      "input": {
+        "projectId": {
+          "type": "flow-template-variable-input-type",
+          "id": "proj-reserve-repacks"
+        },
+        "fieldId": "@status"
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "b1a7c0de-0000-4000-8000-000000000001",
+      "type": "BRANCH",
+      "displayName": "Is the new status Flying?",
+      "valid": true,
+      "settings": {},
+      "paths": [
+        {
+          "name": "b1a7c0de-0000-4000-8000-000000000002",
+          "type": "BRANCH_PATH",
+          "displayName": "Status is Flying",
+          "valid": true,
+          "settings": {
+            "ruleset": {
+              "type": "CUSTOM",
+              "input": {
+                "type": "or",
+                "value": [
+                  {
+                    "type": "and",
+                    "value": [
+                      {
+                        "id": "b1a7c0de-0000-4000-8000-000000000003",
+                        "condition": "text_matches",
+                        "data": "{{ trigger[\"@status\"] }}",
+                        "comparator": "flying"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "and",
+                    "value": [
+                      {
+                        "id": "b1a7c0de-0000-4000-8000-000000000004",
+                        "condition": "text_matches",
+                        "data": "{{ trigger[\"@status\"] }}",
+                        "comparator": "Flying"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "actions": [
+            {
+              "name": "b1a7c0de-0000-4000-8000-000000000005",
+              "type": "PIECE",
+              "displayName": "Set Jumps since service to 0",
+              "valid": true,
+              "settings": {
+                "pieceName": "@taskade/automade-internalpiece-taskade",
+                "pieceVersion": "1.0.0",
+                "actionName": "updateCustomFields",
+                "input": {
+                  "projectId": {
+                    "type": "flow-template-variable-input-type",
+                    "id": "proj-reserve-repacks"
+                  },
+                  "nodeId": "{{ trigger[\"nodeId\"] }}",
+                  "fields": {
+                    "@jumps": {
+                      "data": {
+                        "value": "0"
+                      },
+                      "rank": "1",
+                      "fieldId": "@jumps"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "proj-reserve-repacks": {
+      "id": "proj-reserve-repacks",
+      "rank": "a0",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

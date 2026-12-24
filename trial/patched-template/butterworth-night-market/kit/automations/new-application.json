@@ -1,0 +1,96 @@
+{
+  "version": "2",
+  "flowTitle": "New Stall Application",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Task Added",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-taskade",
+      "pieceVersion": "BLANK",
+      "triggerName": "task.added",
+      "input": {
+        "projectId": {
+          "type": "flow-template-variable-input-type",
+          "id": "proj-market-stalls"
+        }
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "only-applications",
+      "displayName": "Only new applications",
+      "type": "BRANCH",
+      "valid": true,
+      "settings": {},
+      "paths": [
+        {
+          "name": "is-applied",
+          "displayName": "Status is Applied",
+          "type": "BRANCH_PATH",
+          "valid": true,
+          "settings": {
+            "ruleset": {
+              "type": "CUSTOM",
+              "input": {
+                "type": "or",
+                "value": [
+                  {
+                    "type": "and",
+                    "value": [
+                      {
+                        "condition": "text_matches",
+                        "id": "status-is-applied",
+                        "data": "{{ trigger[\"proj-market-stalls/fields/@status\"] }}",
+                        "comparator": "Applied"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "actions": [
+            {
+              "name": "email-organiser",
+              "displayName": "Email the application",
+              "type": "PIECE",
+              "valid": true,
+              "settings": {
+                "pieceName": "@taskade/automade-piece-gmail",
+                "pieceVersion": "BLANK",
+                "actionName": "sendEmail",
+                "input": {
+                  "to": "market@example.com",
+                  "subject": "New stall application: {{ trigger[\"nodeText\"] }}",
+                  "bodyText": "Somebody applied for a stall.\n\nStall: {{ trigger[\"nodeText\"] }}\nSells: {{ trigger[\"proj-market-stalls/fields/@sells\"] }}\n\nSort out the pitch and payment in Market Stalls."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "otherwise",
+          "displayName": "Otherwise do nothing",
+          "type": "BRANCH_PATH",
+          "valid": true,
+          "settings": {
+            "ruleset": {
+              "type": "FALLBACK"
+            }
+          },
+          "actions": []
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "proj-market-stalls": {
+      "id": "proj-market-stalls",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "2",
+  "flowTitle": "Email the loft about a new net",
+  "trigger": {
+    "type": "WEBHOOK",
+    "displayName": "A crew adds a net on the page",
+    "valid": true,
+    "settings": {}
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Send email to the loft",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/piece-gmail",
+        "actionName": "sendEmail",
+        "input": {
+          "to": [
+            "loft@example.com"
+          ],
+          "subject": "New net from {{trigger.body.boat}}, needed {{trigger.body.neededBy}}",
+          "bodyText": "Boat: {{trigger.body.boat}}\nNeeded by: {{trigger.body.neededBy}}\nNet: {{trigger.body.net}}\nMetres torn: {{trigger.body.metresTorn}}"
+        }
+      }
+    }
+  ]
+}

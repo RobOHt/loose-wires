@@ -1,0 +1,13 @@
+{
+  "formatVersion": "1.0",
+  "name": "Nets in the Loft",
+  "version": "1.0.0",
+  "author": "Net loft, Dalvík",
+  "description": "The nets waiting, on the floor and done at a net mending loft in Dalvík, with a page to add nets, a helper and an email for each new net.",
+  "tags": [
+    "nets",
+    "repairs",
+    "workshop"
+  ],
+  "minPlatformVersion": "2025.1"
+}

@@ -1,0 +1,122 @@
+{
+  "root": {
+    "type": "root",
+    "children": [
+      {
+        "type": "text",
+        "id": "root",
+        "text": {
+          "ops": [
+            {
+              "insert": "Drop-Offs"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": []
+      }
+    ],
+    "fields": {
+      "@jumpr": {
+        "type": "string",
+        "displayName": "Jumper"
+      },
+      "@drrig": {
+        "type": "string",
+        "displayName": "Rig"
+      },
+      "@probl": {
+        "type": "string",
+        "displayName": "Problem"
+      },
+      "@lefto": {
+        "type": "DateTime",
+        "title": "Left on"
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "V",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "a"
+          },
+          "/attributes/@jumpr": {
+            "id": "/attributes/@jumpr",
+            "fieldPath": "/attributes/@jumpr",
+            "rank": "b"
+          },
+          "/attributes/@drrig": {
+            "id": "/attributes/@drrig",
+            "fieldPath": "/attributes/@drrig",
+            "rank": "c"
+          },
+          "/attributes/@probl": {
+            "id": "/attributes/@probl",
+            "fieldPath": "/attributes/@probl",
+            "rank": "d"
+          },
+          "/attributes/@lefto": {
+            "id": "/attributes/@lefto",
+            "fieldPath": "/attributes/@lefto",
+            "rank": "e"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "f",
+            "hidden": true
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "g",
+            "hidden": true
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "h",
+            "hidden": true
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "i",
+            "hidden": true
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "j",
+            "hidden": true
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k",
+            "hidden": true
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "l",
+            "hidden": true
+          }
+        }
+      }
+    }
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

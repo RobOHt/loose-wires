@@ -1,0 +1,42 @@
+{
+  "type": "root",
+  "fields": {
+    "@route": {
+      "type": "string",
+      "displayName": "Route"
+    },
+    "@colour": {
+      "type": "string",
+      "displayName": "Hold colour"
+    },
+    "@what": {
+      "type": "string",
+      "displayName": "What happens"
+    },
+    "@climber": {
+      "type": "string",
+      "displayName": "Climber"
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "holds-heading",
+      "text": {
+        "ops": [
+          {
+            "insert": "Loose Holds"
+          },
+          {
+            "insert": "\n"
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": []
+    }
+  ]
+}

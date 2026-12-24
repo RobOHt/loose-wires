@@ -1,0 +1,78 @@
+{
+  "version": "2",
+  "flowTitle": "Morning list: ready but not collected",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "valid": true,
+    "displayName": "Every day at 6:45 AM",
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-schedule",
+      "pieceVersion": "1.0.0",
+      "triggerName": "schedule.daily",
+      "input": {
+        "timezone": "Africa/Lagos",
+        "timeOfDay": "6:45 AM"
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "3f6c1a90-7b2e-4c5d-9a18-0d4e8f2b6c11",
+      "type": "PIECE",
+      "valid": true,
+      "displayName": "Read generators in shop",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "tasks.find",
+        "input": {
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "qT7mKx2vRn9bLw4c"
+          },
+          "rowsToReturn": "all_matching_rows",
+          "noTasksFoundBehavior": "continue"
+        }
+      }
+    },
+    {
+      "name": "8a2d5e47-1c93-4f0b-b6a7-52e9d3c4f822",
+      "type": "PIECE",
+      "valid": true,
+      "displayName": "Write the list of ready generators",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-openai",
+        "pieceVersion": "1.0.0",
+        "actionName": "ai.generate",
+        "input": {
+          "input": "{{ 3f6c1a90-7b2e-4c5d-9a18-0d4e8f2b6c11[\"tasks\"] }}",
+          "prompt": "You get the rows of a generator repair shop as JSON. The row text is the customer name. In the fields, @kvaxx is kva, @fault is the fault, @balnc is the balance owed in naira, @promd is the promised date and @statu is the status. Keep ONLY rows whose status is exactly ready. Never include collected or any other status. Write a plain text email to the shop owner: one line for each ready generator with customer, kva, fault, balance owed in naira (write 'nothing owed' for 0) and promised date. Put a count at the top, and remind the owner to collect any balance before releasing the generator. If no row is ready, say only that no generator is waiting for collection today. Use only the data given."
+        }
+      }
+    },
+    {
+      "name": "c51b7e08-9d4a-4a36-8f2c-6b1a0e5d7933",
+      "type": "PIECE",
+      "valid": true,
+      "displayName": "Email it to the owner",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "notify.email",
+        "input": {
+          "recipientEmail": "gens@example.com",
+          "subject": "Generators ready for collection",
+          "body": "{{ 8a2d5e47-1c93-4f0b-b6a7-52e9d3c4f822[\"result\"] }}"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "qT7mKx2vRn9bLw4c": {
+      "id": "qT7mKx2vRn9bLw4c",
+      "rank": "a0",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

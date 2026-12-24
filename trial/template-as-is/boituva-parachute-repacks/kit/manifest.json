@@ -1,0 +1,12 @@
+{
+  "formatVersion": "1.0",
+  "name": "Reserve Repacks",
+  "version": "1.0.0",
+  "description": "Reserve parachute repack dates for the hangar desk: the rig list, the drop-off form, a desk helper and the jump counter reset.",
+  "tags": [
+    "skydiving",
+    "maintenance"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

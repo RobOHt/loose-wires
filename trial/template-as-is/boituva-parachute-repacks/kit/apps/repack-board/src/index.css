@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #000; font: 500 24px/1.3 system-ui, sans-serif; }
+main { padding: 16px; }
+h1 { margin: 0; font-size: 48px; }
+h2 { font-size: 32px; }
+header p { margin: 4px 0 16px; font-size: 32px; font-weight: 800; }
+table { width: 100%; border-collapse: collapse; font-size: clamp(24px, 2.4vw, 44px); }
+th, td { border: 2px solid #000; padding: 8px 12px; text-align: left; vertical-align: middle; }
+th { font-size: 0.65em; }
+td strong, td span { display: block; }
+td span { font-size: 0.8em; }
+.date { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.verdict strong { font-size: 1.5em; }
+.verdict span { font-weight: 800; }
+.yes { background: #0b6b2b; color: #fff; }
+.soon { background: #ffd400; color: #000; }
+.no { background: #b00012; color: #fff; }
+.alarm { background: #b00012; color: #fff; padding: 16px; font-size: 36px; font-weight: 800; }
+.note { font-size: 32px; font-weight: 800; }
+form { max-width: 720px; margin-top: 40px; }
+label { display: block; margin-bottom: 16px; }
+input, textarea, button { display: block; width: 100%; font: inherit; padding: 12px; border: 3px solid #000; border-radius: 0; }
+button { background: #000; color: #fff; font-weight: 800; cursor: pointer; }
+button:disabled { opacity: 0.5; }

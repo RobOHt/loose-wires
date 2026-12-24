@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1.0",
+  "name": "Izmir Foster Cats",
+  "version": "1.0.0",
+  "author": "Izmir foster volunteers",
+  "description": "The foster cats, the adoption requests, a helper for the volunteers and an email to the photographer.",
+  "tags": [
+    "cats",
+    "fostering",
+    "adoption"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

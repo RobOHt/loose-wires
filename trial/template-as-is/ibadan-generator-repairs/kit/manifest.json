@@ -1,0 +1,26 @@
+{
+  "formatVersion": "1.0",
+  "name": "Generator Shop",
+  "version": "1.0.0",
+  "author": "Generator Shop",
+  "description": "Tracks the generators in the shop: customer, fault, balance owed, promised date and status.",
+  "tags": [
+    "repairs",
+    "generators"
+  ],
+  "minPlatformVersion": "2025.1",
+  "exportedItems": {
+    "qT7mKx2vRn9bLw4c": {
+      "type": "space-bundle-project-item",
+      "rank": "a0"
+    },
+    "01M9F3K7Q2WXD8N5RT6VBH4CJE": {
+      "type": "space-bundle-agent-item",
+      "rank": "a1"
+    },
+    "01M9F3K7Q2ZPYM4GS8AE1TQ6NV": {
+      "type": "space-bundle-flow-item",
+      "rank": "a2"
+    }
+  }
+}

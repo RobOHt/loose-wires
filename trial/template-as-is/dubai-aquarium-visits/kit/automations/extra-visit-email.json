@@ -1,0 +1,38 @@
+{
+  "version": "2",
+  "flowTitle": "Extra visit request: email the office",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "New row in Extra Visits",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-taskade",
+      "pieceVersion": "1.0.0",
+      "triggerName": "task.added",
+      "input": {
+        "projectId": { "type": "flow-template-variable-input-type", "id": "proj-extra-visits" }
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "email-extra-visit",
+      "type": "PIECE",
+      "displayName": "Email service@example.com",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/automade-piece-gmail",
+        "pieceVersion": "1.0.0",
+        "actionName": "sendEmail",
+        "input": {
+          "to": "service@example.com",
+          "subject": "Extra visit request: {{ trigger[\"nodeText\"] }}",
+          "bodyText": "Client: {{ trigger[\"nodeText\"] }}\nProblem: {{ trigger[\"@prob1\"] }}\nPhone: {{ trigger[\"@phon1\"] }}\n\nOpen Extra Visits: {{ trigger[\"projectLink\"] }}"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "proj-extra-visits": { "id": "proj-extra-visits", "rank": "V", "type": "string", "format": "taskade-project-id" }
+  }
+}

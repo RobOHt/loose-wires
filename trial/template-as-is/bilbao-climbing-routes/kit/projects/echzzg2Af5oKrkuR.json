@@ -1,0 +1,348 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@route": {
+        "type": "string",
+        "displayName": "Route"
+      },
+      "@grade": {
+        "type": "string",
+        "displayName": "Grade"
+      },
+      "@seton": {
+        "type": "DateTime",
+        "title": "Set on",
+        "displayName": "Set on"
+      },
+      "@status": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "Open": {
+            "id": "Open",
+            "name": "Open",
+            "color": "#52AD20",
+            "rank": "0"
+          },
+          "Check needed": {
+            "id": "Check needed",
+            "name": "Check needed",
+            "color": "#E8A100",
+            "rank": "1"
+          },
+          "Coming down": {
+            "id": "Coming down",
+            "name": "Coming down",
+            "color": "#E5020A",
+            "rank": "2"
+          }
+        }
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "A",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "A",
+            "hidden": true
+          },
+          "/attributes/@route": {
+            "id": "/attributes/@route",
+            "fieldPath": "/attributes/@route",
+            "rank": "B",
+            "hidden": false
+          },
+          "/attributes/@grade": {
+            "id": "/attributes/@grade",
+            "fieldPath": "/attributes/@grade",
+            "rank": "C",
+            "hidden": false
+          },
+          "/attributes/@seton": {
+            "id": "/attributes/@seton",
+            "fieldPath": "/attributes/@seton",
+            "rank": "D",
+            "hidden": false
+          },
+          "/attributes/@status": {
+            "id": "/attributes/@status",
+            "fieldPath": "/attributes/@status",
+            "rank": "E",
+            "hidden": false
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "title",
+        "text": {
+          "ops": [
+            {
+              "insert": "Routes Up Now"
+            },
+            {
+              "insert": "\n"
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "route-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Abuela Con Prisa"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "Abuela Con Prisa",
+              "@grade": "5c",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-30",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Open"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "route-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Pulpo Eléctrico"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "Pulpo Eléctrico",
+              "@grade": "6b",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-21",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Open"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "route-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "The Quiet Dentist"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "The Quiet Dentist",
+              "@grade": "7a",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-14",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Check needed"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "route-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Sopa Fría"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "Sopa Fría",
+              "@grade": "6b",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-10-05",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Coming down"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "route-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Lunes Otra Vez"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "Lunes Otra Vez",
+              "@grade": "6a+",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-21",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Open"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "route-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "No Mires Abajo"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "No Mires Abajo",
+              "@grade": "7b",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-16",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Open"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "route-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Tres Tornillos"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "Tres Tornillos",
+              "@grade": "6c",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-23",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Check needed"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "route-8",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Moscas Y Miel"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@route": "Moscas Y Miel",
+              "@grade": "5a",
+              "@seton": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-02",
+                  "timezone": "Europe/Madrid"
+                }
+              },
+              "@status": {
+                "type": "Select",
+                "optionId": "Open"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "🧗"
+    }
+  }
+}

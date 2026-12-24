@@ -1,0 +1,452 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@farm1": {
+        "type": "string",
+        "displayName": "Farm"
+      },
+      "@proc1": {
+        "type": "Select",
+        "displayName": "Process",
+        "options": {
+          "washed": {
+            "id": "washed",
+            "name": "Washed",
+            "color": "#4A90D9",
+            "rank": "0"
+          },
+          "honey": {
+            "id": "honey",
+            "name": "Honey",
+            "color": "#F5A623",
+            "rank": "1"
+          },
+          "natural": {
+            "id": "natural",
+            "name": "Natural",
+            "color": "#7ED321",
+            "rank": "2"
+          }
+        }
+      },
+      "@score": {
+        "type": "number",
+        "displayName": "Cup Score",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@bags1": {
+        "type": "number",
+        "displayName": "Bags",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@stat1": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "roasting": {
+            "id": "roasting",
+            "name": "Roasting",
+            "color": "#4A90D9",
+            "rank": "0"
+          },
+          "ready-to-send": {
+            "id": "ready-to-send",
+            "name": "Ready To Send",
+            "color": "#F5A623",
+            "rank": "1"
+          },
+          "sent": {
+            "id": "sent",
+            "name": "Sent",
+            "color": "#7ED321",
+            "rank": "2"
+          },
+          "sold": {
+            "id": "sold",
+            "name": "Sold",
+            "color": "#9013FE",
+            "rank": "3"
+          }
+        }
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "a0",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "a0",
+            "width": 240,
+            "hidden": false
+          },
+          "/attributes/@farm1": {
+            "id": "/attributes/@farm1",
+            "fieldPath": "/attributes/@farm1",
+            "rank": "a1",
+            "width": 150,
+            "hidden": false
+          },
+          "/attributes/@proc1": {
+            "id": "/attributes/@proc1",
+            "fieldPath": "/attributes/@proc1",
+            "rank": "a2",
+            "width": 150,
+            "hidden": false
+          },
+          "/attributes/@score": {
+            "id": "/attributes/@score",
+            "fieldPath": "/attributes/@score",
+            "rank": "a3",
+            "width": 150,
+            "hidden": false
+          },
+          "/attributes/@bags1": {
+            "id": "/attributes/@bags1",
+            "fieldPath": "/attributes/@bags1",
+            "rank": "a4",
+            "width": 150,
+            "hidden": false
+          },
+          "/attributes/@stat1": {
+            "id": "/attributes/@stat1",
+            "fieldPath": "/attributes/@stat1",
+            "rank": "a5",
+            "width": 150,
+            "hidden": false
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "037448f4-6419-5572-9ca2-e13369279f01",
+        "text": {
+          "ops": [
+            {
+              "insert": "Sample Lots"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "33d0b0c0-e183-5cd8-ae39-dc2c340b0601",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Colibrí Azul 14"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "Santa Brígida",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "washed"
+              },
+              "@score": 86.5,
+              "@bags1": 40,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "ready-to-send"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "5183fc10-98dd-5f7f-89c7-dacb573e777c",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Neblina 3"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "El Recreo",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "natural"
+              },
+              "@score": 88,
+              "@bags1": 12,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "sent"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "ae0a982b-c43c-59c4-8020-9736e4a562ff",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Peña Rosada 8"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "Los Nogales",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "honey"
+              },
+              "@score": 85.25,
+              "@bags1": 25,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "roasting"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "8ea15d72-df39-589b-9a00-f3d95f6434d4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quebrada Seca 21"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "Santa Brígida",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "washed"
+              },
+              "@score": 87.75,
+              "@bags1": 18,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "sent"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "c6b1596c-5209-5520-857e-ceb29504b0e7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Don Eusebio 5"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "Villa Dormida",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "washed"
+              },
+              "@score": 84,
+              "@bags1": 60,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "sold"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "a463ba02-e6e9-5404-98a9-3e1f40e8d1f7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Mirador Viejo 17"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "El Recreo",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "natural"
+              },
+              "@score": 86,
+              "@bags1": 22,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "roasting"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "f43b7922-d3c4-5700-9d7d-3e4aa6347aa0",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Guacamaya 2"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "Los Nogales",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "honey"
+              },
+              "@score": 87,
+              "@bags1": 15,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "ready-to-send"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "41d4f600-bbe3-5e45-9ef5-f808befeb1a5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Tía Carlota 9"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "checkbox",
+              "children": null
+            },
+            "completed": false,
+            "attributes": {
+              "@farm1": "Villa Dormida",
+              "@proc1": {
+                "type": "Select",
+                "optionId": "natural"
+              },
+              "@score": 89.5,
+              "@bags1": 8,
+              "@stat1": {
+                "type": "Select",
+                "optionId": "sold"
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "☕"
+    }
+  }
+}

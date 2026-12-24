@@ -1,0 +1,40 @@
+{
+ "model": "claude-sonnet-5-6",
+ "seconds": 656,
+ "turns": 41,
+ "usd": 1.2098,
+ "brief": "izmir-cat-fosters",
+ "arm": "asis2",
+ "builds": true,
+ "imports": false,
+ "opens": false,
+ "appId": "app-foster-cats",
+ "compiles": true,
+ "shown": 7,
+ "rows": 7,
+ "typedIn": 0,
+ "cells": 8,
+ "cellsTotal": 35,
+ "blank": [
+  "Foster home",
+  "Age in months",
+  "Next vaccine",
+  "Status"
+ ],
+ "grid": [
+  "10000",
+  "10100",
+  "10000",
+  "10000",
+  "10000",
+  "10000",
+  "10000"
+ ],
+ "save": "no form found",
+ "lost": [],
+ "newRowShown": null,
+ "helper": true,
+ "notes": [
+  "import: Invalid bundle data: Required (proj-foster-cats, field @home has no type)"
+ ]
+}

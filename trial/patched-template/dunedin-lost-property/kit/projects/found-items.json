@@ -1,0 +1,267 @@
+{
+  "type": "root",
+  "fields": {
+    "@route": {
+      "type": "number",
+      "displayName": "Bus route"
+    },
+    "@found": {
+      "type": "DateTime",
+      "title": "Found on",
+      "displayName": "Found on"
+    },
+    "@shelf": {
+      "type": "string",
+      "displayName": "Shelf"
+    },
+    "@status": {
+      "type": "Select",
+      "displayName": "Status",
+      "options": {
+        "waiting": {
+          "id": "waiting",
+          "name": "Waiting",
+          "color": "#f59e0b",
+          "rank": "0"
+        },
+        "claimed": {
+          "id": "claimed",
+          "name": "Claimed",
+          "color": "#22c55e",
+          "rank": "1"
+        },
+        "charity": {
+          "id": "charity",
+          "name": "Sent to charity",
+          "color": "#94a3b8",
+          "rank": "2"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "root-found-items",
+      "text": {
+        "ops": [
+          {
+            "insert": "Found Items"
+          },
+          {
+            "insert": "\n"
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": [
+        {
+          "type": "text",
+          "id": "item-1",
+          "text": {
+            "ops": [
+              {
+                "insert": "Tartan umbrella with duck handle"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@route": 8,
+            "@found": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-21"
+              }
+            },
+            "@shelf": "B2",
+            "@status": {
+              "type": "Select",
+              "optionId": "waiting"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "item-2",
+          "text": {
+            "ops": [
+              {
+                "insert": "Left cricket glove"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@route": 63,
+            "@found": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-18"
+              }
+            },
+            "@shelf": "A1",
+            "@status": {
+              "type": "Select",
+              "optionId": "waiting"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "item-3",
+          "text": {
+            "ops": [
+              {
+                "insert": "Trombone in black case"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@route": 8,
+            "@found": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-14"
+              }
+            },
+            "@shelf": "Floor",
+            "@status": {
+              "type": "Select",
+              "optionId": "claimed"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "item-4",
+          "text": {
+            "ops": [
+              {
+                "insert": "Green lunchbox marked Wiremu"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@route": 8,
+            "@found": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-22"
+              }
+            },
+            "@shelf": "B2",
+            "@status": {
+              "type": "Select",
+              "optionId": "waiting"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "item-5",
+          "text": {
+            "ops": [
+              {
+                "insert": "Knitted possum scarf"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@route": 37,
+            "@found": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-16"
+              }
+            },
+            "@shelf": "C4",
+            "@status": {
+              "type": "Select",
+              "optionId": "charity"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "item-6",
+          "text": {
+            "ops": [
+              {
+                "insert": "Reading glasses in shell case"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@route": 3,
+            "@found": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-22"
+              }
+            },
+            "@shelf": "A1",
+            "@status": {
+              "type": "Select",
+              "optionId": "waiting"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "item-7",
+          "text": {
+            "ops": [
+              {
+                "insert": "Single roller skate"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@route": 63,
+            "@found": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-01"
+              }
+            },
+            "@shelf": "C4",
+            "@status": {
+              "type": "Select",
+              "optionId": "claimed"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

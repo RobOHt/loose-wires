@@ -1,0 +1,32 @@
+{
+ "model": "claude-sonnet-5-6",
+ "seconds": 880,
+ "turns": 31,
+ "usd": 1.3522,
+ "brief": "dubai-aquarium-visits",
+ "arm": "asis2",
+ "builds": true,
+ "imports": true,
+ "opens": false,
+ "appId": "app-client-tanks",
+ "compiles": true,
+ "shown": 6,
+ "rows": 6,
+ "typedIn": 0,
+ "cells": 36,
+ "cellsTotal": 36,
+ "blank": [],
+ "grid": [
+  "111111",
+  "111111",
+  "111111",
+  "111111",
+  "111111",
+  "111111"
+ ],
+ "save": "saved",
+ "lost": [],
+ "newRowShown": null,
+ "helper": true,
+ "notes": []
+}

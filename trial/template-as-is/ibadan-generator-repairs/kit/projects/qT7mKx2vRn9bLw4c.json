@@ -1,0 +1,347 @@
+{
+  "root": {
+    "type": "root",
+    "children": [
+      {
+        "type": "text",
+        "id": "root",
+        "text": {
+          "ops": [
+            {
+              "insert": "generators in shop"
+            },
+            {
+              "insert": "\n"
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "gen-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "mama tolani bakery"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@kvaxx": 10,
+              "@fault": "not charging",
+              "@balnc": 15000,
+              "@promd": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-19"
+                }
+              },
+              "@statu": {
+                "type": "Select",
+                "optionId": "on the bench"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "gen-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "alhaja risikat cold room"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@kvaxx": 20,
+              "@fault": "oil leak",
+              "@balnc": 42000,
+              "@promd": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-22"
+                }
+              },
+              "@statu": {
+                "type": "Select",
+                "optionId": "waiting for parts"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "gen-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "engr kolade bashorun"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@kvaxx": 3.5,
+              "@fault": "hard to start",
+              "@balnc": 0,
+              "@promd": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-08"
+                }
+              },
+              "@statu": {
+                "type": "Select",
+                "optionId": "ready"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "gen-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "chief odunlami guest house"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@kvaxx": 27,
+              "@fault": "smoking and losing power",
+              "@balnc": 68000,
+              "@promd": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-29"
+                }
+              },
+              "@statu": {
+                "type": "Select",
+                "optionId": "waiting for parts"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "gen-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "mr festus barbing saloon"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@kvaxx": 2.5,
+              "@fault": "bad carburettor",
+              "@balnc": 6500,
+              "@promd": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-05"
+                }
+              },
+              "@statu": {
+                "type": "Select",
+                "optionId": "ready"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "gen-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "early mango nursery school"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@kvaxx": 7.5,
+              "@fault": "burnt coil",
+              "@balnc": 23000,
+              "@promd": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-15"
+                }
+              },
+              "@statu": {
+                "type": "Select",
+                "optionId": "on the bench"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "gen-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "deaconess uduak tailoring"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@kvaxx": 5,
+              "@fault": "no light coming out",
+              "@balnc": 0,
+              "@promd": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-22"
+                }
+              },
+              "@statu": {
+                "type": "Select",
+                "optionId": "collected"
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    ],
+    "fields": {
+      "@kvaxx": {
+        "type": "number",
+        "displayName": "kva",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@fault": {
+        "type": "string",
+        "displayName": "fault"
+      },
+      "@balnc": {
+        "type": "number",
+        "displayName": "balance",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "currency",
+          "config": {
+            "type": "standard",
+            "code": "NGN"
+          }
+        }
+      },
+      "@promd": {
+        "type": "DateTime",
+        "displayName": "promised date",
+        "title": "promised date"
+      },
+      "@statu": {
+        "type": "Select",
+        "displayName": "status",
+        "options": {
+          "just came in": {
+            "id": "just came in",
+            "name": "just came in",
+            "color": "#3B82F6",
+            "rank": "0"
+          },
+          "waiting for parts": {
+            "id": "waiting for parts",
+            "name": "waiting for parts",
+            "color": "#F59E0B",
+            "rank": "1"
+          },
+          "on the bench": {
+            "id": "on the bench",
+            "name": "on the bench",
+            "color": "#8B5CF6",
+            "rank": "2"
+          },
+          "ready": {
+            "id": "ready",
+            "name": "ready",
+            "color": "#22C55E",
+            "rank": "3"
+          },
+          "collected": {
+            "id": "collected",
+            "name": "collected",
+            "color": "#6B7280",
+            "rank": "4"
+          }
+        }
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "a0",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "a0",
+            "width": 260
+          },
+          "/attributes/@kvaxx": {
+            "id": "/attributes/@kvaxx",
+            "fieldPath": "/attributes/@kvaxx",
+            "rank": "a1"
+          },
+          "/attributes/@fault": {
+            "id": "/attributes/@fault",
+            "fieldPath": "/attributes/@fault",
+            "rank": "a2"
+          },
+          "/attributes/@balnc": {
+            "id": "/attributes/@balnc",
+            "fieldPath": "/attributes/@balnc",
+            "rank": "a3"
+          },
+          "/attributes/@promd": {
+            "id": "/attributes/@promd",
+            "fieldPath": "/attributes/@promd",
+            "rank": "a4"
+          },
+          "/attributes/@statu": {
+            "id": "/attributes/@statu",
+            "fieldPath": "/attributes/@statu",
+            "rank": "a5"
+          }
+        }
+      }
+    }
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

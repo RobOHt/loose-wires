@@ -1,0 +1,73 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@prob1": {
+        "type": "string",
+        "displayName": "Problem"
+      },
+      "@phon1": {
+        "type": "string",
+        "displayName": "Phone"
+      },
+      "@pref1": {
+        "type": "DateTime",
+        "title": "Preferred Day",
+        "displayName": "Preferred Day"
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "V",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "a0",
+            "width": 260
+          },
+          "/attributes/@prob1": {
+            "id": "/attributes/@prob1",
+            "fieldPath": "/attributes/@prob1",
+            "rank": "a1"
+          },
+          "/attributes/@phon1": {
+            "id": "/attributes/@phon1",
+            "fieldPath": "/attributes/@phon1",
+            "rank": "a2"
+          },
+          "/attributes/@pref1": {
+            "id": "/attributes/@pref1",
+            "fieldPath": "/attributes/@pref1",
+            "rank": "a3"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "root",
+        "text": {
+          "ops": [
+            {
+              "insert": "Extra Visits"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": []
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

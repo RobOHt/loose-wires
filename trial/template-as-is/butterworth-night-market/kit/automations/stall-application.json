@@ -1,0 +1,90 @@
+{
+  "version": "2",
+  "flowTitle": "Stall Application",
+  "trigger": {
+    "type": "FORM",
+    "displayName": "Apply for a stall",
+    "valid": true,
+    "settings": {
+      "description": "Apply for a stall at the Thursday night market.",
+      "inputs": [
+        {
+          "id": "stall",
+          "title": "Stall name",
+          "description": "The name of your stall.",
+          "required": true,
+          "type": "short_text"
+        },
+        {
+          "id": "sells",
+          "title": "What you sell",
+          "description": "For example: satay, socks, phone covers.",
+          "required": true,
+          "type": "short_text"
+        }
+      ],
+      "isEndPageEnabled": false
+    }
+  },
+  "actions": [
+    {
+      "name": "add-applicant",
+      "valid": true,
+      "displayName": "Add to Market Stalls as Applied",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "task.create",
+        "input": {
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "proj-market-stalls"
+          },
+          "position": "beforeend",
+          "content": "{{ trigger[\"stall\"] }}",
+          "fields": {
+            "@sells": {
+              "data": {
+                "value": "{{ trigger[\"sells\"] }}"
+              },
+              "rank": "0",
+              "fieldId": "@sells"
+            },
+            "@stats": {
+              "data": {
+                "value": "Applied"
+              },
+              "rank": "1",
+              "fieldId": "@stats"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "email-organiser",
+      "valid": true,
+      "displayName": "Email the organiser",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "notify.email",
+        "input": {
+          "recipientEmail": "market@example.com",
+          "subject": "New stall application: {{ trigger[\"stall\"] }}",
+          "body": "Somebody applied for a stall.\n\nStall: {{ trigger[\"stall\"] }}\nSells: {{ trigger[\"sells\"] }}\n\nThey are in Market Stalls with the status Applied."
+        }
+      }
+    }
+  ],
+  "variables": {
+    "proj-market-stalls": {
+      "id": "proj-market-stalls",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

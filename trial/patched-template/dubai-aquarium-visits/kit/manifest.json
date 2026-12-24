@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1.0",
+  "name": "Aquarium Visits",
+  "version": "1.0.0",
+  "author": "Robin Zhong",
+  "description": "Client tank schedule, extra visit requests with an email alert, and a schedule assistant.",
+  "tags": [
+    "aquarium",
+    "scheduling",
+    "genesis"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

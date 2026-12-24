@@ -1,0 +1,10 @@
+{
+  "formatVersion": "1.0",
+  "name": "Client Tanks",
+  "version": "1.0.0",
+  "author": "Client Tanks",
+  "description": "Aquarium service visits: the tank list, extra visit requests, an email on each request and an AI assistant.",
+  "tags": ["aquarium", "service", "genesis"],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

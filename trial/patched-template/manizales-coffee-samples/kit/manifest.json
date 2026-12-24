@@ -1,0 +1,13 @@
+{
+  "formatVersion": "1.0",
+  "name": "Sample Lots",
+  "version": "1.0.0",
+  "author": "Hernán Villada",
+  "description": "Green coffee sample lots, sample requests from buyers, a thank-you email and a lot assistant.",
+  "tags": [
+    "coffee",
+    "samples"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

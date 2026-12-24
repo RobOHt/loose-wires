@@ -1,0 +1,50 @@
+{
+  "version": "2",
+  "flowTitle": "Friday email: items still Waiting",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Every Friday at 4 pm (Pacific/Auckland)",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/piece-schedule",
+      "triggerName": "schedule.weekly",
+      "input": {
+        "dayOfWeek": "friday",
+        "timeOfDay": "16:00",
+        "timezone": "Pacific/Auckland"
+      }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "name": "step_1",
+      "displayName": "List the Waiting items",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/piece-taskade",
+        "actionName": "ask_agent",
+        "input": {
+          "agentId": "agent-lost-property-helper",
+          "outputType": "text",
+          "prompt": "Read the Found Items list. Write the body of an email that lists every item whose Status is Waiting, and no other item. One line each: item, bus route, date found, shelf. End with the number of items listed. If none are Waiting, say that nothing is waiting. Write only the email body."
+        }
+      }
+    },
+    {
+      "type": "PIECE",
+      "name": "step_2",
+      "displayName": "Send an email to the depot",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/piece-taskade",
+        "actionName": "send_email",
+        "input": {
+          "to": "depot@example.com",
+          "subject": "Lost property still waiting",
+          "message": "{{step_1.result}}"
+        }
+      }
+    }
+  ]
+}

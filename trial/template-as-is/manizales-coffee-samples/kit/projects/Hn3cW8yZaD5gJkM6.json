@@ -1,0 +1,100 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@byr01": {
+        "type": "string",
+        "displayName": "Buyer"
+      },
+      "@eml01": {
+        "type": "string",
+        "displayName": "Email"
+      },
+      "@lot01": {
+        "type": "string",
+        "displayName": "Lot"
+      },
+      "@grm01": {
+        "type": "number",
+        "displayName": "Grams",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "a0",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "a0",
+            "width": 240,
+            "hidden": false
+          },
+          "/attributes/@byr01": {
+            "id": "/attributes/@byr01",
+            "fieldPath": "/attributes/@byr01",
+            "rank": "a1",
+            "width": 150,
+            "hidden": false
+          },
+          "/attributes/@eml01": {
+            "id": "/attributes/@eml01",
+            "fieldPath": "/attributes/@eml01",
+            "rank": "a2",
+            "width": 150,
+            "hidden": false
+          },
+          "/attributes/@lot01": {
+            "id": "/attributes/@lot01",
+            "fieldPath": "/attributes/@lot01",
+            "rank": "a3",
+            "width": 150,
+            "hidden": false
+          },
+          "/attributes/@grm01": {
+            "id": "/attributes/@grm01",
+            "fieldPath": "/attributes/@grm01",
+            "rank": "a4",
+            "width": 150,
+            "hidden": false
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "bd068006-a0e1-5a30-91b0-06711eb5fd88",
+        "text": {
+          "ops": [
+            {
+              "insert": "Sample Requests"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": []
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "📨"
+    }
+  }
+}

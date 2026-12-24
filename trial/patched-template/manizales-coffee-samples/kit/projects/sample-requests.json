@@ -1,0 +1,50 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@buyer": {
+        "type": "string",
+        "displayName": "Buyer"
+      },
+      "@email": {
+        "type": "string",
+        "displayName": "Email"
+      },
+      "@lot": {
+        "type": "string",
+        "displayName": "Lot"
+      },
+      "@grams": {
+        "type": "number",
+        "displayName": "Grams"
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "root-requests",
+        "text": {
+          "ops": [
+            {
+              "insert": "Sample Requests"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": [],
+        "format": {
+          "node": "h1",
+          "children": null
+        }
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

@@ -1,0 +1,478 @@
+{
+ "customers": [
+  {
+   "id": "dalvik-net-loft",
+   "who": "Net loft owner",
+   "where": "Dalvík, Iceland",
+   "list": "Nets in the Loft",
+   "columns": [
+    "Net",
+    "Boat",
+    "Metres torn",
+    "Needed by",
+    "Status"
+   ],
+   "rows": 6,
+   "asis": {
+    "imports": true,
+    "opens": false,
+    "grid": [
+     "11100",
+     "11100",
+     "11100",
+     "11100",
+     "11100",
+     "11100"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": [
+     "Needed by",
+     "Status"
+    ]
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "manizales-coffee-samples",
+   "who": "Export manager of a family coffee business",
+   "where": "Manizales, Colombia",
+   "list": "Sample Lots",
+   "columns": [
+    "Lot",
+    "Farm",
+    "Process",
+    "Cup Score",
+    "Bags",
+    "Status"
+   ],
+   "rows": 8,
+   "asis": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111"
+    ],
+    "save": "sent to an automation",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "boituva-parachute-repacks",
+   "who": "Parachute rigger at a skydiving field",
+   "where": "Boituva, Brazil",
+   "list": "Reserve Repacks",
+   "columns": [
+    "Rig",
+    "Owner",
+    "Jumps since service",
+    "Repack due",
+    "Status"
+   ],
+   "rows": 7,
+   "asis": {
+    "imports": true,
+    "opens": false,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "butterworth-night-market",
+   "who": "Night market organiser",
+   "where": "Butterworth, Malaysia",
+   "list": "Market Stalls",
+   "columns": [
+    "Stall",
+    "Sells",
+    "Pitch number",
+    "Paid until",
+    "Status"
+   ],
+   "rows": 8,
+   "asis": {
+    "imports": true,
+    "opens": false,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "sent to an automation",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "izmir-cat-fosters",
+   "who": "Lead volunteer of a cat foster group",
+   "where": "Izmir, Turkey",
+   "list": "Foster Cats",
+   "columns": [
+    "Cat",
+    "Foster home",
+    "Age in months",
+    "Next vaccine",
+    "Status"
+   ],
+   "rows": 7,
+   "asis": {
+    "imports": false,
+    "opens": false,
+    "grid": [
+     "10000",
+     "10100",
+     "10000",
+     "10000",
+     "10000",
+     "10000",
+     "10000"
+    ],
+    "save": "no form found",
+    "lost": [],
+    "blank": [
+     "Foster home",
+     "Age in months",
+     "Next vaccine",
+     "Status"
+    ]
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "moose-jaw-tool-library",
+   "who": "Volunteer coordinator at a tool library",
+   "where": "Moose Jaw, Canada",
+   "list": "Tool Shelf",
+   "columns": [
+    "Tool",
+    "Bin Number",
+    "Condition",
+    "Last Checked",
+    "Status"
+   ],
+   "rows": 8,
+   "asis": {
+    "imports": true,
+    "opens": false,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "dubai-aquarium-visits",
+   "who": "Operations manager of an aquarium service company",
+   "where": "Dubai, UAE",
+   "list": "Client Tanks",
+   "columns": [
+    "Client",
+    "Area",
+    "Litres",
+    "Water",
+    "Next Visit",
+    "Technician"
+   ],
+   "rows": 6,
+   "asis": {
+    "imports": true,
+    "opens": false,
+    "grid": [
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "ibadan-generator-repairs",
+   "who": "Generator repair shop owner",
+   "where": "Ibadan, Nigeria",
+   "list": "generators in shop",
+   "columns": [
+    "customer",
+    "kva",
+    "fault",
+    "balance",
+    "promised date",
+    "status"
+   ],
+   "rows": 7,
+   "asis": {
+    "imports": true,
+    "opens": false,
+    "grid": [
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111",
+     "111111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "bilbao-climbing-routes",
+   "who": "Head route setter at a climbing gym",
+   "where": "Bilbao, Spain",
+   "list": "Routes Up Now",
+   "columns": [
+    "Route",
+    "Grade",
+    "Set on",
+    "Status"
+   ],
+   "rows": 8,
+   "asis": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111",
+     "1111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  },
+  {
+   "id": "dunedin-lost-property",
+   "who": "Bus depot team lead",
+   "where": "Dunedin, New Zealand",
+   "list": "Found Items",
+   "columns": [
+    "Item",
+    "Bus route",
+    "Found on",
+    "Shelf",
+    "Status"
+   ],
+   "rows": 7,
+   "asis": {
+    "imports": true,
+    "opens": false,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   },
+   "patched": {
+    "imports": true,
+    "opens": true,
+    "grid": [
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111",
+     "11111"
+    ],
+    "save": "saved",
+    "lost": [],
+    "blank": []
+   }
+  }
+ ]
+}

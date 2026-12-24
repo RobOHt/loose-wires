@@ -1,0 +1,322 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@area1": {
+        "type": "string",
+        "displayName": "Area"
+      },
+      "@litr1": {
+        "type": "number",
+        "displayName": "Litres",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@watr1": {
+        "type": "Select",
+        "displayName": "Water",
+        "options": {
+          "fresh": {
+            "id": "fresh",
+            "name": "Fresh",
+            "color": "#22c55e",
+            "rank": "0"
+          },
+          "salt": {
+            "id": "salt",
+            "name": "Salt",
+            "color": "#3b82f6",
+            "rank": "1"
+          },
+          "brackish": {
+            "id": "brackish",
+            "name": "Brackish",
+            "color": "#f59e0b",
+            "rank": "2"
+          }
+        }
+      },
+      "@next1": {
+        "type": "DateTime",
+        "title": "Next Visit",
+        "displayName": "Next Visit"
+      },
+      "@tech1": {
+        "type": "string",
+        "displayName": "Technician"
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "V",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "a0",
+            "width": 260
+          },
+          "/attributes/@area1": {
+            "id": "/attributes/@area1",
+            "fieldPath": "/attributes/@area1",
+            "rank": "a1"
+          },
+          "/attributes/@litr1": {
+            "id": "/attributes/@litr1",
+            "fieldPath": "/attributes/@litr1",
+            "rank": "a2"
+          },
+          "/attributes/@watr1": {
+            "id": "/attributes/@watr1",
+            "fieldPath": "/attributes/@watr1",
+            "rank": "a3"
+          },
+          "/attributes/@next1": {
+            "id": "/attributes/@next1",
+            "fieldPath": "/attributes/@next1",
+            "rank": "a4"
+          },
+          "/attributes/@tech1": {
+            "id": "/attributes/@tech1",
+            "fieldPath": "/attributes/@tech1",
+            "rank": "a5"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "root",
+        "text": {
+          "ops": [
+            {
+              "insert": "Client Tanks"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "tank-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Marble Heron Hotel"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "completed": false,
+            "attributes": {
+              "@area1": "Business Bay",
+              "@litr1": 4200,
+              "@watr1": {
+                "type": "Select",
+                "optionId": "salt"
+              },
+              "@next1": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-19"
+                }
+              },
+              "@tech1": "Ramil"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "tank-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Zomorrod Villa"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "completed": false,
+            "attributes": {
+              "@area1": "Jumeirah",
+              "@litr1": 900,
+              "@watr1": {
+                "type": "Select",
+                "optionId": "salt"
+              },
+              "@next1": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-20"
+                }
+              },
+              "@tech1": "Sunil"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "tank-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Purple Camel Dental Clinic"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "completed": false,
+            "attributes": {
+              "@area1": "Deira",
+              "@litr1": 350,
+              "@watr1": {
+                "type": "Select",
+                "optionId": "fresh"
+              },
+              "@next1": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-18"
+                }
+              },
+              "@tech1": "Ramil"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "tank-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Saffron Kite Lounge"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "completed": false,
+            "attributes": {
+              "@area1": "Al Barsha",
+              "@litr1": 1600,
+              "@watr1": {
+                "type": "Select",
+                "optionId": "brackish"
+              },
+              "@next1": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-21"
+                }
+              },
+              "@tech1": "Joseph"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "tank-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Dune Lantern Spa"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "completed": false,
+            "attributes": {
+              "@area1": "Mirdif",
+              "@litr1": 1250,
+              "@watr1": {
+                "type": "Select",
+                "optionId": "salt"
+              },
+              "@next1": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-25"
+                }
+              },
+              "@tech1": "Sunil"
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "tank-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Captain Yusuf Showroom"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "completed": false,
+            "attributes": {
+              "@area1": "Al Quoz",
+              "@litr1": 2800,
+              "@watr1": {
+                "type": "Select",
+                "optionId": "fresh"
+              },
+              "@next1": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-22"
+                }
+              },
+              "@tech1": "Joseph"
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "root",
+  "fields": {
+    "@rig": {
+      "type": "string",
+      "displayName": "Rig"
+    },
+    "@problem": {
+      "type": "string",
+      "displayName": "Problem"
+    },
+    "@lefton": {
+      "type": "DateTime",
+      "title": "Left on"
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "root-drop-offs",
+      "text": {
+        "ops": [
+          {
+            "insert": "Drop-Offs"
+          },
+          {
+            "insert": "\n",
+            "attributes": {
+              "paragraph": true
+            }
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": []
+    }
+  ]
+}

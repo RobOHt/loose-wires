@@ -1,0 +1,290 @@
+{
+  "type": "root",
+  "fields": {
+    "@owner": {
+      "type": "string",
+      "displayName": "Owner"
+    },
+    "@jumps": {
+      "type": "number",
+      "displayName": "Jumps since service"
+    },
+    "@due": {
+      "type": "DateTime",
+      "title": "Repack due"
+    },
+    "@status": {
+      "type": "Select",
+      "displayName": "Status",
+      "options": {
+        "flying": {
+          "id": "flying",
+          "name": "Flying",
+          "color": "#22c55e",
+          "rank": "0"
+        },
+        "in-the-loft": {
+          "id": "in-the-loft",
+          "name": "In the loft",
+          "color": "#f59e0b",
+          "rank": "1"
+        },
+        "grounded": {
+          "id": "grounded",
+          "name": "Grounded",
+          "color": "#ef4444",
+          "rank": "2"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "root-reserve-repacks",
+      "text": {
+        "ops": [
+          {
+            "insert": "Reserve Repacks"
+          },
+          {
+            "insert": "\n",
+            "attributes": {
+              "paragraph": true
+            }
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": [
+        {
+          "type": "text",
+          "id": "rig-1",
+          "text": {
+            "ops": [
+              {
+                "insert": "Saci 135"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@owner": "Ademir Quintela",
+            "@jumps": 88,
+            "@due": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-22"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "flying"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "rig-2",
+          "text": {
+            "ops": [
+              {
+                "insert": "Gavião Preto"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@owner": "Rosane Takeda",
+            "@jumps": 140,
+            "@due": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-19"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "in-the-loft"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "rig-3",
+          "text": {
+            "ops": [
+              {
+                "insert": "Cometa Laranja"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@owner": "Heitor Vasques",
+            "@jumps": 35,
+            "@due": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-05-14"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "flying"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "rig-4",
+          "text": {
+            "ops": [
+              {
+                "insert": "Vó Nair"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@owner": "Heitor Vasques",
+            "@jumps": 212,
+            "@due": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-17"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "grounded"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "rig-5",
+          "text": {
+            "ops": [
+              {
+                "insert": "Trovoada 170"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@owner": "Lívia Monteclaro",
+            "@jumps": 97,
+            "@due": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-02-26"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "flying"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "rig-6",
+          "text": {
+            "ops": [
+              {
+                "insert": "Beija-Flor 120"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@owner": "Rosane Takeda",
+            "@jumps": 61,
+            "@due": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-06-15"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "flying"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "rig-7",
+          "text": {
+            "ops": [
+              {
+                "insert": "Urubu Rei"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@owner": "Caio Brandt",
+            "@jumps": 175,
+            "@due": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-29"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "in-the-loft"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

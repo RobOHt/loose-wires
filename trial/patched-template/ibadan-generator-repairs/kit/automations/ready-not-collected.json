@@ -1,0 +1,43 @@
+{
+  "version": "2",
+  "flowTitle": "Morning list: ready but not collected",
+  "trigger": {
+    "name": "trigger",
+    "type": "PIECE_TRIGGER",
+    "displayName": "Every day 6:00, Lagos time",
+    "valid": false,
+    "settings": {
+      "pieceName": "@taskade/piece-schedule",
+      "triggerName": "every_day",
+      "input": { "hour_of_the_day": 6, "timezone": "Africa/Lagos", "run_on_weekends": true }
+    }
+  },
+  "actions": [
+    {
+      "name": "find_ready",
+      "type": "PIECE",
+      "displayName": "Find tasks: status is ready",
+      "valid": false,
+      "settings": {
+        "pieceName": "@taskade/piece-taskade",
+        "actionName": "find_tasks",
+        "input": { "projectId": "proj-generators-in-shop", "searchCriteria": "status = ready", "maxResults": 100 }
+      }
+    },
+    {
+      "name": "send_list",
+      "type": "PIECE",
+      "displayName": "Send an email to gens@example.com",
+      "valid": false,
+      "settings": {
+        "pieceName": "@taskade/piece-taskade",
+        "actionName": "send_email",
+        "input": {
+          "to": "gens@example.com",
+          "subject": "Generators ready but not collected",
+          "message": "Good morning. Call these owners to carry their gen (check the balance before you release):\n\n{{find_ready}}"
+        }
+      }
+    }
+  ]
+}

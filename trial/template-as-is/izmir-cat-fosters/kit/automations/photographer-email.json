@@ -1,0 +1,37 @@
+{
+  "version": "2",
+  "flowTitle": "Tell the photographer: ready for a home",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Status becomes Ready for a home",
+    "valid": false,
+    "settings": {
+      "pieceName": "@taskade/piece-taskade",
+      "triggerName": "task_custom_field_updated",
+      "input": {
+        "projectId": "proj-foster-cats",
+        "fieldId": "@stat",
+        "valueBecomes": "ready"
+      }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Email the photographer",
+      "valid": false,
+      "settings": {
+        "pieceName": "@taskade/piece-gmail",
+        "actionName": "send_email",
+        "input": {
+          "receiver": [
+            "photos@example.com"
+          ],
+          "subject": "A cat is ready for a home",
+          "body_type": "plain_text",
+          "body": "Hello,\n\nA cat is ready for a home. Could you arrange a photo visit?\n\nCat: [insert the task content]\nFoster home: [insert the Foster home field]\n\nThank you"
+        }
+      }
+    }
+  ]
+}

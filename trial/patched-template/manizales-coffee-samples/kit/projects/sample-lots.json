@@ -1,0 +1,349 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@farm": {
+        "type": "string",
+        "displayName": "Farm"
+      },
+      "@process": {
+        "type": "Select",
+        "displayName": "Process",
+        "options": {
+          "washed": {
+            "id": "washed",
+            "name": "Washed",
+            "color": "#0ea5e9",
+            "rank": "0"
+          },
+          "honey": {
+            "id": "honey",
+            "name": "Honey",
+            "color": "#f59e0b",
+            "rank": "1"
+          },
+          "natural": {
+            "id": "natural",
+            "name": "Natural",
+            "color": "#ef4444",
+            "rank": "2"
+          }
+        }
+      },
+      "@score": {
+        "type": "number",
+        "displayName": "Cup Score"
+      },
+      "@bags": {
+        "type": "number",
+        "displayName": "Bags"
+      },
+      "@status": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "roasting": {
+            "id": "roasting",
+            "name": "Roasting",
+            "color": "#f97316",
+            "rank": "0"
+          },
+          "ready": {
+            "id": "ready",
+            "name": "Ready To Send",
+            "color": "#0ea5e9",
+            "rank": "1"
+          },
+          "sent": {
+            "id": "sent",
+            "name": "Sent",
+            "color": "#8b5cf6",
+            "rank": "2"
+          },
+          "sold": {
+            "id": "sold",
+            "name": "Sold",
+            "color": "#22c55e",
+            "rank": "3"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "root-lots",
+        "text": {
+          "ops": [
+            {
+              "insert": "Sample Lots"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "lot-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Colibrí Azul 14"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "Santa Brígida",
+              "@process": {
+                "type": "Select",
+                "optionId": "washed"
+              },
+              "@score": 86.5,
+              "@bags": 40,
+              "@status": {
+                "type": "Select",
+                "optionId": "ready"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "lot-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Neblina 3"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "El Recreo",
+              "@process": {
+                "type": "Select",
+                "optionId": "natural"
+              },
+              "@score": 88,
+              "@bags": 12,
+              "@status": {
+                "type": "Select",
+                "optionId": "sent"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "lot-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Peña Rosada 8"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "Los Nogales",
+              "@process": {
+                "type": "Select",
+                "optionId": "honey"
+              },
+              "@score": 85.25,
+              "@bags": 25,
+              "@status": {
+                "type": "Select",
+                "optionId": "roasting"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "lot-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Quebrada Seca 21"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "Santa Brígida",
+              "@process": {
+                "type": "Select",
+                "optionId": "washed"
+              },
+              "@score": 87.75,
+              "@bags": 18,
+              "@status": {
+                "type": "Select",
+                "optionId": "sent"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "lot-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Don Eusebio 5"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "Villa Dormida",
+              "@process": {
+                "type": "Select",
+                "optionId": "washed"
+              },
+              "@score": 84,
+              "@bags": 60,
+              "@status": {
+                "type": "Select",
+                "optionId": "sold"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "lot-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Mirador Viejo 17"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "El Recreo",
+              "@process": {
+                "type": "Select",
+                "optionId": "natural"
+              },
+              "@score": 86,
+              "@bags": 22,
+              "@status": {
+                "type": "Select",
+                "optionId": "roasting"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "lot-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Guacamaya 2"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "Los Nogales",
+              "@process": {
+                "type": "Select",
+                "optionId": "honey"
+              },
+              "@score": 87,
+              "@bags": 15,
+              "@status": {
+                "type": "Select",
+                "optionId": "ready"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "lot-8",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Tía Carlota 9"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@farm": "Villa Dormida",
+              "@process": {
+                "type": "Select",
+                "optionId": "natural"
+              },
+              "@score": 89.5,
+              "@bags": 8,
+              "@status": {
+                "type": "Select",
+                "optionId": "sold"
+              }
+            }
+          }
+        ],
+        "format": {
+          "node": "h1",
+          "children": null
+        }
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

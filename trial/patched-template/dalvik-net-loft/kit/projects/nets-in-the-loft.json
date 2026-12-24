@@ -1,0 +1,264 @@
+{
+  "type": "root",
+  "fields": {
+    "@boat": {
+      "type": "string",
+      "displayName": "Boat"
+    },
+    "@metres": {
+      "type": "number",
+      "displayName": "Metres torn"
+    },
+    "@needed": {
+      "type": "DateTime",
+      "title": "Needed by"
+    },
+    "@status": {
+      "type": "Select",
+      "displayName": "Status",
+      "options": {
+        "waiting": {
+          "id": "waiting",
+          "name": "Waiting",
+          "color": "#f59e0b",
+          "rank": "0"
+        },
+        "floor": {
+          "id": "floor",
+          "name": "On the floor",
+          "color": "#0ea5e9",
+          "rank": "1"
+        },
+        "done": {
+          "id": "done",
+          "name": "Done",
+          "color": "#22c55e",
+          "rank": "2"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "root-nets",
+      "text": {
+        "ops": [
+          {
+            "insert": "Nets in the Loft"
+          },
+          {
+            "insert": "\n",
+            "attributes": {
+              "paragraph": true
+            }
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": [
+        {
+          "type": "text",
+          "id": "net-1",
+          "text": {
+            "ops": [
+              {
+                "insert": "Red float lumpfish net"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "completed": false,
+          "children": [],
+          "attributes": {
+            "@boat": "Hafrún Sól",
+            "@metres": 14,
+            "@needed": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-21"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "waiting"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "net-2",
+          "text": {
+            "ops": [
+              {
+                "insert": "Old blue cod trawl"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "completed": false,
+          "children": [],
+          "attributes": {
+            "@boat": "Litli Kári",
+            "@metres": 60,
+            "@needed": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-14"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "floor"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "net-3",
+          "text": {
+            "ops": [
+              {
+                "insert": "Patched haddock seine"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "completed": false,
+          "children": [],
+          "attributes": {
+            "@boat": "Stormsvala",
+            "@metres": 35,
+            "@needed": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-25"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "waiting"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "net-4",
+          "text": {
+            "ops": [
+              {
+                "insert": "Twin bag shrimp trawl"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "completed": true,
+          "children": [],
+          "attributes": {
+            "@boat": "Gamla Fríða",
+            "@metres": 22,
+            "@needed": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-05"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "done"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "net-5",
+          "text": {
+            "ops": [
+              {
+                "insert": "Long plaice net"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "completed": false,
+          "children": [],
+          "attributes": {
+            "@boat": "Hafrún Sól",
+            "@metres": 9,
+            "@needed": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-29"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "waiting"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "net-6",
+          "text": {
+            "ops": [
+              {
+                "insert": "Black capelin purse"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "completed": false,
+          "children": [],
+          "attributes": {
+            "@boat": "Stormsvala",
+            "@metres": 110,
+            "@needed": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-02-02"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "floor"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

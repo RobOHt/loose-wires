@@ -1,0 +1,54 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@client": {
+        "type": "string",
+        "displayName": "Client"
+      },
+      "@problem": {
+        "type": "string",
+        "displayName": "Problem"
+      },
+      "@phone": {
+        "type": "string",
+        "displayName": "Phone"
+      },
+      "@preferred_day": {
+        "type": "DateTime",
+        "title": "Preferred Day"
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "root-extra-visits",
+        "text": {
+          "ops": [
+            {
+              "insert": "Extra Visits"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "format": {
+          "node": "h1",
+          "children": "bullet"
+        },
+        "children": []
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "🛟"
+    }
+  }
+}

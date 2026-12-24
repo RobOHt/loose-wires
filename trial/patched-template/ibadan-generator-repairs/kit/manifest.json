@@ -1,0 +1,12 @@
+{
+  "formatVersion": "1.0",
+  "name": "Generators in Shop",
+  "version": "1.0.0",
+  "description": "Job list for a generator repair shop: the list, a page to view it and add new generators, a helper, and a morning email of the ones ready but not collected.",
+  "tags": [
+    "repairs",
+    "generators"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

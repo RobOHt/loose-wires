@@ -1,0 +1,119 @@
+{
+  "version": "2",
+  "flowTitle": "Broken tools go to Being Fixed",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "When Condition changes",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-taskade",
+      "pieceVersion": "BLANK",
+      "triggerName": "task.custom_attribute_updated",
+      "input": {
+        "fieldId": "@cond",
+        "projectId": {
+          "type": "flow-template-variable-input-type",
+          "id": "Tsh3LfToolShelf1"
+        }
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "check-broken",
+      "valid": true,
+      "displayName": "Is it Broken?",
+      "type": "BRANCH",
+      "settings": {},
+      "paths": [
+        {
+          "name": "is-broken",
+          "valid": true,
+          "displayName": "Broken, and On The Shelf or Out",
+          "type": "BRANCH_PATH",
+          "settings": {
+            "ruleset": {
+              "type": "CUSTOM",
+              "input": {
+                "type": "or",
+                "value": [
+                  {
+                    "type": "and",
+                    "value": [
+                      {
+                        "condition": "text_matches",
+                        "id": "broken-1",
+                        "data": "{{ trigger['Tsh3LfToolShelf1/fields/@cond'] }}",
+                        "comparator": "Broken"
+                      },
+                      {
+                        "condition": "text_matches",
+                        "id": "status-1",
+                        "data": "{{ trigger['Tsh3LfToolShelf1/fields/@status'] }}",
+                        "comparator": "On The Shelf"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "and",
+                    "value": [
+                      {
+                        "condition": "text_matches",
+                        "id": "broken-2",
+                        "data": "{{ trigger['Tsh3LfToolShelf1/fields/@cond'] }}",
+                        "comparator": "Broken"
+                      },
+                      {
+                        "condition": "text_matches",
+                        "id": "status-2",
+                        "data": "{{ trigger['Tsh3LfToolShelf1/fields/@status'] }}",
+                        "comparator": "Out"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "actions": [
+            {
+              "name": "set-being-fixed",
+              "valid": true,
+              "displayName": "Set Status to Being Fixed",
+              "type": "PIECE",
+              "settings": {
+                "pieceName": "@taskade/automade-internalpiece-taskade",
+                "pieceVersion": "BLANK",
+                "actionName": "updateCustomFields",
+                "input": {
+                  "projectId": {
+                    "type": "flow-template-variable-input-type",
+                    "id": "Tsh3LfToolShelf1"
+                  },
+                  "nodeId": "{{ trigger[\"nodeId\"] }}",
+                  "fields": {
+                    "@status": {
+                      "fieldId": "@status",
+                      "rank": "0",
+                      "data": {
+                        "value": "Being Fixed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "Tsh3LfToolShelf1": {
+      "id": "Tsh3LfToolShelf1",
+      "rank": "a0",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

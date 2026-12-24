@@ -1,0 +1,34 @@
+{
+  "version": "2",
+  "flowTitle": "Extra Visit Email",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "New extra visit request",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-taskade",
+      "triggerName": "task.added",
+      "input": {
+        "projectId": "proj-extra-visits"
+      }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Email the service desk",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/automade-piece-gmail",
+        "actionName": "sendEmail",
+        "input": {
+          "to": [
+            "service@example.com"
+          ],
+          "subject": "Extra visit request",
+          "bodyText": "A client asks for an extra visit.\n\n{{trigger.nodeText}}\n\nSee the Extra Visits list in Taskade for the preferred day."
+        }
+      }
+    }
+  ]
+}

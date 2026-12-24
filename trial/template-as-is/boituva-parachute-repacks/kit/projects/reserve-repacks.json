@@ -1,0 +1,379 @@
+{
+  "root": {
+    "type": "root",
+    "children": [
+      {
+        "type": "text",
+        "id": "root",
+        "text": {
+          "ops": [
+            {
+              "insert": "Reserve Repacks"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "rig-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Saci 135"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@owner": "Ademir Quintela",
+              "@jumps": 88,
+              "@rpdue": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-22",
+                  "time": "00:00:00"
+                }
+              },
+              "@stat0": {
+                "type": "Select",
+                "optionId": "flying"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "rig-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Gavião Preto"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@owner": "Rosane Takeda",
+              "@jumps": 140,
+              "@rpdue": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-19",
+                  "time": "00:00:00"
+                }
+              },
+              "@stat0": {
+                "type": "Select",
+                "optionId": "loft"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "rig-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Cometa Laranja"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@owner": "Heitor Vasques",
+              "@jumps": 35,
+              "@rpdue": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-05-14",
+                  "time": "00:00:00"
+                }
+              },
+              "@stat0": {
+                "type": "Select",
+                "optionId": "flying"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "rig-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Vó Nair"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@owner": "Heitor Vasques",
+              "@jumps": 212,
+              "@rpdue": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-17",
+                  "time": "00:00:00"
+                }
+              },
+              "@stat0": {
+                "type": "Select",
+                "optionId": "grounded"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "rig-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Trovoada 170"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@owner": "Lívia Monteclaro",
+              "@jumps": 97,
+              "@rpdue": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-02-26",
+                  "time": "00:00:00"
+                }
+              },
+              "@stat0": {
+                "type": "Select",
+                "optionId": "flying"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "rig-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Beija-Flor 120"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@owner": "Rosane Takeda",
+              "@jumps": 61,
+              "@rpdue": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-06-15",
+                  "time": "00:00:00"
+                }
+              },
+              "@stat0": {
+                "type": "Select",
+                "optionId": "flying"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "rig-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Urubu Rei"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@owner": "Caio Brandt",
+              "@jumps": 175,
+              "@rpdue": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-29",
+                  "time": "00:00:00"
+                }
+              },
+              "@stat0": {
+                "type": "Select",
+                "optionId": "loft"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "fields": {
+      "@owner": {
+        "type": "string",
+        "displayName": "Owner"
+      },
+      "@jumps": {
+        "type": "number",
+        "displayName": "Jumps since service",
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@rpdue": {
+        "type": "DateTime",
+        "title": "Repack due"
+      },
+      "@stat0": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "flying": {
+            "id": "flying",
+            "name": "Flying",
+            "color": "#1B7F3A",
+            "rank": "0"
+          },
+          "loft": {
+            "id": "loft",
+            "name": "In the loft",
+            "color": "#B7791F",
+            "rank": "1"
+          },
+          "grounded": {
+            "id": "grounded",
+            "name": "Grounded",
+            "color": "#C0262C",
+            "rank": "2"
+          }
+        }
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "V",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "a",
+            "name": "Rig",
+            "width": 220
+          },
+          "/attributes/@owner": {
+            "id": "/attributes/@owner",
+            "fieldPath": "/attributes/@owner",
+            "rank": "b"
+          },
+          "/attributes/@jumps": {
+            "id": "/attributes/@jumps",
+            "fieldPath": "/attributes/@jumps",
+            "rank": "c"
+          },
+          "/attributes/@rpdue": {
+            "id": "/attributes/@rpdue",
+            "fieldPath": "/attributes/@rpdue",
+            "rank": "d"
+          },
+          "/attributes/@stat0": {
+            "id": "/attributes/@stat0",
+            "fieldPath": "/attributes/@stat0",
+            "rank": "e"
+          },
+          "/attributes/agent": {
+            "id": "/attributes/agent",
+            "fieldPath": "/attributes/agent",
+            "rank": "f",
+            "hidden": true
+          },
+          "/attributes/date": {
+            "id": "/attributes/date",
+            "fieldPath": "/attributes/date",
+            "rank": "g",
+            "hidden": true
+          },
+          "/attributes/assignee": {
+            "id": "/attributes/assignee",
+            "fieldPath": "/attributes/assignee",
+            "rank": "h",
+            "hidden": true
+          },
+          "/attributes/comment": {
+            "id": "/attributes/comment",
+            "fieldPath": "/attributes/comment",
+            "rank": "i",
+            "hidden": true
+          },
+          "/attributes/reaction": {
+            "id": "/attributes/reaction",
+            "fieldPath": "/attributes/reaction",
+            "rank": "j",
+            "hidden": true
+          },
+          "/attributes/timer": {
+            "id": "/attributes/timer",
+            "fieldPath": "/attributes/timer",
+            "rank": "k",
+            "hidden": true
+          },
+          "/attributes/media": {
+            "id": "/attributes/media",
+            "fieldPath": "/attributes/media",
+            "rank": "l",
+            "hidden": true
+          }
+        }
+      }
+    }
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

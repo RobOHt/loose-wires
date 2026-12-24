@@ -1,0 +1,301 @@
+{
+  "type": "root",
+  "fields": {
+    "@sells": {
+      "type": "string",
+      "displayName": "Sells"
+    },
+    "@pitch": {
+      "type": "number",
+      "displayName": "Pitch number"
+    },
+    "@paid": {
+      "type": "DateTime",
+      "title": "Paid until"
+    },
+    "@status": {
+      "type": "Select",
+      "displayName": "Status",
+      "options": {
+        "Applied": {
+          "id": "Applied",
+          "name": "Applied",
+          "color": "#0ea5e9",
+          "rank": "0"
+        },
+        "Active": {
+          "id": "Active",
+          "name": "Active",
+          "color": "#22c55e",
+          "rank": "1"
+        },
+        "On leave": {
+          "id": "On leave",
+          "name": "On leave",
+          "color": "#f59e0b",
+          "rank": "2"
+        },
+        "Stopped": {
+          "id": "Stopped",
+          "name": "Stopped",
+          "color": "#94a3b8",
+          "rank": "3"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "root-market-stalls",
+      "text": {
+        "ops": [
+          {
+            "insert": "Market Stalls"
+          },
+          {
+            "insert": "\n"
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": [
+        {
+          "type": "text",
+          "id": "stall-1",
+          "text": {
+            "ops": [
+              {
+                "insert": "Satay Tiga Payung"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "chicken and beef satay",
+            "@pitch": 12,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-31"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "Active"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "stall-2",
+          "text": {
+            "ops": [
+              {
+                "insert": "Lucky Otter Socks"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "socks and towels",
+            "@pitch": 18,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-02-28"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "Active"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "stall-3",
+          "text": {
+            "ops": [
+              {
+                "insert": "Kak Melur Apam Balik"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "peanut pancakes",
+            "@pitch": 7,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-14"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "On leave"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "stall-4",
+          "text": {
+            "ops": [
+              {
+                "insert": "Moonlight Phone Covers"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "phone covers and cables",
+            "@pitch": 33,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-31"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "Active"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "stall-5",
+          "text": {
+            "ops": [
+              {
+                "insert": "Nenek Puteh Kuih"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "steamed kuih",
+            "@pitch": 21,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-30"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "Stopped"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "stall-6",
+          "text": {
+            "ops": [
+              {
+                "insert": "Raju Brothers Sugarcane"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "sugarcane juice",
+            "@pitch": 4,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-03-31"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "Active"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "stall-7",
+          "text": {
+            "ops": [
+              {
+                "insert": "Paper Lantern Toys"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "wooden toys",
+            "@pitch": 26,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-28"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "On leave"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "stall-8",
+          "text": {
+            "ops": [
+              {
+                "insert": "Durian Hujung Jalan"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@sells": "durian by the kilo",
+            "@pitch": 40,
+            "@paid": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-21"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "Active"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

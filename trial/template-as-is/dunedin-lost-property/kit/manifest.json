@@ -1,0 +1,13 @@
+{
+  "formatVersion": "1.0",
+  "name": "Depot Lost Property",
+  "version": "1.0.0",
+  "author": "Dunedin bus depot",
+  "description": "Lost property for a Dunedin bus depot: the Found Items list, a page to view and add items, a helper for phone enquiries and a Friday email of what is still waiting.",
+  "tags": [
+    "lost-property",
+    "transport"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

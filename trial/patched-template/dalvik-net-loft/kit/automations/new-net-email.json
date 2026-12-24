@@ -1,0 +1,34 @@
+{
+  "version": "2",
+  "flowTitle": "Email the loft about a new net",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Net added to Nets in the Loft",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/piece-taskade",
+      "triggerName": "task.added",
+      "input": {
+        "projectId": "proj-nets-in-the-loft"
+      }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Email loft@example.com",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/piece-gmail",
+        "actionName": "sendEmail",
+        "input": {
+          "to": [
+            "loft@example.com"
+          ],
+          "subject": "New net from {{trigger.Boat}}, needed {{trigger[\"Needed by\"]}}",
+          "bodyText": "A new net is in Nets in the Loft.\n\nNet: {{trigger.nodeText}}\nBoat: {{trigger.Boat}}\nNeeded by: {{trigger[\"Needed by\"]}}\n\n{{trigger.projectLink}}"
+        }
+      }
+    }
+  ]
+}

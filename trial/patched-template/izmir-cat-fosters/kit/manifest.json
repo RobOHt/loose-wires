@@ -1,0 +1,13 @@
+{
+  "formatVersion": "1.0",
+  "name": "Izmir Foster Cats",
+  "version": "1.0.0",
+  "description": "Foster Cats and Adoption Requests lists, a Cat Helper agent, a photographer email automation and an app page for a volunteer cat foster group in Izmir.",
+  "tags": [
+    "cats",
+    "foster",
+    "adoption"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

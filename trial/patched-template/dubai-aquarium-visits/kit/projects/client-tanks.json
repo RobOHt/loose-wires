@@ -1,0 +1,277 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@area": {
+        "type": "string",
+        "displayName": "Area"
+      },
+      "@litres": {
+        "type": "number",
+        "displayName": "Litres"
+      },
+      "@water": {
+        "type": "Select",
+        "displayName": "Water",
+        "options": {
+          "fresh": {
+            "id": "fresh",
+            "name": "Fresh",
+            "color": "#22c55e",
+            "rank": "0"
+          },
+          "salt": {
+            "id": "salt",
+            "name": "Salt",
+            "color": "#0ea5e9",
+            "rank": "1"
+          },
+          "brackish": {
+            "id": "brackish",
+            "name": "Brackish",
+            "color": "#f59e0b",
+            "rank": "2"
+          }
+        }
+      },
+      "@next_visit": {
+        "type": "DateTime",
+        "title": "Next Visit"
+      },
+      "@technician": {
+        "type": "string",
+        "displayName": "Technician"
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "root-client-tanks",
+        "text": {
+          "ops": [
+            {
+              "insert": "Client Tanks"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "format": {
+          "node": "h1",
+          "children": "bullet"
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "tank-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Marble Heron Hotel"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@area": "Business Bay",
+              "@litres": 4200,
+              "@water": {
+                "type": "Select",
+                "optionId": "salt"
+              },
+              "@next_visit": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-19"
+                }
+              },
+              "@technician": "Ramil"
+            }
+          },
+          {
+            "type": "text",
+            "id": "tank-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Zomorrod Villa"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@area": "Jumeirah",
+              "@litres": 900,
+              "@water": {
+                "type": "Select",
+                "optionId": "salt"
+              },
+              "@next_visit": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-20"
+                }
+              },
+              "@technician": "Sunil"
+            }
+          },
+          {
+            "type": "text",
+            "id": "tank-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Purple Camel Dental Clinic"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@area": "Deira",
+              "@litres": 350,
+              "@water": {
+                "type": "Select",
+                "optionId": "fresh"
+              },
+              "@next_visit": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-18"
+                }
+              },
+              "@technician": "Ramil"
+            }
+          },
+          {
+            "type": "text",
+            "id": "tank-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Saffron Kite Lounge"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@area": "Al Barsha",
+              "@litres": 1600,
+              "@water": {
+                "type": "Select",
+                "optionId": "brackish"
+              },
+              "@next_visit": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-21"
+                }
+              },
+              "@technician": "Joseph"
+            }
+          },
+          {
+            "type": "text",
+            "id": "tank-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Dune Lantern Spa"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@area": "Mirdif",
+              "@litres": 1250,
+              "@water": {
+                "type": "Select",
+                "optionId": "salt"
+              },
+              "@next_visit": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-25"
+                }
+              },
+              "@technician": "Sunil"
+            }
+          },
+          {
+            "type": "text",
+            "id": "tank-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Captain Yusuf Showroom"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@area": "Al Quoz",
+              "@litres": 2800,
+              "@water": {
+                "type": "Select",
+                "optionId": "fresh"
+              },
+              "@next_visit": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-22"
+                }
+              },
+              "@technician": "Joseph"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "🐠"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "model": "claude-sonnet-5-6",
+ "seconds": 591,
+ "turns": 22,
+ "usd": 0.7481,
+ "brief": "dunedin-lost-property",
+ "arm": "patched",
+ "builds": true,
+ "imports": true,
+ "opens": true,
+ "appId": "default",
+ "compiles": true,
+ "shown": 7,
+ "rows": 7,
+ "typedIn": 0,
+ "cells": 35,
+ "cellsTotal": 35,
+ "blank": [],
+ "grid": [
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111"
+ ],
+ "save": "saved",
+ "lost": [],
+ "newRowShown": true,
+ "helper": true,
+ "notes": []
+}

@@ -1,0 +1,10 @@
+{
+  "formatVersion": "1.0",
+  "name": "Moose Jaw Tool Library",
+  "version": "1.0.0",
+  "author": "Moose Jaw Tool Library",
+  "description": "The Tool Shelf list, a page to see it and offer old tools, a helper for the Saturday crew, and an automation for broken tools.",
+  "tags": ["tool-library", "inventory", "volunteers"],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

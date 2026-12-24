@@ -1,0 +1,33 @@
+{
+ "model": "claude-sonnet-5-6",
+ "seconds": 533,
+ "turns": 30,
+ "usd": 1.2412,
+ "brief": "boituva-parachute-repacks",
+ "arm": "asis2",
+ "builds": true,
+ "imports": true,
+ "opens": false,
+ "appId": "app-repack-board",
+ "compiles": true,
+ "shown": 7,
+ "rows": 7,
+ "typedIn": 0,
+ "cells": 35,
+ "cellsTotal": 35,
+ "blank": [],
+ "grid": [
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111"
+ ],
+ "save": "saved",
+ "lost": [],
+ "newRowShown": null,
+ "helper": true,
+ "notes": []
+}

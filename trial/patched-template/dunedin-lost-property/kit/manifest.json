@@ -1,0 +1,12 @@
+{
+  "formatVersion": "1.0",
+  "name": "Depot Lost Property",
+  "version": "1.0.0",
+  "author": "Graeme",
+  "description": "Found items at a Dunedin bus depot: one list, a page for drivers, a helper for the office and a Friday email of what is still waiting.",
+  "tags": [
+    "lost-property"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

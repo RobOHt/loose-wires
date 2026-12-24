@@ -1,0 +1,235 @@
+{
+  "root": {
+    "type": "root",
+    "children": [
+      {
+        "type": "text",
+        "id": "foster-cats-title",
+        "text": {
+          "ops": [
+            {
+              "insert": "Foster Cats"
+            },
+            {
+              "insert": "\n"
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "cat-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Karabiber"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@home": "Zerrin",
+              "@age": 4,
+              "@vacc": "2027-01-25",
+              "@stat": "ready"
+            }
+          },
+          {
+            "type": "text",
+            "id": "cat-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Limonata"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@home": "Zerrin",
+              "@age": 2,
+              "@vacc": "2027-01-18",
+              "@stat": "young"
+            }
+          },
+          {
+            "type": "text",
+            "id": "cat-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Pamuk Dede"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@home": "Hülya",
+              "@age": 108,
+              "@vacc": "2027-02-12",
+              "@stat": "treatment"
+            }
+          },
+          {
+            "type": "text",
+            "id": "cat-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Turşu Bey"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@home": "Defne",
+              "@age": 7,
+              "@vacc": "2027-02-03",
+              "@stat": "ready"
+            }
+          },
+          {
+            "type": "text",
+            "id": "cat-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Portakal"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@home": "Oya",
+              "@age": 14,
+              "@vacc": "2027-03-22",
+              "@stat": "adopted"
+            }
+          },
+          {
+            "type": "text",
+            "id": "cat-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Boncuk Teyze"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@home": "Defne",
+              "@age": 60,
+              "@vacc": "2027-01-29",
+              "@stat": "treatment"
+            }
+          },
+          {
+            "type": "text",
+            "id": "cat-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Gece Yarısı"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@home": "Hülya",
+              "@age": 11,
+              "@vacc": "2027-02-08",
+              "@stat": "ready"
+            }
+          }
+        ],
+        "format": {
+          "node": "h1",
+          "children": null
+        }
+      }
+    ],
+    "fields": {
+      "@home": {
+        "id": "@home",
+        "data": {
+          "type": "string",
+          "displayName": "Foster home"
+        }
+      },
+      "@age": {
+        "id": "@age",
+        "data": {
+          "type": "number",
+          "displayName": "Age in months",
+          "render": {
+            "type": "text"
+          },
+          "format": {
+            "type": "decimal"
+          }
+        }
+      },
+      "@vacc": {
+        "id": "@vacc",
+        "data": {
+          "type": "DateTime",
+          "displayName": "Next vaccine"
+        }
+      },
+      "@stat": {
+        "id": "@stat",
+        "data": {
+          "type": "Select",
+          "displayName": "Status",
+          "options": {
+            "young": {
+              "id": "young",
+              "name": "Too young",
+              "rank": "a0"
+            },
+            "treatment": {
+              "id": "treatment",
+              "name": "In treatment",
+              "rank": "a1"
+            },
+            "ready": {
+              "id": "ready",
+              "name": "Ready for a home",
+              "rank": "a2"
+            },
+            "adopted": {
+              "id": "adopted",
+              "name": "Adopted",
+              "rank": "a3"
+            }
+          }
+        }
+      }
+    }
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "version": "2",
+  "flowTitle": "Friday Waiting Email",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Every Friday at 4 pm",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-schedule",
+      "pieceVersion": "1.0.0",
+      "triggerName": "schedule.weekly",
+      "input": {
+        "timezone": "Pacific/Auckland",
+        "dayOfWeek": [
+          "Friday"
+        ],
+        "timeOfDay": "4:00 PM"
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "5b0c2f6e-3a41-4c8d-9a57-1f2e6d8b4c10",
+      "valid": true,
+      "displayName": "Find every row in Found Items",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "tasks.find",
+        "input": {
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "proj-found-items"
+          },
+          "rowsToReturn": "all_matching_rows",
+          "noTasksFoundBehavior": "continue"
+        }
+      }
+    },
+    {
+      "name": "8e1d7a92-6c35-4f0b-b2a4-9d3c5e7f1a22",
+      "valid": true,
+      "displayName": "Write the list of Waiting items",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-openai",
+        "pieceVersion": "1.0.0",
+        "actionName": "ai.generate",
+        "input": {
+          "input": "{{ 5b0c2f6e-3a41-4c8d-9a57-1f2e6d8b4c10[\"result\"] }}",
+          "prompt": "The input holds the rows of a lost property list. Write the body of an email in simple HTML. Include every row whose Status is Waiting and no other row. Make one table with the columns Item, Bus route, Found on, Shelf, oldest first, and state the number of Waiting items above it. Copy values exactly and never invent, merge or leave out a row. If no row is Waiting, say that nothing is waiting. Return only the HTML, with no code fence."
+        }
+      }
+    },
+    {
+      "name": "c47a9e13-2b58-4d6a-8f91-0a6b3d2c5e34",
+      "valid": true,
+      "displayName": "Email depot@example.com",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-piece-gmail",
+        "pieceVersion": "1.0.0",
+        "actionName": "sendEmail",
+        "input": {
+          "to": "depot@example.com",
+          "subject": "Lost property: items still waiting",
+          "bodyHtml": "{{ 8e1d7a92-6c35-4f0b-b2a4-9d3c5e7f1a22[\"result\"] }}"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "proj-found-items": {
+      "id": "proj-found-items",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

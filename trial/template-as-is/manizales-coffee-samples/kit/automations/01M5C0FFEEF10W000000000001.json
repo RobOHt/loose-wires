@@ -1,0 +1,120 @@
+{
+  "version": "2",
+  "flowTitle": "Sample Request: save and thank the buyer",
+  "trigger": {
+    "type": "FORM",
+    "displayName": "Ask for a sample",
+    "settings": {
+      "description": "",
+      "isEndPageEnabled": false,
+      "inputs": [
+        {
+          "id": "buyer",
+          "title": "Buyer",
+          "description": "",
+          "required": true,
+          "type": "short_text"
+        },
+        {
+          "id": "email",
+          "title": "Email",
+          "description": "",
+          "required": true,
+          "type": "short_text",
+          "format": {
+            "type": "email"
+          }
+        },
+        {
+          "id": "lot",
+          "title": "Lot",
+          "description": "",
+          "required": true,
+          "type": "short_text"
+        },
+        {
+          "id": "grams",
+          "title": "Grams",
+          "description": "",
+          "required": true,
+          "type": "number"
+        }
+      ]
+    }
+  },
+  "actions": [
+    {
+      "name": "726643e0-0b17-5d92-b0f5-cfa174db4d15",
+      "valid": true,
+      "displayName": "Save to Sample Requests",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "task.create",
+        "input": {
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "Hn3cW8yZaD5gJkM6"
+          },
+          "position": "beforeend",
+          "content": "Request from {{ trigger[\"buyer\"] }}: {{ trigger[\"lot\"] }}",
+          "fields": {
+            "@byr01": {
+              "fieldId": "@byr01",
+              "rank": "0",
+              "data": {
+                "value": "{{ trigger[\"buyer\"] }}"
+              }
+            },
+            "@eml01": {
+              "fieldId": "@eml01",
+              "rank": "1",
+              "data": {
+                "value": "{{ trigger[\"email\"] }}"
+              }
+            },
+            "@lot01": {
+              "fieldId": "@lot01",
+              "rank": "2",
+              "data": {
+                "value": "{{ trigger[\"lot\"] }}"
+              }
+            },
+            "@grm01": {
+              "fieldId": "@grm01",
+              "rank": "3",
+              "data": {
+                "value": "{{ trigger[\"grams\"] }}"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5b449b92-d317-5872-9365-8eec24959df4",
+      "valid": false,
+      "displayName": "Email the thank you to the buyer",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-piece-gmail",
+        "pieceVersion": "BLANK",
+        "actionName": "sendEmail",
+        "input": {
+          "to": "{{ trigger[\"email\"] }}",
+          "subject": "Thank you for your sample request: {{ trigger[\"lot\"] }}",
+          "body": "Dear {{ trigger[\"buyer\"] }},\n\nThank you for asking for a sample of {{ trigger[\"lot\"] }}. We received your request and we will write to you about it.\n\nWith gratitude from Manizales"
+        }
+      }
+    }
+  ],
+  "variables": {
+    "Hn3cW8yZaD5gJkM6": {
+      "id": "Hn3cW8yZaD5gJkM6",
+      "rank": "a0",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

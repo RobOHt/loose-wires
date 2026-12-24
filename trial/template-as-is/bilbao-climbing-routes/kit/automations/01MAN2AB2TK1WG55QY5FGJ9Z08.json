@@ -1,0 +1,60 @@
+{
+  "version": "2",
+  "flowTitle": "Loose hold: email the setters",
+  "trigger": {
+    "type": "FORM",
+    "displayName": "Loose hold reported",
+    "valid": true,
+    "settings": {
+      "description": "A climber reports a bad hold.",
+      "inputs": [
+        {
+          "id": "route",
+          "title": "Route",
+          "description": "",
+          "required": true,
+          "type": "short_text"
+        },
+        {
+          "id": "colour",
+          "title": "Hold colour",
+          "description": "",
+          "required": true,
+          "type": "short_text"
+        },
+        {
+          "id": "what",
+          "title": "What happens",
+          "description": "",
+          "required": true,
+          "type": "long_text"
+        },
+        {
+          "id": "climber",
+          "title": "Climber",
+          "description": "",
+          "required": false,
+          "type": "short_text"
+        }
+      ],
+      "isEndPageEnabled": false
+    }
+  },
+  "actions": [
+    {
+      "name": "email-setters",
+      "type": "PIECE",
+      "displayName": "Email the setters",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/automade-piece-gmail",
+        "actionName": "sendEmail",
+        "input": {
+          "to": "setters@example.com",
+          "subject": "Loose hold on {{ trigger[\"route\"] }}",
+          "bodyText": "Route: {{ trigger[\"route\"] }}\nWhat happens: {{ trigger[\"what\"] }}\nHold colour: {{ trigger[\"colour\"] }}\nClimber: {{ trigger[\"climber\"] }}"
+        }
+      }
+    }
+  ]
+}

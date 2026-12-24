@@ -1,0 +1,410 @@
+{
+  "root": {
+    "type": "root",
+    "children": [
+      {
+        "type": "text",
+        "id": "root-market-stalls",
+        "text": {
+          "ops": [
+            {
+              "insert": "Market Stalls"
+            },
+            {
+              "insert": "\n",
+              "attributes": {
+                "paragraph": true
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "stall-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Satay Tiga Payung"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "chicken and beef satay",
+              "@pitch": 12,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-31",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "Active"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "stall-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Lucky Otter Socks"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "socks and towels",
+              "@pitch": 18,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-02-28",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "Active"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "stall-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Kak Melur Apam Balik"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "peanut pancakes",
+              "@pitch": 7,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-14",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "On leave"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "stall-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Moonlight Phone Covers"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "phone covers and cables",
+              "@pitch": 33,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-31",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "Active"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "stall-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Nenek Puteh Kuih"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "steamed kuih",
+              "@pitch": 21,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-30",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "Stopped"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "stall-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Raju Brothers Sugarcane"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "sugarcane juice",
+              "@pitch": 4,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-03-31",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "Active"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "stall-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Paper Lantern Toys"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "wooden toys",
+              "@pitch": 26,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-28",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "On leave"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "id": "stall-8",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Durian Hujung Jalan"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "text",
+              "children": null
+            },
+            "attributes": {
+              "@sells": "durian by the kilo",
+              "@pitch": 40,
+              "@paidu": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2027-01-21",
+                  "timezone": "Asia/Kuala_Lumpur"
+                }
+              },
+              "@stats": {
+                "type": "Select",
+                "optionId": "Active"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "fields": {
+      "@sells": {
+        "type": "string",
+        "displayName": "Sells"
+      },
+      "@pitch": {
+        "type": "number",
+        "displayName": "Pitch number",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@paidu": {
+        "type": "DateTime",
+        "title": "Paid until",
+        "displayName": "Paid until"
+      },
+      "@stats": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "Applied": {
+            "id": "Applied",
+            "name": "Applied",
+            "color": "#4A90D9",
+            "rank": "0"
+          },
+          "Active": {
+            "id": "Active",
+            "name": "Active",
+            "color": "#7ED321",
+            "rank": "1"
+          },
+          "On leave": {
+            "id": "On leave",
+            "name": "On leave",
+            "color": "#F5A623",
+            "rank": "2"
+          },
+          "Stopped": {
+            "id": "Stopped",
+            "name": "Stopped",
+            "color": "#9B9B9B",
+            "rank": "3"
+          }
+        }
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "A",
+        "columns": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "0"
+          },
+          "/attributes/@sells": {
+            "id": "/attributes/@sells",
+            "fieldPath": "/attributes/@sells",
+            "rank": "1"
+          },
+          "/attributes/@pitch": {
+            "id": "/attributes/@pitch",
+            "fieldPath": "/attributes/@pitch",
+            "rank": "2"
+          },
+          "/attributes/@paidu": {
+            "id": "/attributes/@paidu",
+            "fieldPath": "/attributes/@paidu",
+            "rank": "3"
+          },
+          "/attributes/@stats": {
+            "id": "/attributes/@stats",
+            "fieldPath": "/attributes/@stats",
+            "rank": "4"
+          }
+        }
+      }
+    }
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

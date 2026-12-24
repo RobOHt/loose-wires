@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1.0",
+  "name": "Reserve Repacks",
+  "version": "1.0.0",
+  "author": "Robin Zhong",
+  "description": "Reserve repack dates for the rigs at a skydiving field: the list, a drop-off form, a desk helper and a jump-count reset.",
+  "tags": [
+    "skydiving",
+    "rigging",
+    "reserve-repack"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

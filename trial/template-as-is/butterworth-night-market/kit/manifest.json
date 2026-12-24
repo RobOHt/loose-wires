@@ -1,0 +1,13 @@
+{
+  "formatVersion": "1.0",
+  "name": "Butterworth Night Market",
+  "version": "1.0.0",
+  "author": "Mei Fong",
+  "description": "Stall list, stall applications and a helper for the Thursday night market in Butterworth.",
+  "tags": [
+    "night-market",
+    "stalls"
+  ],
+  "icon": "media/icon.svg",
+  "minPlatformVersion": "2025.1"
+}

@@ -1,0 +1,257 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@item": {
+        "type": "string",
+        "displayName": "Item"
+      },
+      "@route": {
+        "type": "number",
+        "displayName": "Bus route"
+      },
+      "@found": {
+        "type": "DateTime",
+        "displayName": "Found on"
+      },
+      "@shelf": {
+        "type": "string",
+        "displayName": "Shelf"
+      },
+      "@status": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "Waiting": {
+            "id": "Waiting",
+            "name": "Waiting",
+            "color": "#B7791F",
+            "rank": "0"
+          },
+          "Claimed": {
+            "id": "Claimed",
+            "name": "Claimed",
+            "color": "#2F855A",
+            "rank": "1"
+          },
+          "Sent to charity": {
+            "id": "Sent to charity",
+            "name": "Sent to charity",
+            "color": "#718096",
+            "rank": "2"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "found-items",
+        "text": {
+          "ops": [
+            {
+              "insert": "Found Items"
+            },
+            {
+              "insert": "\n"
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "item-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@item": "Tartan umbrella with duck handle",
+              "@route": 8,
+              "@found": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-21"
+                }
+              },
+              "@shelf": "B2",
+              "@status": {
+                "type": "Select",
+                "optionId": "Waiting"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "item-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@item": "Left cricket glove",
+              "@route": 63,
+              "@found": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-18"
+                }
+              },
+              "@shelf": "A1",
+              "@status": {
+                "type": "Select",
+                "optionId": "Waiting"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "item-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@item": "Trombone in black case",
+              "@route": 8,
+              "@found": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-14"
+                }
+              },
+              "@shelf": "Floor",
+              "@status": {
+                "type": "Select",
+                "optionId": "Claimed"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "item-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@item": "Green lunchbox marked Wiremu",
+              "@route": 8,
+              "@found": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-22"
+                }
+              },
+              "@shelf": "B2",
+              "@status": {
+                "type": "Select",
+                "optionId": "Waiting"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "item-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@item": "Knitted possum scarf",
+              "@route": 37,
+              "@found": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-11-16"
+                }
+              },
+              "@shelf": "C4",
+              "@status": {
+                "type": "Select",
+                "optionId": "Sent to charity"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "item-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@item": "Reading glasses in shell case",
+              "@route": 3,
+              "@found": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-22"
+                }
+              },
+              "@shelf": "A1",
+              "@status": {
+                "type": "Select",
+                "optionId": "Waiting"
+              }
+            },
+            "children": []
+          },
+          {
+            "type": "text",
+            "id": "item-7",
+            "text": {
+              "ops": [
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "attributes": {
+              "@item": "Single roller skate",
+              "@route": 63,
+              "@found": {
+                "type": "DateTime",
+                "dateTime": {
+                  "date": "2026-12-01"
+                }
+              },
+              "@shelf": "C4",
+              "@status": {
+                "type": "Select",
+                "optionId": "Claimed"
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "model": "claude-sonnet-5-6",
+ "seconds": 417,
+ "turns": 10,
+ "usd": 0.7387,
+ "brief": "dalvik-net-loft",
+ "arm": "patched",
+ "builds": true,
+ "imports": true,
+ "opens": true,
+ "appId": "default",
+ "compiles": true,
+ "shown": 6,
+ "rows": 6,
+ "typedIn": 0,
+ "cells": 30,
+ "cellsTotal": 30,
+ "blank": [],
+ "grid": [
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111",
+  "11111"
+ ],
+ "save": "saved",
+ "lost": [],
+ "newRowShown": true,
+ "helper": true,
+ "notes": []
+}

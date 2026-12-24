@@ -1,0 +1,372 @@
+{
+  "type": "root",
+  "fields": {
+    "@bin": {
+      "type": "number",
+      "displayName": "Bin Number"
+    },
+    "@condition": {
+      "type": "Select",
+      "displayName": "Condition",
+      "options": {
+        "good": {
+          "id": "good",
+          "name": "Good",
+          "color": "#22c55e",
+          "rank": "0"
+        },
+        "worn": {
+          "id": "worn",
+          "name": "Worn",
+          "color": "#f59e0b",
+          "rank": "1"
+        },
+        "broken": {
+          "id": "broken",
+          "name": "Broken",
+          "color": "#ef4444",
+          "rank": "2"
+        }
+      }
+    },
+    "@checked": {
+      "type": "DateTime",
+      "title": "Last Checked"
+    },
+    "@status": {
+      "type": "Select",
+      "displayName": "Status",
+      "options": {
+        "offered": {
+          "id": "offered",
+          "name": "Offered",
+          "color": "#a855f7",
+          "rank": "0"
+        },
+        "on-shelf": {
+          "id": "on-shelf",
+          "name": "On The Shelf",
+          "color": "#22c55e",
+          "rank": "1"
+        },
+        "out": {
+          "id": "out",
+          "name": "Out",
+          "color": "#0ea5e9",
+          "rank": "2"
+        },
+        "being-fixed": {
+          "id": "being-fixed",
+          "name": "Being Fixed",
+          "color": "#f97316",
+          "rank": "3"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "root-tool-shelf",
+      "text": {
+        "ops": [
+          {
+            "insert": "Tool Shelf"
+          },
+          {
+            "insert": "\n",
+            "attributes": {
+              "paragraph": true
+            }
+          }
+        ]
+      },
+      "format": {
+        "node": "h1",
+        "children": null
+      },
+      "children": [
+        {
+          "type": "text",
+          "id": "tool-1",
+          "text": {
+            "ops": [
+              {
+                "insert": "Big Bertha belt sander"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 41,
+            "@condition": {
+              "type": "Select",
+              "optionId": "good"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-19"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "on-shelf"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "tool-2",
+          "text": {
+            "ops": [
+              {
+                "insert": "Two-person post hole digger"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 7,
+            "@condition": {
+              "type": "Select",
+              "optionId": "worn"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-05"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "out"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "tool-3",
+          "text": {
+            "ops": [
+              {
+                "insert": "Wet tile saw"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 22,
+            "@condition": {
+              "type": "Select",
+              "optionId": "broken"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-19"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "being-fixed"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "tool-4",
+          "text": {
+            "ops": [
+              {
+                "insert": "Orange drain snake"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 15,
+            "@condition": {
+              "type": "Select",
+              "optionId": "good"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-28"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "out"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "tool-5",
+          "text": {
+            "ops": [
+              {
+                "insert": "Cast iron pipe threader"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 30,
+            "@condition": {
+              "type": "Select",
+              "optionId": "good"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-10-31"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "on-shelf"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "tool-6",
+          "text": {
+            "ops": [
+              {
+                "insert": "Squeaky hand truck"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 3,
+            "@condition": {
+              "type": "Select",
+              "optionId": "worn"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-12"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "on-shelf"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "tool-7",
+          "text": {
+            "ops": [
+              {
+                "insert": "Cordless brad nailer"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 18,
+            "@condition": {
+              "type": "Select",
+              "optionId": "broken"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-12-12"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "being-fixed"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "tool-8",
+          "text": {
+            "ops": [
+              {
+                "insert": "Twelve foot orchard ladder"
+              },
+              {
+                "insert": "\n",
+                "attributes": {
+                  "paragraph": true
+                }
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@bin": 52,
+            "@condition": {
+              "type": "Select",
+              "optionId": "good"
+            },
+            "@checked": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2026-11-14"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "out"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

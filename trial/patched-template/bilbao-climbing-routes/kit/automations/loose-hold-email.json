@@ -1,0 +1,34 @@
+{
+  "version": "2",
+  "flowTitle": "Loose hold: email the setters",
+  "trigger": {
+    "type": "PIECE_TRIGGER",
+    "displayName": "Task Added in Loose Holds",
+    "valid": true,
+    "settings": {
+      "pieceName": "@taskade/piece-taskade",
+      "triggerName": "task.added",
+      "input": {
+        "projectId": "proj-loose-holds"
+      }
+    }
+  },
+  "actions": [
+    {
+      "type": "PIECE",
+      "displayName": "Email the setters",
+      "valid": true,
+      "settings": {
+        "pieceName": "@taskade/piece-gmail",
+        "actionName": "sendEmail",
+        "input": {
+          "to": [
+            "setters@example.com"
+          ],
+          "subject": "Loose hold reported",
+          "bodyText": "A climber reported a bad hold.\n\nRoute and what happens:\n{{trigger.text}}\n\nThe full report is in the Loose Holds list in Taskade."
+        }
+      }
+    }
+  ]
+}

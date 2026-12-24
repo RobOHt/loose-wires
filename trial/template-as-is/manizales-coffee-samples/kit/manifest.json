@@ -1,0 +1,27 @@
+{
+  "version": "1.1",
+  "name": "Sample Lots",
+  "description": "Green coffee sample lots from Manizales: the lot list, a sample request form with a thank-you email, and an assistant for questions about the lots.",
+  "exportedItems": {
+    "Kf7mQ2xLpR9sTvB4": {
+      "type": "space-bundle-project-item",
+      "rank": "a0"
+    },
+    "Hn3cW8yZaD5gJkM6": {
+      "type": "space-bundle-project-item",
+      "rank": "a1"
+    },
+    "01M5C0FFEEA9ENT00000000001": {
+      "type": "space-bundle-agent-item",
+      "rank": "a2"
+    },
+    "01M5C0FFEEF10W000000000001": {
+      "type": "space-bundle-flow-item",
+      "rank": "a3"
+    },
+    "default": {
+      "type": "space-bundle-app-item",
+      "rank": "a4"
+    }
+  }
+}

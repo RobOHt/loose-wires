@@ -1,0 +1,86 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@route": {
+        "type": "string",
+        "displayName": "Route"
+      },
+      "@colour": {
+        "type": "string",
+        "displayName": "Hold colour"
+      },
+      "@what": {
+        "type": "string",
+        "displayName": "What happens"
+      },
+      "@climber": {
+        "type": "string",
+        "displayName": "Climber"
+      }
+    },
+    "views": {
+      "table": {
+        "id": "table",
+        "type": "table",
+        "rank": "A",
+        "displayedFields": {
+          "/text": {
+            "id": "/text",
+            "fieldPath": "/text",
+            "rank": "A",
+            "hidden": true
+          },
+          "/attributes/@route": {
+            "id": "/attributes/@route",
+            "fieldPath": "/attributes/@route",
+            "rank": "B",
+            "hidden": false
+          },
+          "/attributes/@colour": {
+            "id": "/attributes/@colour",
+            "fieldPath": "/attributes/@colour",
+            "rank": "C",
+            "hidden": false
+          },
+          "/attributes/@what": {
+            "id": "/attributes/@what",
+            "fieldPath": "/attributes/@what",
+            "rank": "D",
+            "hidden": false
+          },
+          "/attributes/@climber": {
+            "id": "/attributes/@climber",
+            "fieldPath": "/attributes/@climber",
+            "rank": "E",
+            "hidden": false
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "title",
+        "text": {
+          "ops": [
+            {
+              "insert": "Loose Holds"
+            },
+            {
+              "insert": "\n"
+            }
+          ]
+        },
+        "children": []
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table",
+    "avatar": {
+      "type": "emoji",
+      "value": "🔩"
+    }
+  }
+}

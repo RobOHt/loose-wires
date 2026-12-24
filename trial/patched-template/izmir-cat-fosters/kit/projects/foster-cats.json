@@ -1,0 +1,272 @@
+{
+  "type": "root",
+  "fields": {
+    "@home": {
+      "type": "string",
+      "displayName": "Foster home"
+    },
+    "@age": {
+      "type": "number",
+      "displayName": "Age in months"
+    },
+    "@vaccine": {
+      "type": "DateTime",
+      "title": "Next vaccine"
+    },
+    "@status": {
+      "type": "Select",
+      "displayName": "Status",
+      "options": {
+        "young": {
+          "id": "young",
+          "name": "Too young",
+          "color": "#f59e0b",
+          "rank": "0"
+        },
+        "treatment": {
+          "id": "treatment",
+          "name": "In treatment",
+          "color": "#f43f5e",
+          "rank": "1"
+        },
+        "ready": {
+          "id": "ready",
+          "name": "Ready for a home",
+          "color": "#22c55e",
+          "rank": "2"
+        },
+        "adopted": {
+          "id": "adopted",
+          "name": "Adopted",
+          "color": "#94a3b8",
+          "rank": "3"
+        }
+      }
+    }
+  },
+  "children": [
+    {
+      "type": "text",
+      "id": "foster-cats-root",
+      "text": {
+        "ops": [
+          {
+            "insert": "Foster Cats"
+          },
+          {
+            "insert": "\n"
+          }
+        ]
+      },
+      "children": [
+        {
+          "type": "text",
+          "id": "cat-karabiber",
+          "text": {
+            "ops": [
+              {
+                "insert": "Karabiber"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@home": "Zerrin",
+            "@age": 4,
+            "@vaccine": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-25"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "ready"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "cat-limonata",
+          "text": {
+            "ops": [
+              {
+                "insert": "Limonata"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@home": "Zerrin",
+            "@age": 2,
+            "@vaccine": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-18"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "young"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "cat-pamuk-dede",
+          "text": {
+            "ops": [
+              {
+                "insert": "Pamuk Dede"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@home": "Hülya",
+            "@age": 108,
+            "@vaccine": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-02-12"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "treatment"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "cat-tursu-bey",
+          "text": {
+            "ops": [
+              {
+                "insert": "Turşu Bey"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@home": "Defne",
+            "@age": 7,
+            "@vaccine": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-02-03"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "ready"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "cat-portakal",
+          "text": {
+            "ops": [
+              {
+                "insert": "Portakal"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@home": "Oya",
+            "@age": 14,
+            "@vaccine": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-03-22"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "adopted"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "cat-boncuk-teyze",
+          "text": {
+            "ops": [
+              {
+                "insert": "Boncuk Teyze"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@home": "Defne",
+            "@age": 60,
+            "@vaccine": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-01-29"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "treatment"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "id": "cat-gece-yarisi",
+          "text": {
+            "ops": [
+              {
+                "insert": "Gece Yarısı"
+              },
+              {
+                "insert": "\n"
+              }
+            ]
+          },
+          "children": [],
+          "attributes": {
+            "@home": "Hülya",
+            "@age": 11,
+            "@vaccine": {
+              "type": "DateTime",
+              "dateTime": {
+                "date": "2027-02-08"
+              }
+            },
+            "@status": {
+              "type": "Select",
+              "optionId": "ready"
+            }
+          }
+        }
+      ],
+      "format": {
+        "node": "h1",
+        "children": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "root": {
+    "type": "root",
+    "fields": {
+      "@boat1": {
+        "type": "string",
+        "displayName": "Boat"
+      },
+      "@torn1": {
+        "type": "number",
+        "displayName": "Metres torn",
+        "render": {
+          "type": "text"
+        },
+        "format": {
+          "type": "decimal"
+        }
+      },
+      "@need1": {
+        "type": "DateTime",
+        "title": "Needed by"
+      },
+      "@stat1": {
+        "type": "Select",
+        "displayName": "Status",
+        "options": {
+          "waiting": {
+            "id": "waiting",
+            "name": "Waiting",
+            "rank": "a0"
+          },
+          "floor": {
+            "id": "floor",
+            "name": "On the floor",
+            "rank": "a1"
+          },
+          "done": {
+            "id": "done",
+            "name": "Done",
+            "rank": "a2"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "type": "text",
+        "id": "nets-title",
+        "text": {
+          "ops": [
+            {
+              "insert": "Nets in the Loft"
+            },
+            {
+              "insert": "\n"
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "net-1",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Red float lumpfish net"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@boat1": "Hafrún Sól",
+              "@torn1": 14,
+              "@need1": "2027-01-21",
+              "@stat1": "waiting"
+            }
+          },
+          {
+            "type": "text",
+            "id": "net-2",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Old blue cod trawl"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@boat1": "Litli Kári",
+              "@torn1": 60,
+              "@need1": "2027-01-14",
+              "@stat1": "floor"
+            }
+          },
+          {
+            "type": "text",
+            "id": "net-3",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Patched haddock seine"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@boat1": "Stormsvala",
+              "@torn1": 35,
+              "@need1": "2027-01-25",
+              "@stat1": "waiting"
+            }
+          },
+          {
+            "type": "text",
+            "id": "net-4",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Twin bag shrimp trawl"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@boat1": "Gamla Fríða",
+              "@torn1": 22,
+              "@need1": "2027-01-05",
+              "@stat1": "done"
+            }
+          },
+          {
+            "type": "text",
+            "id": "net-5",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Long plaice net"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@boat1": "Hafrún Sól",
+              "@torn1": 9,
+              "@need1": "2027-01-29",
+              "@stat1": "waiting"
+            }
+          },
+          {
+            "type": "text",
+            "id": "net-6",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Black capelin purse"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "attributes": {
+              "@boat1": "Stormsvala",
+              "@torn1": 110,
+              "@need1": "2027-02-02",
+              "@stat1": "floor"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": {
+    "defaultView": "table"
+  }
+}
