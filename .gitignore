@@ -1,0 +1,8 @@
+node_modules
+dist
+runs
+.env
+.DS_Store
+bench/base
+bench/private
+*.log

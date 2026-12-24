@@ -1,0 +1,804 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 9343e54..c2dcca7 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -45,6 +45,46 @@ When working with this repo:
+ 
+ 6. **Exported files keep their names.** After `npm run export`, the file name of an item is its id, and other items use this id for their links. Do not rename these files. When you delete one, delete its entry in `exportedItems` in `manifest.json` too.
+ 
++## How the app uses the kit
++
++`npm run build` checks these rules and says what to write instead.
++
++**The app.** A kit holds one app. The build gives it the id `default`, because Taskade opens only the app with this id. Keep `src/main.tsx`, and each file that it imports. The app does not build without them, and you cannot add `src/main.tsx` after the import. `@/components/ui/*` works, but its styles do not come with an imported kit, so use plain elements with Tailwind classes.
++
++**Ids.** The build makes the id of an item from its file name: `projects/roadmap.json` is `proj-roadmap`, `agents/research-agent.json` is `agent-research-agent` and `automations/weekly-digest.json` is `flow-weekly-digest`. Write these ids in the app source and in the other items. The import replaces each one with the new id. It does not replace a file name such as `roadmap`.
++
++**Rows.** Each app has these helpers. They are part of the platform, not files of the kit.
++
++```tsx
++import { createNode, deleteNode, getFieldNumber, getFieldValue, getNodes, getTitle, updateNode } from '@/lib/genesis-data';
++
++const rows = await getNodes('proj-roadmap'); // all rows of the project, in one flat list
++getTitle(rows[0]); // the text of the row
++getFieldValue(rows[0], 'Status'); // 'Planned'
++getFieldNumber(rows[0], 'Days'); // 3
++const { ignoredKeys } = await createNode('proj-roadmap', { '/text': 'New task', Status: 'Planned', Days: 3, Due: '2027-01-31' });
++```
++
++- Use the exact name of the field. A save drops a name that does not exist, and returns it in `ignoredKeys`.
++- Send a number to a number field and a string to every other field. A save drops a value of the wrong type and does not report it.
++- A new row has no text of its own unless you send `/text`.
++
++**Fields.** `fields` of a project defines its columns, and `attributes` of a node holds the values. There are four types. A value in another shape imports, and then its cell is empty in the app. `projects/roadmap.json` has an example of each.
++
++| Column | In `fields` | In `attributes` |
++|--------|-------------|-----------------|
++| Text | `"@owner": { "type": "string", "displayName": "Owner" }` | `"@owner": "Ada"` |
++| Number | `"@days": { "type": "number", "displayName": "Days" }` | `"@days": 3` |
++| Choice | `"@status": { "type": "Select", "displayName": "Status", "options": { "planned": { "id": "planned", "name": "Planned", "color": "#94a3b8", "rank": "0" } } }` | `"@status": { "type": "Select", "optionId": "planned" }` |
++| Date | `"@due": { "type": "DateTime", "title": "Due" }` | `"@due": { "type": "DateTime", "dateTime": { "date": "2027-01-31" } }` |
++
++**Knowledge.** An agent reads a project when its file names the id twice:
++
++```json
++"variables": { "proj-roadmap": { "id": "proj-roadmap", "rank": "a0", "type": "string", "format": "taskade-project-id" } },
++"addToKnowledgeProjectVariables": [{ "id": "proj-roadmap", "type": "agent-template-variable-input-type" }]
++```
++
+ ## Project Structure
+ 
+ - `agents/*.json` — AI agent definitions (AgentTemplate v1)
+diff --git a/README.md b/README.md
+index 330a76e..81ebf42 100644
+--- a/README.md
++++ b/README.md
+@@ -41,7 +41,7 @@ The example kit is one small app with its data, its AI agents and its automation
+ | `projects/` | **Memory**: structured data in task trees, checklists and notes | A getting-started checklist and a product roadmap | 2 new projects |
+ | `agents/` | **Intelligence**: AI agents with their own commands and personas | A research agent and a content writer, with 3 commands each | 2 new AI agents |
+ | `automations/` | **Execution**: a trigger and the actions that follow | A weekly digest and a Slack notification | 2 new automations, off until you turn them on |
+-| `apps/` | **Interface**: the app UI, React components that the app engine runs | A Hello World app (React + Tailwind) | 1 new app |
++| `apps/` | **Interface**: the app UI, React components that the app engine runs | A Hello World app that shows the roadmap and adds a task (React + Tailwind) | 1 new app |
+ 
+ `npm run import` prints the answer of the Taskade API, with the number of projects, agents, automations and apps that it created. An import always creates new items. It does not overwrite an item that exists.
+ 
+@@ -185,11 +185,13 @@ Each published App Kit in the [Taskade App Factory](https://www.taskade.com/apps
+    }
+    ```
+ 
+-4. **Add a Taskade Genesis app**: Create `apps/my-app.json` with a `FileSystemTree`:
++4. **Change the app**: A kit holds one app. Edit `apps/hello-world.json`, or copy it, rename it and delete the original. It is a `FileSystemTree`:
+    ```json
+    {
+      "src": {
+        "directory": {
++         "main.tsx": { "file": { "contents": "..." } },
++         "index.css": { "file": { "contents": "..." } },
+          "App.tsx": {
+            "file": {
+              "contents": "import * as React from 'react';\nexport default function App() {\n  return <div>Hello World</div>;\n}\n"
+@@ -199,7 +201,7 @@ Each published App Kit in the [Taskade App Factory](https://www.taskade.com/apps
+      }
+    }
+    ```
+-   The file system tree mirrors the file structure of a Taskade Genesis app. Each file node has `{ file: { contents: "..." } }` and directories use `{ directory: { ... } }`.
++   The file system tree mirrors the file structure of a Taskade Genesis app. Each file node has `{ file: { contents: "..." } }` and directories use `{ directory: { ... } }`. Keep `main.tsx` and `index.css`, because the app does not build without them. [How the app uses the kit](AGENTS.md#how-the-app-uses-the-kit) shows how the app reads and saves the rows of a project.
+ 
+ 5. Run `npm run build` to assemble and validate.
+ 
+diff --git a/apps/hello-world.json b/apps/hello-world.json
+index 8cb0ad7..2df6db3 100644
+--- a/apps/hello-world.json
++++ b/apps/hello-world.json
+@@ -3,7 +3,7 @@
+     "directory": {
+       "App.tsx": {
+         "file": {
+-          "contents": "import * as React from 'react';\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';\nimport { Button } from '@/components/ui/button';\nimport { Badge } from '@/components/ui/badge';\n\nexport default function App() {\n  const [count, setCount] = React.useState(0);\n\n  return (\n    <div className=\"min-h-screen bg-background p-8\">\n      <div className=\"mx-auto max-w-2xl space-y-6\">\n        <Card>\n          <CardHeader>\n            <CardTitle className=\"text-2xl\">Hello World</CardTitle>\n            <CardDescription>\n              A sample Taskade Genesis app built with Workspace DNA.\n            </CardDescription>\n          </CardHeader>\n          <CardContent className=\"space-y-4\">\n            <div className=\"flex items-center gap-3\">\n              <Button onClick={() => setCount((c) => c + 1)}>\n                Count: {count}\n              </Button>\n              <Badge variant=\"secondary\">Taskade Genesis App</Badge>\n            </div>\n            <p className=\"text-sm text-muted-foreground\">\n              This app comes from the taskade/app-kit-template repository.\n              Edit <code>apps/hello-world.json</code> to customize it.\n            </p>\n          </CardContent>\n        </Card>\n      </div>\n    </div>\n  );\n}\n"
++          "contents": "import * as React from 'react';\nimport { createNode, getFieldNumber, getFieldValue, getNodes, getTitle } from '@/lib/genesis-data';\n\n// The id of projects/roadmap.json after the build: proj-<file name>. The import replaces it with the new id.\nconst ROADMAP = 'proj-roadmap';\n\ntype Row = Awaited<ReturnType<typeof getNodes>>[number];\n\nexport default function App() {\n  const [rows, setRows] = React.useState<Row[]>([]);\n  const [message, setMessage] = React.useState('Loading...');\n  const [name, setName] = React.useState('');\n\n  async function load() {\n    try {\n      setRows(await getNodes(ROADMAP));\n      setMessage('');\n    } catch (error) {\n      setMessage(`The roadmap did not load: ${(error as Error).message}`);\n    }\n  }\n  React.useEffect(() => {\n    load();\n  }, []);\n\n  async function add(event: React.FormEvent) {\n    event.preventDefault();\n    // The keys are the field names of the project. \"/text\" is the title of the row.\n    const { ignoredKeys } = await createNode(ROADMAP, { '/text': name, Status: 'Planned', Days: 1 });\n    setMessage(ignoredKeys.length > 0 ? `Not saved: ${ignoredKeys.join(', ')}` : '');\n    setName('');\n    await load();\n  }\n\n  // The phases have no status, so this keeps the tasks.\n  const tasks = rows.filter((row) => getFieldValue(row, 'Status') != null);\n  return (\n    <main className=\"mx-auto max-w-2xl space-y-6 p-8\">\n      <h1 className=\"text-2xl font-semibold\">Hello World</h1>\n      <p className=\"text-sm text-muted-foreground\">\n        These rows are the Product Roadmap project. Change one in Taskade, load the page again, and it changes here.\n      </p>\n      {message !== '' && <p role=\"status\">{message}</p>}\n      <ul className=\"divide-y rounded-lg border\">\n        {tasks.map((row) => (\n          <li key={row.id} className=\"flex items-center gap-3 p-3\">\n            <span className=\"flex-1\">{getTitle(row)}</span>\n            <span className=\"text-sm text-muted-foreground\">{getFieldValue(row, 'Owner')}</span>\n            <span className=\"text-sm text-muted-foreground\">{getFieldNumber(row, 'Days')} days</span>\n            <span className=\"rounded bg-secondary px-2 py-1 text-xs\">{getFieldValue(row, 'Status')}</span>\n          </li>\n        ))}\n      </ul>\n      <form onSubmit={add} className=\"flex gap-2\">\n        <input\n          aria-label=\"New task\"\n          className=\"flex-1 rounded-md border bg-background px-3 py-2\"\n          onChange={(event) => setName(event.target.value)}\n          required\n          value={name}\n        />\n        <button className=\"rounded-md bg-primary px-4 py-2 text-primary-foreground\">Add a task</button>\n      </form>\n    </main>\n  );\n}\n"
+         }
+       },
+       "main.tsx": {
+diff --git a/package.json b/package.json
+index 85ecfee..4d07a1d 100644
+--- a/package.json
++++ b/package.json
+@@ -12,7 +12,7 @@
+     "import": "npx tsx scripts/import.ts",
+     "export": "npx tsx scripts/export.ts",
+     "build": "npm run assemble && npm run validate",
+-    "test": "npx tsx scripts/test.ts && npx tsx scripts/test-round-trip.ts"
++    "test": "npx tsx scripts/test.ts && npx tsx scripts/test-check-kit.ts && npx tsx scripts/test-round-trip.ts"
+   },
+   "devDependencies": {
+     "tsx": "^4.7.0",
+diff --git a/projects/roadmap.json b/projects/roadmap.json
+index c51d24e..c8bd2d6 100644
+--- a/projects/roadmap.json
++++ b/projects/roadmap.json
+@@ -1,63 +1,184 @@
+ {
+   "type": "root",
++  "fields": {
++    "@status": {
++      "type": "Select",
++      "displayName": "Status",
++      "options": {
++        "planned": {
++          "id": "planned",
++          "name": "Planned",
++          "color": "#94a3b8",
++          "rank": "0"
++        },
++        "doing": {
++          "id": "doing",
++          "name": "In progress",
++          "color": "#0ea5e9",
++          "rank": "1"
++        },
++        "done": {
++          "id": "done",
++          "name": "Done",
++          "color": "#22c55e",
++          "rank": "2"
++        }
++      }
++    },
++    "@owner": {
++      "type": "string",
++      "displayName": "Owner"
++    },
++    "@days": {
++      "type": "number",
++      "displayName": "Days"
++    },
++    "@due": {
++      "type": "DateTime",
++      "title": "Due"
++    }
++  },
+   "children": [
+     {
+       "type": "text",
+       "id": "root-roadmap",
+       "text": {
+         "ops": [
+-          { "insert": "Product Roadmap" },
+-          { "insert": "\n", "attributes": { "paragraph": true } }
++          {
++            "insert": "Product Roadmap"
++          },
++          {
++            "insert": "\n",
++            "attributes": {
++              "paragraph": true
++            }
++          }
+         ]
+       },
+-      "format": { "node": "h1", "children": null },
++      "format": {
++        "node": "h1",
++        "children": null
++      },
+       "children": [
+         {
+           "type": "text",
+           "id": "phase-1",
+           "text": {
+             "ops": [
+-              { "insert": "Phase 1: Foundation" },
+-              { "insert": "\n", "attributes": { "paragraph": true } }
++              {
++                "insert": "Phase 1: Foundation"
++              },
++              {
++                "insert": "\n",
++                "attributes": {
++                  "paragraph": true
++                }
++              }
+             ]
+           },
+-          "format": { "node": "h2", "children": "checkbox" },
++          "format": {
++            "node": "h2",
++            "children": "checkbox"
++          },
+           "children": [
+             {
+               "type": "text",
+               "id": "task-p1-1",
+               "text": {
+                 "ops": [
+-                  { "insert": "Set up project structure" },
+-                  { "insert": "\n", "attributes": { "paragraph": true } }
++                  {
++                    "insert": "Set up project structure"
++                  },
++                  {
++                    "insert": "\n",
++                    "attributes": {
++                      "paragraph": true
++                    }
++                  }
+                 ]
+               },
+               "completed": true,
+-              "children": []
++              "children": [],
++              "attributes": {
++                "@status": {
++                  "type": "Select",
++                  "optionId": "done"
++                },
++                "@owner": "Ada",
++                "@days": 2,
++                "@due": {
++                  "type": "DateTime",
++                  "dateTime": {
++                    "date": "2027-01-01"
++                  }
++                }
++              }
+             },
+             {
+               "type": "text",
+               "id": "task-p1-2",
+               "text": {
+                 "ops": [
+-                  { "insert": "Configure AI agents" },
+-                  { "insert": "\n", "attributes": { "paragraph": true } }
++                  {
++                    "insert": "Configure AI agents"
++                  },
++                  {
++                    "insert": "\n",
++                    "attributes": {
++                      "paragraph": true
++                    }
++                  }
+                 ]
+               },
+               "completed": true,
+-              "children": []
++              "children": [],
++              "attributes": {
++                "@status": {
++                  "type": "Select",
++                  "optionId": "done"
++                },
++                "@owner": "Grace",
++                "@days": 3,
++                "@due": {
++                  "type": "DateTime",
++                  "dateTime": {
++                    "date": "2027-01-04"
++                  }
++                }
++              }
+             },
+             {
+               "type": "text",
+               "id": "task-p1-3",
+               "text": {
+                 "ops": [
+-                  { "insert": "Set up automation flows" },
+-                  { "insert": "\n", "attributes": { "paragraph": true } }
++                  {
++                    "insert": "Set up automation flows"
++                  },
++                  {
++                    "insert": "\n",
++                    "attributes": {
++                      "paragraph": true
++                    }
++                  }
+                 ]
+               },
+               "completed": false,
+-              "children": []
++              "children": [],
++              "attributes": {
++                "@status": {
++                  "type": "Select",
++                  "optionId": "planned"
++                },
++                "@owner": "Linus",
++                "@days": 4,
++                "@due": {
++                  "type": "DateTime",
++                  "dateTime": {
++                    "date": "2027-01-07"
++                  }
++                }
++              }
+             }
+           ]
+         },
+@@ -66,35 +187,87 @@
+           "id": "phase-2",
+           "text": {
+             "ops": [
+-              { "insert": "Phase 2: Growth" },
+-              { "insert": "\n", "attributes": { "paragraph": true } }
++              {
++                "insert": "Phase 2: Growth"
++              },
++              {
++                "insert": "\n",
++                "attributes": {
++                  "paragraph": true
++                }
++              }
+             ]
+           },
+-          "format": { "node": "h2", "children": "checkbox" },
++          "format": {
++            "node": "h2",
++            "children": "checkbox"
++          },
+           "children": [
+             {
+               "type": "text",
+               "id": "task-p2-1",
+               "text": {
+                 "ops": [
+-                  { "insert": "Publish to Taskade App Factory" },
+-                  { "insert": "\n", "attributes": { "paragraph": true } }
++                  {
++                    "insert": "Publish to Taskade App Factory"
++                  },
++                  {
++                    "insert": "\n",
++                    "attributes": {
++                      "paragraph": true
++                    }
++                  }
+                 ]
+               },
+               "completed": false,
+-              "children": []
++              "children": [],
++              "attributes": {
++                "@status": {
++                  "type": "Select",
++                  "optionId": "doing"
++                },
++                "@owner": "Ada",
++                "@days": 5,
++                "@due": {
++                  "type": "DateTime",
++                  "dateTime": {
++                    "date": "2027-01-10"
++                  }
++                }
++              }
+             },
+             {
+               "type": "text",
+               "id": "task-p2-2",
+               "text": {
+                 "ops": [
+-                  { "insert": "Add custom integrations" },
+-                  { "insert": "\n", "attributes": { "paragraph": true } }
++                  {
++                    "insert": "Add custom integrations"
++                  },
++                  {
++                    "insert": "\n",
++                    "attributes": {
++                      "paragraph": true
++                    }
++                  }
+                 ]
+               },
+               "completed": false,
+-              "children": []
++              "children": [],
++              "attributes": {
++                "@status": {
++                  "type": "Select",
++                  "optionId": "planned"
++                },
++                "@owner": "Grace",
++                "@days": 2,
++                "@due": {
++                  "type": "DateTime",
++                  "dateTime": {
++                    "date": "2027-01-13"
++                  }
++                }
++              }
+             }
+           ]
+         }
+diff --git a/scripts/assemble.ts b/scripts/assemble.ts
+index ead2d1d..3f59ca5 100644
+--- a/scripts/assemble.ts
++++ b/scripts/assemble.ts
+@@ -99,9 +99,12 @@ function exportedFields(kind: ItemKind, name: string): Fields | undefined {
+ // Other items use the id of an item for their links, so an exported item keeps its id: the file name.
+ // A manifest with no formatVersion comes from "Export to GitHub". Its file names are the ids too, as
+ // in the product import. Every other file gets an id with a type prefix (agent-<file name>).
++// An app is the exception: Taskade opens the app with the id "default", whatever its file is called.
++// With any other id the import reports success, and the preview stays on the empty start page.
+ function itemId(kind: ItemKind, name: string): string {
+   const isId = manifest.formatVersion == null || exportedFields(kind, name) != null;
+-  return isId ? name : `${kind.prefix}-${name}`;
++  if (isId) return name;
++  return kind.dir === 'apps' ? 'default' : `${kind.prefix}-${name}`;
+ }
+ 
+ // Exported media is media/<mediaId>/ (metadata.json and the file). A flat file such as media/icon.svg is not a media item.
+@@ -120,6 +123,12 @@ for (const kind of ITEM_KINDS) {
+   for (const { name, fields } of files) entries.push({ kind, name, id: itemId(kind, name), fields });
+ }
+ 
++const apps = entries.filter(({ kind }) => kind.dir === 'apps');
++if (apps.length > 1) {
++  console.error(`Error: a kit holds one app, and apps/ has ${apps.length}: ${apps.map(({ name }) => name).join(', ')}.`);
++  process.exit(1);
++}
++
+ // Exported items keep the order of the export, and new items follow them.
+ const exportedPlace = new Map(exportedIds.map((id, index) => [id, index]));
+ const place = ({ id }: { id: string }) => exportedPlace.get(id) ?? exportedIds.length;
+@@ -136,6 +145,15 @@ for (const agent of [...entries]) {
+   }
+ }
+ 
++// The import replaces the old ids in the app source with the new ones, item by item, as plain text.
++// If proj-stock comes before proj-stock-log, the second id is changed halfway and points at nothing.
++// So an id that holds another id in it stands first.
++for (const longer of [...entries]) {
++  const from = entries.indexOf(longer);
++  const to = entries.findIndex(({ id }, index) => index < from && longer.id !== id && longer.id.includes(id));
++  if (to !== -1) entries.splice(to, 0, ...entries.splice(from, 1));
++}
++
+ // Assemble items
+ // No prototype: an item id such as __proto__ (a file name in an exported kit) must stay a normal key.
+ const items: Record<string, unknown> = Object.create(null);
+diff --git a/scripts/check-kit.ts b/scripts/check-kit.ts
+new file mode 100644
+index 0000000..a2dafc9
+--- /dev/null
++++ b/scripts/check-kit.ts
+@@ -0,0 +1,134 @@
++/**
++ * Checks what the schemas cannot see: whether the parts of the assembled kit work together after the
++ * import. Each check here is for a kit that passed validate and imported with "successful", and then
++ * showed an empty app, an empty column or a lost value in Taskade.
++ *
++ * validate.ts prints each problem. The text says what to write instead, because the reader is often a
++ * coding agent.
++ */
++
++type Json = any;
++
++const FIELD_TYPES = ['string', 'number', 'Select', 'DateTime'];
++const DATE = /^\d{4}-\d{2}-\d{2}$/;
++
++const isObject = (value: Json): boolean => value != null && typeof value === 'object' && !Array.isArray(value);
++const show = (value: Json): string => JSON.stringify(value);
++
++/** The choices of a Select field, by id. Taskade reads them from an object or from a list. */
++function optionsOf(field: Json): Map<string, string> {
++  const options = isObject(field.options) || Array.isArray(field.options) ? Object.values<Json>(field.options) : [];
++  return new Map(options.filter((option) => option?.id && option.name).map((option) => [option.id, option.name]));
++}
++
++/** What `attributes` must hold for this field, or null when `value` is right. */
++function valueProblem(field: Json, value: Json): string | null {
++  if (field.type === 'string') return typeof value === 'string' || typeof value === 'number' ? null : 'Write a string';
++  if (field.type === 'number') {
++    const number = isObject(value) ? value.value : value;
++    return number !== '' && Number.isFinite(Number(number)) ? null : 'Write a number';
++  }
++  if (field.type === 'Select') {
++    const options = optionsOf(field);
++    if (value?.type === 'Select' && options.has(value.optionId)) return null;
++    const meant = isObject(value) ? (value.optionId ?? value.value ?? value.id) : value;
++    const id = [...options].find(([id, name]) => id === meant || name === meant)?.[0];
++    return id != null
++      ? `Write { "type": "Select", "optionId": ${show(id)} }`
++      : `Write { "type": "Select", "optionId": ... } with one of the ids ${[...options.keys()].map(show).join(', ')}`;
++  }
++  if (value?.type === 'DateTime' && DATE.test(value.dateTime?.date ?? '')) return null;
++  const date = JSON.stringify(value).match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? '2026-01-31';
++  return `Write { "type": "DateTime", "dateTime": { "date": "${date}" } }`;
++}
++
++function projectProblems(id: string, root: Json): string[] {
++  const problems: string[] = [];
++  const fields: Record<string, Json> = isObject(root?.fields) ? root.fields : {};
++  for (const [key, field] of Object.entries(fields)) {
++    const here = `${id}: field ${key}`;
++    if (typeof field?.type !== 'string') {
++      problems.push(`${here}: "type" is missing, and the import refuses the kit. Write { "type": "string", "displayName": "Owner" }`);
++      continue;
++    }
++    if (!FIELD_TYPES.includes(field.type)) {
++      problems.push(`${here}: the type must be ${FIELD_TYPES.map(show).join(', ')} (got ${show(field.type)}). An app sees no value of another type, and cannot save one`);
++      continue;
++    }
++    if (!field.displayName && !field.title) problems.push(`${here}: "displayName" is missing. The app reads the field by this name`);
++    if (field.type === 'Select' && optionsOf(field).size === 0)
++      problems.push(`${here}: a Select field needs "options", or the app cannot read the project at all. Write "options": { "open": { "id": "open", "name": "Open", "color": "#0ea5e9", "rank": "0" } }`);
++  }
++  const names = Object.values(fields).map((field) => field?.displayName ?? field?.title);
++  for (const name of new Set(names.filter((name, index) => name && names.indexOf(name) !== index)))
++    problems.push(`${id}: two fields have the name ${show(name)}, so the app cannot read them by name`);
++
++  // One message for each field. The same mistake is often in every row.
++  const wrong = new Map<string, { count: number; first: string }>();
++  const walk = (node: Json) => {
++    for (const [key, value] of Object.entries(isObject(node?.attributes) ? node.attributes : {})) {
++      const stored = key.replace(/^\/attributes\//, '');
++      const field = fields[stored];
++      let fix: string | null = null;
++      if (field == null) fix = key.startsWith('@') ? 'Add this field to "fields" of the project' : null;
++      else if (stored !== key) fix = `Write the key as "${stored}"`;
++      else if (FIELD_TYPES.includes(field.type) && value != null) fix = valueProblem(field, value);
++      if (fix == null) continue;
++      const known = wrong.get(key);
++      if (known) known.count++;
++      else wrong.set(key, { count: 1, first: `${id}: node ${show(node.id ?? '?')}: ${show(key)}: ${show(value)} is an empty cell in the app. ${fix}` });
++    }
++    for (const child of Array.isArray(node?.children) ? node.children : []) walk(child);
++  };
++  walk(root);
++  return [...problems, ...[...wrong.values()].map(({ count, first }) => (count > 1 ? `${first} (and ${count - 1} more)` : first))];
++}
++
++/** Every source file of an app, as path and text. */
++function sourceFiles(tree: Json, below = ''): Array<[string, string]> {
++  return Object.entries<Json>(isObject(tree) ? tree : {}).flatMap(([name, node]) => {
++    const here = below === '' ? name : `${below}/${name}`;
++    if (typeof node?.file?.contents === 'string') return [[here, node.file.contents] as [string, string]];
++    return sourceFiles(node?.directory, here);
++  });
++}
++
++function appProblems(id: string, app: Json, items: Record<string, Json>): string[] {
++  const problems: string[] = [];
++  if (id !== 'default') problems.push(`${id}: the app must have the id "default". Taskade does not open an app with another id`);
++  const files = new Map(sourceFiles(app.files));
++  if (!files.has('src/main.tsx')) problems.push(`${id}: src/main.tsx is missing. The app does not build without it, and you cannot add it after the import`);
++
++  const projects = Object.keys(items).filter((key) => items[key].type === 'space-bundle-project-item');
++  const known = `The projects of this kit are ${projects.map(show).join(', ')}`;
++  let names = 0;
++  for (const [file, text] of files) {
++    names += projects.filter((project) => text.includes(project)).length;
++    for (const [, spec] of text.matchAll(/from\s+['"](\.[^'"]+)['"]|import\s+['"](\.[^'"]+)['"]/g).map((m) => [m[0], m[1] ?? m[2]])) {
++      const at = new URL(spec, `file:///${file}`).pathname.slice(1);
++      if (!['', '.ts', '.tsx', '.js', '.jsx', '.json', '/index.ts', '/index.tsx'].some((end) => files.has(at + end)) && !files.has(at.replace(/\.jsx?$/, '.tsx')))
++        problems.push(`${id}: ${file} imports "${spec}", and the kit has no such file. The app does not build`);
++    }
++    const ids = [
++      ...text.matchAll(/\b(?:getNodes|useLiveNodes|createNode|updateNode|deleteNode)\(\s*['"`]([^'"`$]+)['"`]/g),
++      ...text.matchAll(/\/api\/taskade\/projects\/([^/'"`$\s]+)\//g),
++      ...text.matchAll(/['"`](proj-[^'"`$\s]+)['"`]/g),
++    ];
++    for (const name of new Set(ids.map((match) => match[1])))
++      if (!projects.includes(name)) {
++        const meant = projects.find((project) => project === `proj-${name}`);
++        problems.push(`${id}: ${file} uses the project ${show(name)}, and no item has this id. ${meant ? `Use ${show(meant)}` : known}`);
++      }
++  }
++  if (projects.length > 0 && names === 0) problems.push(`${id}: the app names no project, so it shows none of the data in Taskade. ${known}`);
++  return problems;
++}
++
++export function kitProblems(bundle: Json): string[] {
++  const items: Record<string, Json> = bundle?.items ?? {};
++  return Object.entries(items).flatMap(([id, item]) => {
++    if (item.type === 'space-bundle-project-item' || item.type === 'space-bundle-template-item') return projectProblems(id, item.root);
++    if (item.type === 'space-bundle-app-item') return appProblems(id, item, items);
++    return [];
++  });
++}
+diff --git a/scripts/test-check-kit.ts b/scripts/test-check-kit.ts
+new file mode 100644
+index 0000000..6ebbf3c
+--- /dev/null
++++ b/scripts/test-check-kit.ts
+@@ -0,0 +1,164 @@
++/**
++ * Checks the rules of check-kit.ts and the item ids that assemble.ts writes for a kit made by hand.
++ * Each case was first imported into a Taskade workspace, on December 24, 2026. The name of the test
++ * says what the app showed there.
++ *
++ * Usage: npx tsx scripts/test-check-kit.ts
++ */
++
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import * as fs from 'node:fs';
++import * as os from 'node:os';
++import * as path from 'node:path';
++
++import { kitProblems } from './check-kit';
++
++const ROOT = path.resolve(import.meta.dirname, '..');
++const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-kit-'));
++let failures = 0;
++
++function test(name: string, fn: () => void) {
++  try {
++    fn();
++    console.log(`  OK: ${name}`);
++  } catch (err) {
++    failures++;
++    console.error(`  FAIL: ${name}\n    ${(err as Error).message.split('\n').slice(0, 20).join('\n    ')}`);
++  }
++}
++
++// A small kit made by hand. The tests do not read the example kit, so they still pass in a copy of the
++// template that has other items.
++const text = (id: string, line: string, more: object = {}) => ({ type: 'text', id, text: { ops: [{ insert: `${line}\n` }] }, children: [], ...more });
++const row = (id: string, line: string, status: string, date: string) =>
++  text(id, line, { attributes: { '@status': { type: 'Select', optionId: status }, '@owner': 'Ada', '@days': 3, '@due': { type: 'DateTime', dateTime: { date } } } });
++const option = (id: string, name: string) => ({ id, name, color: '#94a3b8', rank: '0' });
++const KIT: Record<string, unknown> = {
++  'manifest.json': { formatVersion: '1.0', name: 'Test kit', version: '1.0.0' },
++  'projects/notes.json': { type: 'root', children: [text('notes', 'Notes')] },
++  'projects/roadmap.json': {
++    type: 'root',
++    fields: {
++      '@status': { type: 'Select', displayName: 'Status', options: { planned: option('planned', 'Planned'), doing: option('doing', 'In progress'), done: option('done', 'Done') } },
++      '@owner': { type: 'string', displayName: 'Owner' },
++      '@days': { type: 'number', displayName: 'Days' },
++      '@due': { type: 'DateTime', title: 'Due' },
++    },
++    children: [text('roadmap', 'Roadmap', { children: [row('task-1', 'First', 'done', '2027-01-04'), row('task-2', 'Second', 'planned', '2027-01-05')] })],
++  },
++  'apps/hello.json': {
++    src: {
++      directory: {
++        'main.tsx': { file: { contents: "import './index.css';\nimport App from './App';\n" } },
++        'index.css': { file: { contents: '' } },
++        'App.tsx': { file: { contents: "import { getNodes } from '@/lib/genesis-data';\nconst ROADMAP = 'proj-roadmap';\nexport default () => (getNodes(ROADMAP), null);\n" } },
++      },
++    },
++  },
++};
++
++/** Assembles the small kit after a change. */
++function assemble(name: string, change: (dir: string) => void = () => {}) {
++  const dir = path.join(workDir, name);
++  for (const [file, data] of Object.entries(KIT)) {
++    fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
++    fs.writeFileSync(path.join(dir, file), JSON.stringify(data));
++  }
++  change(dir);
++  const result = spawnSync('npx', ['tsx', path.join(ROOT, 'scripts', 'assemble.ts'), dir], { cwd: ROOT, encoding: 'utf-8' });
++  const file = path.join(dir, 'dist', 'workspace.json');
++  return {
++    status: result.status,
++    output: `${result.stdout}${result.stderr}`,
++    items: fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')).items : {},
++  };
++}
++
++const example = assemble('kit');
++const ROADMAP = 'proj-roadmap';
++
++/** The problems of the small kit after a change to its bundle. */
++function problemsAfter(change: (items: any) => void): string[] {
++  const items = structuredClone(example.items);
++  change(items);
++  return kitProblems({ version: '1', items });
++}
++const field = (items: any, key: string) => items[ROADMAP].root.fields[key];
++const rows = (items: any) => items[ROADMAP].root.children[0].children;
++const task = (items: any) => rows(items)[0];
++const app = (items: any) => items.default.files.src.directory;
++const only = (problems: string[], ...parts: string[]) => {
++  assert.equal(problems.length, 1, problems.join('\n'));
++  for (const part of parts) assert.ok(problems[0].includes(part), `no ${part} in: ${problems[0]}`);
++};
++
++console.log('\nThe ids of a kit made by hand');
++
++test('the app has the id "default", the only one that Taskade opens', () => {
++  assert.equal(example.status, 0, example.output);
++  assert.equal(example.items.default?.type, 'space-bundle-app-item');
++  assert.equal(example.items.default.appId, 'default');
++  assert.equal(example.items['app-hello'], undefined);
++});
++
++test('two apps stop the build, because a kit opens one', () => {
++  const two = assemble('two-apps', (dir) => fs.copyFileSync(path.join(dir, 'apps', 'hello.json'), path.join(dir, 'apps', 'second.json')));
++  assert.equal(two.status, 1, two.output);
++  assert.ok(two.output.includes('hello, second'), two.output);
++});
++
++test('an id that begins with another id stands first, or the import breaks it', () => {
++  const { items } = assemble('longer-id', (dir) => fs.copyFileSync(path.join(dir, 'projects', 'roadmap.json'), path.join(dir, 'projects', 'roadmap2.json')));
++  const ids = Object.keys(items);
++  assert.ok(ids.includes('proj-roadmap2') && ids.indexOf('proj-roadmap2') < ids.indexOf(ROADMAP), ids.join(', '));
++});
++
++console.log('\nA kit that imports, and then does not work');
++
++test('the small kit has no problem', () => assert.deepEqual(problemsAfter(() => {}), []));
++test('start page instead of the app: another app id', () => {
++  const problems = problemsAfter((items) => {
++    items['app-hello'] = items.default;
++    delete items.default;
++  });
++  only(problems, '"default"');
++});
++test('build error: no src/main.tsx', () => only(problemsAfter((items) => delete app(items)['main.tsx']), 'src/main.tsx is missing'));
++test('build error: main.tsx imports a file that the kit does not have', () => only(problemsAfter((items) => delete app(items)['index.css']), '"./index.css"'));
++test('no rows: the app uses the file name in place of the id', () =>
++  only(
++    problemsAfter((items) => (app(items)['App.tsx'].file.contents = "import { getNodes } from '@/lib/genesis-data';\nconst notes = 'proj-notes';\nexport default () => (getNodes('roadmap'), null);\n")),
++    '"roadmap"',
++    'Use "proj-roadmap"',
++  ));
++test('no rows: the app names no project', () => only(problemsAfter((items) => (app(items)['App.tsx'].file.contents = 'export default () => null;\n')), 'names no project', ROADMAP));
++test('no rows at all: a choice field without options', () => only(problemsAfter((items) => { delete field(items, '@status').options; for (const each of rows(items)) delete each.attributes['@status']; }), '@status', '"options"'));
++test('refused by the import: a field with no type', () => only(problemsAfter((items) => (items[ROADMAP].root.fields['@owner'] = { id: '@owner', data: { type: 'string', displayName: 'Owner' } })), '@owner', '"type" is missing'));
++test('empty column: a field type that the app does not get', () => only(problemsAfter((items) => (field(items, '@owner').type = 'text')), '@owner', '"text"'));
++test('empty cell: a choice as plain text', () => only(problemsAfter((items) => (task(items).attributes['@status'] = 'Done')), '{ "type": "Select", "optionId": "done" }'));
++test('empty cell: a choice that is not in the options', () => only(problemsAfter((items) => (task(items).attributes['@status'].optionId = 'later')), '"planned", "doing", "done"'));
++test('empty cell: a date as plain text', () => only(problemsAfter((items) => (task(items).attributes['@due'] = '2027-01-31')), '{ "type": "DateTime", "dateTime": { "date": "2027-01-31" } }'));
++test('empty cell: a key with the path of the field', () => only(problemsAfter((items) => { const { attributes } = task(items); attributes['/attributes/@owner'] = attributes['@owner']; delete attributes['@owner']; }), 'Write the key as "@owner"'));
++test('empty cell: a value with no field', () => only(problemsAfter((items) => (task(items).attributes['@team'] = 'Core')), '@team', 'Add this field'));
++test('one message for the same mistake in many rows', () => only(problemsAfter((items) => { for (const each of rows(items)) each.attributes['@status'] = 'done'; }), '(and 1 more)'));
++
++console.log('\nShapes that work in the app');
++
++test('a list of options, a number as text, a date with a time', () =>
++  assert.deepEqual(
++    problemsAfter((items) => {
++      field(items, '@status').options = Object.values(field(items, '@status').options);
++      task(items).attributes['@days'] = '4';
++      task(items).attributes['@due'].dateTime.time = '09:30:00';
++    }),
++    [],
++  ));
++
++fs.rmSync(workDir, { recursive: true, force: true });
++console.log('\n' + '='.repeat(50));
++if (failures > 0) {
++  console.error(`${failures} test(s) failed.`);
++  process.exit(1);
++}
++console.log('All kit check tests passed!');
+diff --git a/scripts/validate.ts b/scripts/validate.ts
+index 9b4a3b0..eee1aec 100644
+--- a/scripts/validate.ts
++++ b/scripts/validate.ts
+@@ -13,6 +13,7 @@ import * as path from 'node:path';
+ import { z } from 'zod';
+ 
+ import { readAppDirectory, selectAppSources } from './app-directory';
++import { kitProblems } from './check-kit';
+ 
+ const ROOT = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, '..'));
+ 
+@@ -409,6 +410,19 @@ if (fs.existsSync(workspacePath)) {
+   if (result.success) {
+     const itemCount = Object.keys(result.data.items).length;
+     pass(`SpaceBundleData valid (${itemCount} items)`);
++
++    // A valid bundle can still open as an empty app. An exported kit comes from the product, so there
++    // a problem is only a warning.
++    console.log('\nChecking that the parts of the kit work together...');
++    const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) : {};
++    const byHand = manifest.formatVersion != null;
++    const problems = kitProblems(bundle);
++    for (const problem of problems) {
++      const exported = Object.hasOwn(manifest.exportedItems ?? {}, problem.split(':')[0]);
++      if (byHand && !exported) fail(problem);
++      else console.warn(`  WARN: ${problem}`);
++    }
++    if (problems.length === 0) pass('the app, the projects and their fields fit');
+   } else {
+     for (const issue of result.error.issues) {
+       fail(`${issue.path.join('.')}: ${issue.message}`);

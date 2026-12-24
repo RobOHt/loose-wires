@@ -1,0 +1,256 @@
+{
+ "type": "root",
+ "fields": {
+  "@str": {
+   "type": "string",
+   "displayName": "Str"
+  },
+  "@numstr": {
+   "type": "string",
+   "displayName": "NumInStr"
+  },
+  "@list": {
+   "type": "Select",
+   "displayName": "ListOpts",
+   "options": [
+    {
+     "id": "a",
+     "name": "Alpha"
+    }
+   ]
+  },
+  "@bare": {
+   "type": "Select",
+   "displayName": "BareOpts",
+   "options": {
+    "a": {
+     "id": "a",
+     "name": "Alpha"
+    }
+   }
+  },
+  "@short": {
+   "type": "Select",
+   "displayName": "ShortOpts",
+   "options": {
+    "a": {
+     "name": "Alpha"
+    }
+   }
+  },
+  "@d1": {
+   "type": "DateTime",
+   "title": "DateNoZone"
+  },
+  "@d2": {
+   "type": "DateTime",
+   "title": "DateStrInDict"
+  },
+  "@d3": {
+   "type": "DateTime",
+   "title": "DateValue"
+  },
+  "@d4": {
+   "type": "DateTime",
+   "title": "DateStart"
+  },
+  "@d5": {
+   "type": "DateTime",
+   "title": "DateTimeZ"
+  },
+  "@both": {
+   "type": "DateTime",
+   "title": "TitleName",
+   "displayName": "DispName"
+  },
+  "plain": {
+   "type": "string",
+   "displayName": "NoAt"
+  },
+  "@s2": {
+   "type": "Select",
+   "displayName": "OptOnly",
+   "options": {
+    "a": {
+     "id": "a",
+     "name": "Alpha",
+     "color": "#0ea5e9",
+     "rank": "0"
+    }
+   }
+  },
+  "@s3": {
+   "type": "Select",
+   "displayName": "OptValue",
+   "options": {
+    "a": {
+     "id": "a",
+     "name": "Alpha",
+     "color": "#0ea5e9",
+     "rank": "0"
+    }
+   }
+  },
+  "@s4": {
+   "type": "Select",
+   "displayName": "WrongOpt",
+   "options": {
+    "a": {
+     "id": "a",
+     "name": "Alpha",
+     "color": "#0ea5e9",
+     "rank": "0"
+    }
+   }
+  },
+  "@n1": {
+   "type": "number",
+   "displayName": "NumDict"
+  },
+  "@twin1": {
+   "type": "string",
+   "displayName": "Twin"
+  },
+  "@twin2": {
+   "type": "string",
+   "displayName": "Twin"
+  }
+ },
+ "views": {},
+ "children": [
+  {
+   "type": "text",
+   "id": "root",
+   "text": {
+    "ops": [
+     {
+      "insert": "Edge two\n"
+     }
+    ]
+   },
+   "format": null,
+   "collapsed": false,
+   "completed": false,
+   "children": [
+    {
+     "type": "text",
+     "id": "g0",
+     "text": {
+      "ops": [
+       {
+        "insert": "all shapes\n"
+       }
+      ]
+     },
+     "format": null,
+     "collapsed": false,
+     "completed": false,
+     "children": [],
+     "attributes": {
+      "@str": "plain text",
+      "@numstr": 42,
+      "@list": {
+       "type": "Select",
+       "optionId": "a"
+      },
+      "@bare": {
+       "type": "Select",
+       "optionId": "a"
+      },
+      "@short": {
+       "type": "Select",
+       "optionId": "a"
+      },
+      "@d1": {
+       "type": "DateTime",
+       "dateTime": {
+        "date": "2026-12-24",
+        "time": "08:15:00"
+       }
+      },
+      "@d2": {
+       "type": "DateTime",
+       "dateTime": "2026-12-24"
+      },
+      "@d3": {
+       "type": "DateTime",
+       "value": "2026-12-24"
+      },
+      "@d4": {
+       "type": "DateTime",
+       "start": {
+        "date": "2026-12-24"
+       }
+      },
+      "@d5": {
+       "type": "DateTime",
+       "dateTime": {
+        "date": "2026-12-24"
+       }
+      },
+      "@both": {
+       "type": "DateTime",
+       "dateTime": {
+        "date": "2026-12-24"
+       }
+      },
+      "plain": "no at sign",
+      "@s2": {
+       "optionId": "a"
+      },
+      "@s3": {
+       "type": "Select",
+       "value": "a"
+      },
+      "@s4": {
+       "type": "Select",
+       "optionId": "zzz"
+      },
+      "@n1": {
+       "type": "number",
+       "value": 3
+      },
+      "@twin1": "one",
+      "@twin2": "two"
+     }
+    },
+    {
+     "type": "text",
+     "id": "g1",
+     "text": {
+      "ops": [
+       {
+        "insert": "prefixed\n"
+       }
+      ]
+     },
+     "format": null,
+     "collapsed": false,
+     "completed": false,
+     "children": [],
+     "attributes": {
+      "/attributes/@str": "with path key"
+     }
+    },
+    {
+     "type": "text",
+     "id": "g2",
+     "text": {
+      "ops": [
+       {
+        "insert": "\n"
+       }
+      ]
+     },
+     "format": null,
+     "collapsed": false,
+     "completed": false,
+     "children": [],
+     "attributes": {
+      "@str": "row with no text"
+     }
+    }
+   ]
+  }
+ ]
+}

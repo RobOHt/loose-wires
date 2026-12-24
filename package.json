@@ -1,0 +1,39 @@
+{
+  "name": "loose-wires",
+  "version": "0.1.0",
+  "description": "Finds references in a Taskade App Kit that point at nothing, before you import it.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "loose-wires": "bin/loose-wires.mjs"
+  },
+  "scripts": {
+    "check": "node src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite site",
+    "build": "tsc --noEmit && vite build site"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.9",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@babel/types": "^8.1.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

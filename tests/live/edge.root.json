@@ -1,0 +1,189 @@
+{
+ "type": "root",
+ "fields": {
+  "@due1": {
+   "type": "DateTime",
+   "title": "Due"
+  },
+  "@due2": {
+   "type": "DateTime",
+   "displayName": "Done on"
+  },
+  "@sel1": {
+   "type": "select",
+   "displayName": "Lower select",
+   "options": {
+    "a": {
+     "id": "a",
+     "name": "Alpha",
+     "color": "#0ea5e9",
+     "rank": "0"
+    },
+    "b": {
+     "id": "b",
+     "name": "Beta",
+     "color": "#22c55e",
+     "rank": "1"
+    }
+   }
+  },
+  "@sel2": {
+   "type": "Select",
+   "displayName": "Upper select",
+   "options": {
+    "a": {
+     "id": "a",
+     "name": "Alpha",
+     "color": "#0ea5e9",
+     "rank": "0"
+    },
+    "b": {
+     "id": "b",
+     "name": "Beta",
+     "color": "#22c55e",
+     "rank": "1"
+    }
+   }
+  },
+  "@txt1": {
+   "type": "text",
+   "displayName": "Note"
+  },
+  "@dat1": {
+   "type": "date",
+   "displayName": "When"
+  },
+  "@chk1": {
+   "type": "checkbox",
+   "displayName": "Paid"
+  },
+  "@num1": {
+   "type": "number",
+   "displayName": "Count"
+  },
+  "@str1": {
+   "type": "string",
+   "displayName": "Name"
+  }
+ },
+ "views": {},
+ "children": [
+  {
+   "type": "text",
+   "id": "root",
+   "text": {
+    "ops": [
+     {
+      "insert": "Edge list\n"
+     }
+    ]
+   },
+   "format": null,
+   "collapsed": false,
+   "completed": false,
+   "children": [
+    {
+     "type": "text",
+     "id": "e0",
+     "text": {
+      "ops": [
+       {
+        "insert": "full\n"
+       }
+      ]
+     },
+     "format": null,
+     "collapsed": false,
+     "completed": false,
+     "children": [],
+     "attributes": {
+      "@due1": {
+       "type": "DateTime",
+       "dateTime": {
+        "date": "2026-12-24"
+       }
+      },
+      "@due2": {
+       "type": "DateTime",
+       "dateTime": {
+        "date": "2026-12-25",
+        "time": "09:30:00",
+        "timezone": "Etc/UTC"
+       }
+      },
+      "@sel1": {
+       "type": "select",
+       "optionId": "a"
+      },
+      "@sel2": {
+       "type": "Select",
+       "optionId": "b"
+      },
+      "@txt1": "some note",
+      "@dat1": "2026-12-26",
+      "@chk1": true,
+      "@num1": 5,
+      "@str1": "Full row"
+     }
+    },
+    {
+     "type": "text",
+     "id": "e1",
+     "text": {
+      "ops": [
+       {
+        "insert": "plain\n"
+       }
+      ]
+     },
+     "format": null,
+     "collapsed": false,
+     "completed": false,
+     "children": [],
+     "attributes": {
+      "@due1": "2026-12-27",
+      "@sel1": "a",
+      "@sel2": "b",
+      "@num1": "7",
+      "@str1": "Plain strings"
+     }
+    },
+    {
+     "type": "text",
+     "id": "e2",
+     "text": {
+      "ops": [
+       {
+        "insert": "named\n"
+       }
+      ]
+     },
+     "format": null,
+     "collapsed": false,
+     "completed": false,
+     "children": [],
+     "attributes": {
+      "@sel1": "Alpha",
+      "@sel2": "Beta",
+      "@str1": "Option by name"
+     }
+    },
+    {
+     "type": "text",
+     "id": "e3",
+     "text": {
+      "ops": [
+       {
+        "insert": "nofields\n"
+       }
+      ]
+     },
+     "format": null,
+     "collapsed": false,
+     "completed": false,
+     "children": []
+    }
+   ]
+  }
+ ]
+}

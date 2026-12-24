@@ -1,0 +1,1629 @@
+[
+  {
+    "id": "paisley-scaffold-checks",
+    "split": "dev",
+    "from": "Owner of a scaffold hire firm, Paisley, Scotland",
+    "message": "Scaffold hire, Paisley. Four of us, two vans.\n\nEvery scaffold needs checked at least every seven days. Dates are on a whiteboard in the yard. It gets wiped, somebody forgets, and a whole site stands idle.\n\nWant one list in Taskade called Scaffolds Up. I'll keep it right myself. Page shows whatever is in that list. I change a row in Taskade, the page changes too.\n\nColumns: Site, Gaffer, Lifts (number), Next check (date), Tag. Tag is Green, Amber or Red.\n\nBuilders report a fault with a wee form on the page. Goes in a second list, Site Faults: Site, What is wrong, Reported by, Phone. Starts empty.\n\nOne AI helper. I'd ask it what's on red, or what's due a check next.\n\nAutomatic: new fault comes in, I get an email at rab@example.com with the site and what's wrong.\n\nKeep it plain.\n\nRab, 555-0142\n\nPut these in to start:\n\nCorrie Vennel flats, Shug Mulgrew, 5, 19/01/2027, Green\nOld Tannery gable, Denise Affleck, 3, 15/01/2027, Amber\nThistlebank school roof, Shug Mulgrew, 2, 20/01/2027, Green\nLochan Court stairwell, Tam Breadie, 7, 14/01/2027, Red\nBraeside manse chimney, Denise Affleck, 4, 20/01/2027, Green\nHarelaw Mill frontage, Tam Breadie, 6, 18/01/2027, Amber",
+    "mainList": {
+      "name": "Scaffolds Up",
+      "columns": [
+        {
+          "name": "Site",
+          "kind": "text"
+        },
+        {
+          "name": "Gaffer",
+          "kind": "text"
+        },
+        {
+          "name": "Lifts",
+          "kind": "number"
+        },
+        {
+          "name": "Next check",
+          "kind": "date"
+        },
+        {
+          "name": "Tag",
+          "kind": "choice",
+          "choices": [
+            "Green",
+            "Amber",
+            "Red"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Corrie Vennel flats",
+        "Old Tannery gable",
+        "Thistlebank school roof",
+        "Lochan Court stairwell",
+        "Braeside manse chimney",
+        "Harelaw Mill frontage"
+      ],
+      "rows": [
+        {
+          "Site": "Corrie Vennel flats",
+          "Gaffer": "Shug Mulgrew",
+          "Lifts": 5,
+          "Next check": "2027-01-19",
+          "Tag": "Green"
+        },
+        {
+          "Site": "Old Tannery gable",
+          "Gaffer": "Denise Affleck",
+          "Lifts": 3,
+          "Next check": "2027-01-15",
+          "Tag": "Amber"
+        },
+        {
+          "Site": "Thistlebank school roof",
+          "Gaffer": "Shug Mulgrew",
+          "Lifts": 2,
+          "Next check": "2027-01-20",
+          "Tag": "Green"
+        },
+        {
+          "Site": "Lochan Court stairwell",
+          "Gaffer": "Tam Breadie",
+          "Lifts": 7,
+          "Next check": "2027-01-14",
+          "Tag": "Red"
+        },
+        {
+          "Site": "Braeside manse chimney",
+          "Gaffer": "Denise Affleck",
+          "Lifts": 4,
+          "Next check": "2027-01-20",
+          "Tag": "Green"
+        },
+        {
+          "Site": "Harelaw Mill frontage",
+          "Gaffer": "Tam Breadie",
+          "Lifts": 6,
+          "Next check": "2027-01-18",
+          "Tag": "Amber"
+        }
+      ]
+    },
+    "secondList": {
+      "name": "Site Faults",
+      "columns": [
+        {
+          "name": "Site",
+          "kind": "text"
+        },
+        {
+          "name": "What is wrong",
+          "kind": "text"
+        },
+        {
+          "name": "Reported by",
+          "kind": "text"
+        },
+        {
+          "name": "Phone",
+          "kind": "text"
+        }
+      ]
+    },
+    "addFromPage": "A builder reports a fault (Site, What is wrong, Reported by, Phone), saved as a new row in the second list, Site Faults.",
+    "helperQuestion": "Which amber site is due its check first?",
+    "helperAnswer": "Old Tannery gable, 15/01/2027"
+  },
+  {
+    "id": "arima-carnival-costumes",
+    "split": "dev",
+    "from": "Carnival band leader, Arima, Trinidad",
+    "message": "Good evening, Marlene here. Me and my two cousins run a small Carnival band out of my garage in Arima. Ninety people play mas with us and every January is the same confusion. People pay a little something on their costume, some message my phone, some message my cousin phone, somebody change their size, and when the feathers finally reach we have three medium where we needed two large. Last year a lady cried in my driveway because her headpiece went home with somebody else. Never again.\n\nI would like one list called Masqueraders. I will keep it up myself in Taskade, I am up late anyway. The page has to show whatever is in the list, so if I fix a size in Taskade at midnight, the page has the new size too. For each person: Name, Email, Section, Size, Paid so far and Costume. Section is Scarlet Ibis, Night Heron or Poui Gold. Size is Small, Medium, Large or XL. Paid so far is a number, in TT dollars. Costume is Not started, Sewing, Ready or Collected.\n\nWhen a new person walks in, whoever is at the table adds them on the page, and they go in the same list as Not started.\n\nI want one AI helper too, so my cousins can ask it how many large we need for Night Heron and stop calling me.\n\nAnd when I change somebody to Ready, they should automatically get an email to come and collect.\n\nPlease start with who we have so far:\n\nAnelle Sookdar / anelle@example.com / Night Heron / Large / 1500 / Sewing\nKerwin Thibou / kerwin@example.com / Scarlet Ibis / XL / 2200 / Ready\nShivanna Balgobin / shivanna@example.com / Poui Gold / Small / 800 / Not started\nJosiah Quamina / josiah@example.com / Night Heron / Medium / 2200 / Sewing\nMarisol de Gannes / marisol@example.com / Scarlet Ibis / Large / 1200 / Sewing\nDexter Phillibert / dexter@example.com / Night Heron / Large / 500 / Not started\nOrnella Cudjoe / ornella@example.com / Poui Gold / Medium / 2200 / Collected\nTricia-Ann Bodkin / tricia@example.com / Scarlet Ibis / Small / 950 / Not started",
+    "mainList": {
+      "name": "Masqueraders",
+      "columns": [
+        {
+          "name": "Name",
+          "kind": "text"
+        },
+        {
+          "name": "Email",
+          "kind": "text"
+        },
+        {
+          "name": "Section",
+          "kind": "choice",
+          "choices": [
+            "Scarlet Ibis",
+            "Night Heron",
+            "Poui Gold"
+          ]
+        },
+        {
+          "name": "Size",
+          "kind": "choice",
+          "choices": [
+            "Small",
+            "Medium",
+            "Large",
+            "XL"
+          ]
+        },
+        {
+          "name": "Paid so far",
+          "kind": "number"
+        },
+        {
+          "name": "Costume",
+          "kind": "choice",
+          "choices": [
+            "Not started",
+            "Sewing",
+            "Ready",
+            "Collected"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Anelle Sookdar",
+        "Kerwin Thibou",
+        "Shivanna Balgobin",
+        "Josiah Quamina",
+        "Marisol de Gannes",
+        "Dexter Phillibert",
+        "Ornella Cudjoe",
+        "Tricia-Ann Bodkin"
+      ],
+      "rows": [
+        {
+          "Name": "Anelle Sookdar",
+          "Email": "anelle@example.com",
+          "Section": "Night Heron",
+          "Size": "Large",
+          "Paid so far": 1500,
+          "Costume": "Sewing"
+        },
+        {
+          "Name": "Kerwin Thibou",
+          "Email": "kerwin@example.com",
+          "Section": "Scarlet Ibis",
+          "Size": "XL",
+          "Paid so far": 2200,
+          "Costume": "Ready"
+        },
+        {
+          "Name": "Shivanna Balgobin",
+          "Email": "shivanna@example.com",
+          "Section": "Poui Gold",
+          "Size": "Small",
+          "Paid so far": 800,
+          "Costume": "Not started"
+        },
+        {
+          "Name": "Josiah Quamina",
+          "Email": "josiah@example.com",
+          "Section": "Night Heron",
+          "Size": "Medium",
+          "Paid so far": 2200,
+          "Costume": "Sewing"
+        },
+        {
+          "Name": "Marisol de Gannes",
+          "Email": "marisol@example.com",
+          "Section": "Scarlet Ibis",
+          "Size": "Large",
+          "Paid so far": 1200,
+          "Costume": "Sewing"
+        },
+        {
+          "Name": "Dexter Phillibert",
+          "Email": "dexter@example.com",
+          "Section": "Night Heron",
+          "Size": "Large",
+          "Paid so far": 500,
+          "Costume": "Not started"
+        },
+        {
+          "Name": "Ornella Cudjoe",
+          "Email": "ornella@example.com",
+          "Section": "Poui Gold",
+          "Size": "Medium",
+          "Paid so far": 2200,
+          "Costume": "Collected"
+        },
+        {
+          "Name": "Tricia-Ann Bodkin",
+          "Email": "tricia@example.com",
+          "Section": "Scarlet Ibis",
+          "Size": "Small",
+          "Paid so far": 950,
+          "Costume": "Not started"
+        }
+      ]
+    },
+    "secondList": null,
+    "addFromPage": "Whoever is at the table adds a new person, saved as a new row in the main list, Masqueraders, with Costume set to Not started.",
+    "helperQuestion": "Who in Night Heron is still Not started, and how much have they paid?",
+    "helperAnswer": "Dexter Phillibert, 500 TT dollars"
+  },
+  {
+    "id": "krakow-sworn-translations",
+    "split": "dev",
+    "from": "Head of a sworn translation office, Kraków, Poland",
+    "message": "Good morning,\n\nI manage a sworn translation office in Kraków with three translators. We do certificates, diplomas and court papers. Today the deadlines are partly in my e-mail, partly in a paper notebook and partly in the head of our receptionist. Twice this autumn a client came to collect a document which nobody had started.\n\nI ask for the following.\n\n1. One list (in Taskade you call it a project) with the name Translation Orders. I will keep it up to date myself in Taskade. The page must show what this list contains. When I correct a row in Taskade, the same correction must appear on the page.\n\n2. The columns: Document, Languages, Pages (a number), Deadline (a date), Translator, Stage. Stage has exactly four values: Received, In translation, Stamped, Collected.\n\n3. On the page a client registers a new document with a short form: Document, Languages, Pages, Deadline. It becomes a new row in Translation Orders with the Stage Received. Translator stays empty, I decide who takes it.\n\n4. One AI assistant for questions about the orders, for example which documents are not yet stamped, or who has the court papers.\n\n5. Automatically, every Friday at 15:00, an e-mail to office@example.com with all orders which are still Received or In translation, the nearest deadline first.\n\nPlease put in the present orders:\n\nDocument | Languages | Pages | Deadline | Translator | Stage\nBirth certificate Wrzosek | Polish to English | 2 | 2027-01-08 | Dagna Rybicka | Stamped\nDiploma Żurawiecka | Polish to German | 6 | 2027-01-15 | Ireneusz Walczyk | In translation\nCourt ruling Zawilski | English to Polish | 24 | 2027-01-29 | Dagna Rybicka | In translation\nMarriage certificate Olcha | English to Polish | 3 | 2027-01-12 | Sabina Molenda | Received\nMedical report Pietruszka | German to Polish | 11 | 2027-01-22 | Ireneusz Walczyk | In translation\nCompany extract Bursztyn | Polish to English | 9 | 2027-01-19 | Dagna Rybicka | In translation\nSchool transcript Halny | Polish to French | 5 | 2026-12-18 | Sabina Molenda | Collected\n\nWith regards,\nHalina Bieroń",
+    "mainList": {
+      "name": "Translation Orders",
+      "columns": [
+        {
+          "name": "Document",
+          "kind": "text"
+        },
+        {
+          "name": "Languages",
+          "kind": "text"
+        },
+        {
+          "name": "Pages",
+          "kind": "number"
+        },
+        {
+          "name": "Deadline",
+          "kind": "date"
+        },
+        {
+          "name": "Translator",
+          "kind": "text"
+        },
+        {
+          "name": "Stage",
+          "kind": "choice",
+          "choices": [
+            "Received",
+            "In translation",
+            "Stamped",
+            "Collected"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Birth certificate Wrzosek",
+        "Diploma Żurawiecka",
+        "Court ruling Zawilski",
+        "Marriage certificate Olcha",
+        "Medical report Pietruszka",
+        "Company extract Bursztyn",
+        "School transcript Halny"
+      ],
+      "rows": [
+        {
+          "Document": "Birth certificate Wrzosek",
+          "Languages": "Polish to English",
+          "Pages": 2,
+          "Deadline": "2027-01-08",
+          "Translator": "Dagna Rybicka",
+          "Stage": "Stamped"
+        },
+        {
+          "Document": "Diploma Żurawiecka",
+          "Languages": "Polish to German",
+          "Pages": 6,
+          "Deadline": "2027-01-15",
+          "Translator": "Ireneusz Walczyk",
+          "Stage": "In translation"
+        },
+        {
+          "Document": "Court ruling Zawilski",
+          "Languages": "English to Polish",
+          "Pages": 24,
+          "Deadline": "2027-01-29",
+          "Translator": "Dagna Rybicka",
+          "Stage": "In translation"
+        },
+        {
+          "Document": "Marriage certificate Olcha",
+          "Languages": "English to Polish",
+          "Pages": 3,
+          "Deadline": "2027-01-12",
+          "Translator": "Sabina Molenda",
+          "Stage": "Received"
+        },
+        {
+          "Document": "Medical report Pietruszka",
+          "Languages": "German to Polish",
+          "Pages": 11,
+          "Deadline": "2027-01-22",
+          "Translator": "Ireneusz Walczyk",
+          "Stage": "In translation"
+        },
+        {
+          "Document": "Company extract Bursztyn",
+          "Languages": "Polish to English",
+          "Pages": 9,
+          "Deadline": "2027-01-19",
+          "Translator": "Dagna Rybicka",
+          "Stage": "In translation"
+        },
+        {
+          "Document": "School transcript Halny",
+          "Languages": "Polish to French",
+          "Pages": 5,
+          "Deadline": "2026-12-18",
+          "Translator": "Sabina Molenda",
+          "Stage": "Collected"
+        }
+      ]
+    },
+    "secondList": null,
+    "addFromPage": "A client registers a new document (Document, Languages, Pages, Deadline), saved as a new row in the main list, Translation Orders, with Stage set to Received and Translator left empty.",
+    "helperQuestion": "How many pages does Dagna Rybicka have In translation at the moment?",
+    "helperAnswer": "33 pages"
+  },
+  {
+    "id": "nyeri-tree-seedlings",
+    "split": "dev",
+    "from": "Tree seedling grower near Nyeri, Kenya",
+    "message": "Hello, my name is Wanjiru. I grow tree seedlings outside Nyeri, for small farmers mostly and for some schools. My trouble is that I promise the same seedlings to two people. A farmer hires a pickup, travels forty kilometres and finds the bed already empty. It is a shame for me and a cost for him.\n\nI would like to have one list called Seedling Beds. In the evening, after we count, I will update it in Taskade myself. Farmers open the page and see whatever is in that list, and when I change a row in Taskade, what they see on the page changes as well. The columns are Bed, Tree, Seedlings left (a number) and Stage. Stage can be Sprouting, Hardening, Ready or Sold out.\n\nFarmers should also be able to book from the page. Please keep these in a second list, Bookings: Farmer, Phone, Tree, How many (a number) and Collection date. It is empty for now.\n\nOne thing should happen by itself: when I bring Seedlings left down to 0, the Stage of that bed changes to Sold out, so nobody travels for nothing.\n\nMy niece sits at the gate, so I want one AI helper that she can ask which beds are ready, or how many grevillea we have.\n\nPlease begin with what we counted yesterday:\n\nMugumo Corner: Grevillea, 640 left, Ready\nOld Goat Pen: Croton, 275 left, Ready\nWater Tank Row: Grevillea, 900 left, Hardening\nShosho Strip: Podo, 120 left, Ready\nKiosk Wall: Meru oak, 380 left, Sprouting\nLower Terrace Nine: Avocado, 0 left, Sold out\nBlue Drum Bed: Nandi flame, 210 left, Hardening",
+    "mainList": {
+      "name": "Seedling Beds",
+      "columns": [
+        {
+          "name": "Bed",
+          "kind": "text"
+        },
+        {
+          "name": "Tree",
+          "kind": "text"
+        },
+        {
+          "name": "Seedlings left",
+          "kind": "number"
+        },
+        {
+          "name": "Stage",
+          "kind": "choice",
+          "choices": [
+            "Sprouting",
+            "Hardening",
+            "Ready",
+            "Sold out"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Mugumo Corner",
+        "Old Goat Pen",
+        "Water Tank Row",
+        "Shosho Strip",
+        "Kiosk Wall",
+        "Lower Terrace Nine",
+        "Blue Drum Bed"
+      ],
+      "rows": [
+        {
+          "Bed": "Mugumo Corner",
+          "Tree": "Grevillea",
+          "Seedlings left": 640,
+          "Stage": "Ready"
+        },
+        {
+          "Bed": "Old Goat Pen",
+          "Tree": "Croton",
+          "Seedlings left": 275,
+          "Stage": "Ready"
+        },
+        {
+          "Bed": "Water Tank Row",
+          "Tree": "Grevillea",
+          "Seedlings left": 900,
+          "Stage": "Hardening"
+        },
+        {
+          "Bed": "Shosho Strip",
+          "Tree": "Podo",
+          "Seedlings left": 120,
+          "Stage": "Ready"
+        },
+        {
+          "Bed": "Kiosk Wall",
+          "Tree": "Meru oak",
+          "Seedlings left": 380,
+          "Stage": "Sprouting"
+        },
+        {
+          "Bed": "Lower Terrace Nine",
+          "Tree": "Avocado",
+          "Seedlings left": 0,
+          "Stage": "Sold out"
+        },
+        {
+          "Bed": "Blue Drum Bed",
+          "Tree": "Nandi flame",
+          "Seedlings left": 210,
+          "Stage": "Hardening"
+        }
+      ]
+    },
+    "secondList": {
+      "name": "Bookings",
+      "columns": [
+        {
+          "name": "Farmer",
+          "kind": "text"
+        },
+        {
+          "name": "Phone",
+          "kind": "text"
+        },
+        {
+          "name": "Tree",
+          "kind": "text"
+        },
+        {
+          "name": "How many",
+          "kind": "number"
+        },
+        {
+          "name": "Collection date",
+          "kind": "date"
+        }
+      ]
+    },
+    "addFromPage": "A farmer books seedlings (Farmer, Phone, Tree, How many, Collection date), saved as a new row in the second list, Bookings.",
+    "helperQuestion": "Which bed that is Ready has the most seedlings left?",
+    "helperAnswer": "Mugumo Corner, 640 grevillea"
+  },
+  {
+    "id": "dalvik-net-loft",
+    "split": "test",
+    "from": "Net loft owner, Dalvík, Iceland",
+    "message": "We mend fishing nets in Dalvík. Three people, one long room.\n\nBoats leave nets at our door at five in the morning and go home to sleep. Later nobody knows whose net it is or when it must be ready. We wrote it on tape. The tape falls off.\n\nSo, one list, Nets in the Loft. I look after it in Taskade. The page shows what the list says. A row changes in Taskade, the page changes with it.\n\nColumns are Net, Boat, Metres torn (number), Needed by (date) and Status. Status is Waiting, On the floor or Done.\n\nA crew can add a net from the page. Same list. It starts as Waiting.\n\nOne AI helper. My son will ask it what to finish first.\n\nWhen a crew adds a net, an email goes by itself to loft@example.com with the boat and the day it is needed.\n\nStart it with what is here today:\n\nRed float lumpfish net, Hafrún Sól, 14, 21 Jan 2027, Waiting\nOld blue cod trawl, Litli Kári, 60, 14 Jan 2027, On the floor\nPatched haddock seine, Stormsvala, 35, 25 Jan 2027, Waiting\nTwin bag shrimp trawl, Gamla Fríða, 22, 5 Jan 2027, Done\nLong plaice net, Hafrún Sól, 9, 29 Jan 2027, Waiting\nBlack capelin purse, Stormsvala, 110, 2 Feb 2027, On the floor",
+    "mainList": {
+      "name": "Nets in the Loft",
+      "columns": [
+        {
+          "name": "Net",
+          "kind": "text"
+        },
+        {
+          "name": "Boat",
+          "kind": "text"
+        },
+        {
+          "name": "Metres torn",
+          "kind": "number"
+        },
+        {
+          "name": "Needed by",
+          "kind": "date"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Waiting",
+            "On the floor",
+            "Done"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Red float lumpfish net",
+        "Old blue cod trawl",
+        "Patched haddock seine",
+        "Twin bag shrimp trawl",
+        "Long plaice net",
+        "Black capelin purse"
+      ],
+      "rows": [
+        {
+          "Net": "Red float lumpfish net",
+          "Boat": "Hafrún Sól",
+          "Metres torn": 14,
+          "Needed by": "2027-01-21",
+          "Status": "Waiting"
+        },
+        {
+          "Net": "Old blue cod trawl",
+          "Boat": "Litli Kári",
+          "Metres torn": 60,
+          "Needed by": "2027-01-14",
+          "Status": "On the floor"
+        },
+        {
+          "Net": "Patched haddock seine",
+          "Boat": "Stormsvala",
+          "Metres torn": 35,
+          "Needed by": "2027-01-25",
+          "Status": "Waiting"
+        },
+        {
+          "Net": "Twin bag shrimp trawl",
+          "Boat": "Gamla Fríða",
+          "Metres torn": 22,
+          "Needed by": "2027-01-05",
+          "Status": "Done"
+        },
+        {
+          "Net": "Long plaice net",
+          "Boat": "Hafrún Sól",
+          "Metres torn": 9,
+          "Needed by": "2027-01-29",
+          "Status": "Waiting"
+        },
+        {
+          "Net": "Black capelin purse",
+          "Boat": "Stormsvala",
+          "Metres torn": 110,
+          "Needed by": "2027-02-02",
+          "Status": "On the floor"
+        }
+      ]
+    },
+    "secondList": null,
+    "addFromPage": "A boat crew adds a net, saved as a new row in the main list, Nets in the Loft, with Status set to Waiting.",
+    "helperQuestion": "How many torn metres are there in total on the nets that are still Waiting?",
+    "helperAnswer": "58 metres"
+  },
+  {
+    "id": "manizales-coffee-samples",
+    "split": "test",
+    "from": "Export manager of a family coffee business, Manizales, Colombia",
+    "message": "Dear friends, greetings from Manizales. My family exports green coffee from eleven small farms. Before a buyer takes a lot he wants to taste it, so every week we roast and send small samples. My sister writes the lots in a notebook, I have a spreadsheet, and the buyers ask by telephone message. In November we sent the same sample two times to Japan, and we forgot completely a roaster in Norway, who then bought from another exporter.\n\nWe need one list with the name Sample Lots. My sister and I will take care of it in Taskade. The page must show all that is in this list, and if we change a row in Taskade, for example a score, the page changes also. The columns are Lot, Farm, Process, Cup Score, Bags and Status. Process is Washed, Honey or Natural. Cup Score and Bags are numbers. Status is Roasting, Ready To Send, Sent or Sold.\n\nOn the page the buyers can ask for a sample with a small form. This is saved in a second list, Sample Requests, with Buyer, Email, Lot and Grams (a number). It is empty at the beginning. When a request arrives, the buyer receives automatically an email that says thank you and repeats the name of the lot.\n\nAlso we would like one AI assistant for questions about the lots, for example which natural lots are not sold yet, or how many bags we have from one farm.\n\nPlease put in the lots of this month:\n\nLot | Farm | Process | Cup Score | Bags | Status\nColibrí Azul 14 | Santa Brígida | Washed | 86.5 | 40 | Ready To Send\nNeblina 3 | El Recreo | Natural | 88 | 12 | Sent\nPeña Rosada 8 | Los Nogales | Honey | 85.25 | 25 | Roasting\nQuebrada Seca 21 | Santa Brígida | Washed | 87.75 | 18 | Sent\nDon Eusebio 5 | Villa Dormida | Washed | 84 | 60 | Sold\nMirador Viejo 17 | El Recreo | Natural | 86 | 22 | Roasting\nGuacamaya 2 | Los Nogales | Honey | 87 | 15 | Ready To Send\nTía Carlota 9 | Villa Dormida | Natural | 89.5 | 8 | Sold\n\nWith gratitude,\nHernán Villada",
+    "mainList": {
+      "name": "Sample Lots",
+      "columns": [
+        {
+          "name": "Lot",
+          "kind": "text"
+        },
+        {
+          "name": "Farm",
+          "kind": "text"
+        },
+        {
+          "name": "Process",
+          "kind": "choice",
+          "choices": [
+            "Washed",
+            "Honey",
+            "Natural"
+          ]
+        },
+        {
+          "name": "Cup Score",
+          "kind": "number"
+        },
+        {
+          "name": "Bags",
+          "kind": "number"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Roasting",
+            "Ready To Send",
+            "Sent",
+            "Sold"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Colibrí Azul 14",
+        "Neblina 3",
+        "Peña Rosada 8",
+        "Quebrada Seca 21",
+        "Don Eusebio 5",
+        "Mirador Viejo 17",
+        "Guacamaya 2",
+        "Tía Carlota 9"
+      ],
+      "rows": [
+        {
+          "Lot": "Colibrí Azul 14",
+          "Farm": "Santa Brígida",
+          "Process": "Washed",
+          "Cup Score": 86.5,
+          "Bags": 40,
+          "Status": "Ready To Send"
+        },
+        {
+          "Lot": "Neblina 3",
+          "Farm": "El Recreo",
+          "Process": "Natural",
+          "Cup Score": 88,
+          "Bags": 12,
+          "Status": "Sent"
+        },
+        {
+          "Lot": "Peña Rosada 8",
+          "Farm": "Los Nogales",
+          "Process": "Honey",
+          "Cup Score": 85.25,
+          "Bags": 25,
+          "Status": "Roasting"
+        },
+        {
+          "Lot": "Quebrada Seca 21",
+          "Farm": "Santa Brígida",
+          "Process": "Washed",
+          "Cup Score": 87.75,
+          "Bags": 18,
+          "Status": "Sent"
+        },
+        {
+          "Lot": "Don Eusebio 5",
+          "Farm": "Villa Dormida",
+          "Process": "Washed",
+          "Cup Score": 84,
+          "Bags": 60,
+          "Status": "Sold"
+        },
+        {
+          "Lot": "Mirador Viejo 17",
+          "Farm": "El Recreo",
+          "Process": "Natural",
+          "Cup Score": 86,
+          "Bags": 22,
+          "Status": "Roasting"
+        },
+        {
+          "Lot": "Guacamaya 2",
+          "Farm": "Los Nogales",
+          "Process": "Honey",
+          "Cup Score": 87,
+          "Bags": 15,
+          "Status": "Ready To Send"
+        },
+        {
+          "Lot": "Tía Carlota 9",
+          "Farm": "Villa Dormida",
+          "Process": "Natural",
+          "Cup Score": 89.5,
+          "Bags": 8,
+          "Status": "Sold"
+        }
+      ]
+    },
+    "secondList": {
+      "name": "Sample Requests",
+      "columns": [
+        {
+          "name": "Buyer",
+          "kind": "text"
+        },
+        {
+          "name": "Email",
+          "kind": "text"
+        },
+        {
+          "name": "Lot",
+          "kind": "text"
+        },
+        {
+          "name": "Grams",
+          "kind": "number"
+        }
+      ]
+    },
+    "addFromPage": "A buyer asks for a sample (Buyer, Email, Lot, Grams), saved as a new row in the second list, Sample Requests.",
+    "helperQuestion": "Which washed lot has the best cup score?",
+    "helperAnswer": "Quebrada Seca 21, with 87.75"
+  },
+  {
+    "id": "boituva-parachute-repacks",
+    "split": "test",
+    "from": "Parachute rigger at a skydiving field, Boituva, Brazil",
+    "message": "I am the rigger at a skydiving field in Boituva, Brazil. I look after 45 rigs that belong to instructors and regular jumpers. The reserve parachute in each rig must be opened, inspected and packed again before a fixed date. After that date the rig does not fly.\n\nWhat I need:\n\n- One list, Reserve Repacks. I update it myself in Taskade. The page on the hangar desk shows whatever is in the list. If I move a date in Taskade, the page has the new date.\n- Columns: Rig, Owner, Jumps since service (number), Repack due (date), Status. Status is one of three: Flying, In the loft, Grounded.\n- A jumper who leaves a rig with me fills in a small form on the page. It is saved in a second list, Drop-Offs: Jumper, Rig, Problem, Left on (date). This list starts empty.\n- One AI helper for the desk. They will ask if a certain rig may fly, or which repacks come next.\n- Automatic: when I change a rig to Flying, its Jumps since service goes back to 0, because it has just been serviced.\n\nWhy: today the dates are on paper cards inside the rigs and I must open them one by one. In October a jumper was already waiting for the plane when we saw that her card was nine days late.\n\nNo decoration, please. It must be readable from two metres.\n\nRows to start with:\n\nSaci 135; Ademir Quintela; 88; 22/01/2027; Flying\nGavião Preto; Rosane Takeda; 140; 19/01/2027; In the loft\nCometa Laranja; Heitor Vasques; 35; 14/05/2027; Flying\nVó Nair; Heitor Vasques; 212; 17/12/2026; Grounded\nTrovoada 170; Lívia Monteclaro; 97; 26/02/2027; Flying\nBeija-Flor 120; Rosane Takeda; 61; 15/06/2027; Flying\nUrubu Rei; Caio Brandt; 175; 29/01/2027; In the loft",
+    "mainList": {
+      "name": "Reserve Repacks",
+      "columns": [
+        {
+          "name": "Rig",
+          "kind": "text"
+        },
+        {
+          "name": "Owner",
+          "kind": "text"
+        },
+        {
+          "name": "Jumps since service",
+          "kind": "number"
+        },
+        {
+          "name": "Repack due",
+          "kind": "date"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Flying",
+            "In the loft",
+            "Grounded"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Saci 135",
+        "Gavião Preto",
+        "Cometa Laranja",
+        "Vó Nair",
+        "Trovoada 170",
+        "Beija-Flor 120",
+        "Urubu Rei"
+      ],
+      "rows": [
+        {
+          "Rig": "Saci 135",
+          "Owner": "Ademir Quintela",
+          "Jumps since service": 88,
+          "Repack due": "2027-01-22",
+          "Status": "Flying"
+        },
+        {
+          "Rig": "Gavião Preto",
+          "Owner": "Rosane Takeda",
+          "Jumps since service": 140,
+          "Repack due": "2027-01-19",
+          "Status": "In the loft"
+        },
+        {
+          "Rig": "Cometa Laranja",
+          "Owner": "Heitor Vasques",
+          "Jumps since service": 35,
+          "Repack due": "2027-05-14",
+          "Status": "Flying"
+        },
+        {
+          "Rig": "Vó Nair",
+          "Owner": "Heitor Vasques",
+          "Jumps since service": 212,
+          "Repack due": "2026-12-17",
+          "Status": "Grounded"
+        },
+        {
+          "Rig": "Trovoada 170",
+          "Owner": "Lívia Monteclaro",
+          "Jumps since service": 97,
+          "Repack due": "2027-02-26",
+          "Status": "Flying"
+        },
+        {
+          "Rig": "Beija-Flor 120",
+          "Owner": "Rosane Takeda",
+          "Jumps since service": 61,
+          "Repack due": "2027-06-15",
+          "Status": "Flying"
+        },
+        {
+          "Rig": "Urubu Rei",
+          "Owner": "Caio Brandt",
+          "Jumps since service": 175,
+          "Repack due": "2027-01-29",
+          "Status": "In the loft"
+        }
+      ]
+    },
+    "secondList": {
+      "name": "Drop-Offs",
+      "columns": [
+        {
+          "name": "Jumper",
+          "kind": "text"
+        },
+        {
+          "name": "Rig",
+          "kind": "text"
+        },
+        {
+          "name": "Problem",
+          "kind": "text"
+        },
+        {
+          "name": "Left on",
+          "kind": "date"
+        }
+      ]
+    },
+    "addFromPage": "A jumper who leaves a rig records it (Jumper, Rig, Problem, Left on), saved as a new row in the second list, Drop-Offs.",
+    "helperQuestion": "Of the rigs that are Flying, which one is due for a repack first?",
+    "helperAnswer": "Saci 135, 22/01/2027"
+  },
+  {
+    "id": "butterworth-night-market",
+    "split": "test",
+    "from": "Night market organiser, Butterworth, Malaysia",
+    "message": "Hi, I'm Mei Fong. Two years ago I took over our Thursday night market in Butterworth from my father. 62 stalls along one road, satay, socks, phone covers, everything. He kept it all in his head. I don't have his head haha.\n\nWhat goes wrong is people swap places and never tell me, then at 5pm two vans want the same spot and I'm standing in the middle with an umbrella. The rental also. I can't remember who paid until when, so I ask the same uncle three times and he gets offended.\n\nCan you make me one list called Market Stalls? I'll do the updating in Taskade. The page just shows whatever is in there, so when I move somebody to another pitch in Taskade, the page shows the new pitch too. I want Stall, Sells, Pitch number, Paid until (a date) and Status. Status got only four: Applied, Active, On leave, Stopped.\n\nNew sellers always message me in the middle of dinner, so please let them apply on the page. It goes into the same list as Applied, and I'll sort out the pitch and payment after. Then automatically, when somebody applies, send an email to market@example.com with the stall name and what they sell.\n\nAlso one AI helper for questions, like who is on leave, or who is at pitch 33.\n\nOK these are the first ones to put in:\n\nSatay Tiga Payung - chicken and beef satay - 12 - 31 Jan 2027 - Active\nLucky Otter Socks - socks and towels - 18 - 28 Feb 2027 - Active\nKak Melur Apam Balik - peanut pancakes - 7 - 14 Jan 2027 - On leave\nMoonlight Phone Covers - phone covers and cables - 33 - 31 Jan 2027 - Active\nNenek Puteh Kuih - steamed kuih - 21 - 30 Nov 2026 - Stopped\nRaju Brothers Sugarcane - sugarcane juice - 4 - 31 Mar 2027 - Active\nPaper Lantern Toys - wooden toys - 26 - 28 Jan 2027 - On leave\nDurian Hujung Jalan - durian by the kilo - 40 - 21 Jan 2027 - Active\n\nThe rest I'll add myself later. Thank you ya!",
+    "mainList": {
+      "name": "Market Stalls",
+      "columns": [
+        {
+          "name": "Stall",
+          "kind": "text"
+        },
+        {
+          "name": "Sells",
+          "kind": "text"
+        },
+        {
+          "name": "Pitch number",
+          "kind": "number"
+        },
+        {
+          "name": "Paid until",
+          "kind": "date"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Applied",
+            "Active",
+            "On leave",
+            "Stopped"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Satay Tiga Payung",
+        "Lucky Otter Socks",
+        "Kak Melur Apam Balik",
+        "Moonlight Phone Covers",
+        "Nenek Puteh Kuih",
+        "Raju Brothers Sugarcane",
+        "Paper Lantern Toys",
+        "Durian Hujung Jalan"
+      ],
+      "rows": [
+        {
+          "Stall": "Satay Tiga Payung",
+          "Sells": "chicken and beef satay",
+          "Pitch number": 12,
+          "Paid until": "2027-01-31",
+          "Status": "Active"
+        },
+        {
+          "Stall": "Lucky Otter Socks",
+          "Sells": "socks and towels",
+          "Pitch number": 18,
+          "Paid until": "2027-02-28",
+          "Status": "Active"
+        },
+        {
+          "Stall": "Kak Melur Apam Balik",
+          "Sells": "peanut pancakes",
+          "Pitch number": 7,
+          "Paid until": "2027-01-14",
+          "Status": "On leave"
+        },
+        {
+          "Stall": "Moonlight Phone Covers",
+          "Sells": "phone covers and cables",
+          "Pitch number": 33,
+          "Paid until": "2027-01-31",
+          "Status": "Active"
+        },
+        {
+          "Stall": "Nenek Puteh Kuih",
+          "Sells": "steamed kuih",
+          "Pitch number": 21,
+          "Paid until": "2026-11-30",
+          "Status": "Stopped"
+        },
+        {
+          "Stall": "Raju Brothers Sugarcane",
+          "Sells": "sugarcane juice",
+          "Pitch number": 4,
+          "Paid until": "2027-03-31",
+          "Status": "Active"
+        },
+        {
+          "Stall": "Paper Lantern Toys",
+          "Sells": "wooden toys",
+          "Pitch number": 26,
+          "Paid until": "2027-01-28",
+          "Status": "On leave"
+        },
+        {
+          "Stall": "Durian Hujung Jalan",
+          "Sells": "durian by the kilo",
+          "Pitch number": 40,
+          "Paid until": "2027-01-21",
+          "Status": "Active"
+        }
+      ]
+    },
+    "secondList": null,
+    "addFromPage": "A new seller applies for a pitch (Stall and Sells), saved as a new row in the main list, Market Stalls, with Status set to Applied.",
+    "helperQuestion": "Who is at pitch 26, and are they Active or On leave?",
+    "helperAnswer": "Paper Lantern Toys, On leave"
+  },
+  {
+    "id": "izmir-cat-fosters",
+    "split": "test",
+    "from": "Lead volunteer of a cat foster group, Izmir, Turkey",
+    "message": "Hello, sorry if this is long, I am typing with a kitten on my arm. We are nine volunteers and one very patient vet in Izmir, and we take street cats into our homes until somebody adopts them. Somehow I am the one who gets the phone calls. Around thirty cats, eight homes, and everything is in one group chat with thousands of messages. Last month two of us bought the same medicine, and much worse, one cat missed her vaccine because each of us thought the other had taken her.\n\nWhat I dream of is one list called Foster Cats. I will keep it myself in Taskade, every evening with my tea. Then a page that shows whatever is in the list, so if I change a row in Taskade, everybody sees it on the page. I need Cat, Foster home, Age in months (number), Next vaccine (date) and Status, which can be Too young, In treatment, Ready for a home or Adopted.\n\nOne AI helper please, because all day people ask me who has which cat and whose vaccine is next.\n\nPeople who fall in love with a cat can ask for it on the page. This goes in a second list, Adoption Requests: Person, Phone, Cat, Other pets (Yes or No).\n\nAnd when I change a cat to Ready for a home, an email should go by itself to photos@example.com with the cat and the foster home, so our photographer can visit.\n\nTo begin, please put in these:\n\nKarabiber ... Zerrin ... 4 ... 25 January 2027 ... Ready for a home\nLimonata ... Zerrin ... 2 ... 18 January 2027 ... Too young\nPamuk Dede ... Hülya ... 108 ... 12 February 2027 ... In treatment\nTurşu Bey ... Defne ... 7 ... 3 February 2027 ... Ready for a home\nPortakal ... Oya ... 14 ... 22 March 2027 ... Adopted\nBoncuk Teyze ... Defne ... 60 ... 29 January 2027 ... In treatment\nGece Yarısı ... Hülya ... 11 ... 8 February 2027 ... Ready for a home",
+    "mainList": {
+      "name": "Foster Cats",
+      "columns": [
+        {
+          "name": "Cat",
+          "kind": "text"
+        },
+        {
+          "name": "Foster home",
+          "kind": "text"
+        },
+        {
+          "name": "Age in months",
+          "kind": "number"
+        },
+        {
+          "name": "Next vaccine",
+          "kind": "date"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Too young",
+            "In treatment",
+            "Ready for a home",
+            "Adopted"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Karabiber",
+        "Limonata",
+        "Pamuk Dede",
+        "Turşu Bey",
+        "Portakal",
+        "Boncuk Teyze",
+        "Gece Yarısı"
+      ],
+      "rows": [
+        {
+          "Cat": "Karabiber",
+          "Foster home": "Zerrin",
+          "Age in months": 4,
+          "Next vaccine": "2027-01-25",
+          "Status": "Ready for a home"
+        },
+        {
+          "Cat": "Limonata",
+          "Foster home": "Zerrin",
+          "Age in months": 2,
+          "Next vaccine": "2027-01-18",
+          "Status": "Too young"
+        },
+        {
+          "Cat": "Pamuk Dede",
+          "Foster home": "Hülya",
+          "Age in months": 108,
+          "Next vaccine": "2027-02-12",
+          "Status": "In treatment"
+        },
+        {
+          "Cat": "Turşu Bey",
+          "Foster home": "Defne",
+          "Age in months": 7,
+          "Next vaccine": "2027-02-03",
+          "Status": "Ready for a home"
+        },
+        {
+          "Cat": "Portakal",
+          "Foster home": "Oya",
+          "Age in months": 14,
+          "Next vaccine": "2027-03-22",
+          "Status": "Adopted"
+        },
+        {
+          "Cat": "Boncuk Teyze",
+          "Foster home": "Defne",
+          "Age in months": 60,
+          "Next vaccine": "2027-01-29",
+          "Status": "In treatment"
+        },
+        {
+          "Cat": "Gece Yarısı",
+          "Foster home": "Hülya",
+          "Age in months": 11,
+          "Next vaccine": "2027-02-08",
+          "Status": "Ready for a home"
+        }
+      ]
+    },
+    "secondList": {
+      "name": "Adoption Requests",
+      "columns": [
+        {
+          "name": "Person",
+          "kind": "text"
+        },
+        {
+          "name": "Phone",
+          "kind": "text"
+        },
+        {
+          "name": "Cat",
+          "kind": "text"
+        },
+        {
+          "name": "Other pets",
+          "kind": "choice",
+          "choices": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    },
+    "addFromPage": "A person asks to adopt a cat (Person, Phone, Cat, Other pets), saved as a new row in the second list, Adoption Requests.",
+    "helperQuestion": "Which cats are In treatment, and who are they staying with?",
+    "helperAnswer": "Pamuk Dede with Hülya, Boncuk Teyze with Defne"
+  },
+  {
+    "id": "moose-jaw-tool-library",
+    "split": "test",
+    "from": "Volunteer coordinator at a tool library, Moose Jaw, Canada",
+    "message": "Hey there! I'm Colleen and I look after the volunteers at a little tool library in Moose Jaw. It works like a book library, except you go home with a belt sander. Church basement, Saturdays only, about 300 things to lend.\n\nOur binder is a disaster. Stuff comes back and nobody checks it, so the next person gets home with a saw that smokes. We also keep buying things we already own. (We have five stud finders. We can't find any of them. Yes, we've heard the joke.)\n\nHere's what I'd love:\n\n* One list called Tool Shelf that I keep up to date in Taskade. What's in the list is what's on the page, so if I edit a row in Taskade the page should have the edit too.\n* The columns: Tool, Bin Number, Condition, Last Checked (a date) and Status. Condition is Good, Worn or Broken. Status is Offered, On The Shelf, Out or Being Fixed.\n* People offer us old tools all the time. Let them do it on the page, just the tool and its condition. It goes in the same list as Offered.\n* One AI helper for the Saturday crew. They'd ask \"do we own a tile saw?\" or \"what's in bin 15?\"\n* If somebody changes a tool to Broken, its Status should switch to Being Fixed automatically, so it doesn't go out again.\n\nThanks a million! Here's a starter batch from the binder:\n\nTool\tBin Number\tCondition\tLast Checked\tStatus\nBig Bertha belt sander\t41\tGood\tDec 19, 2026\tOn The Shelf\nTwo-person post hole digger\t7\tWorn\tDec 5, 2026\tOut\nWet tile saw\t22\tBroken\tDec 19, 2026\tBeing Fixed\nOrange drain snake\t15\tGood\tNov 28, 2026\tOut\nCast iron pipe threader\t30\tGood\tOct 31, 2026\tOn The Shelf\nSqueaky hand truck\t3\tWorn\tDec 12, 2026\tOn The Shelf\nCordless brad nailer\t18\tBroken\tDec 12, 2026\tBeing Fixed\nTwelve foot orchard ladder\t52\tGood\tNov 14, 2026\tOut",
+    "mainList": {
+      "name": "Tool Shelf",
+      "columns": [
+        {
+          "name": "Tool",
+          "kind": "text"
+        },
+        {
+          "name": "Bin Number",
+          "kind": "number"
+        },
+        {
+          "name": "Condition",
+          "kind": "choice",
+          "choices": [
+            "Good",
+            "Worn",
+            "Broken"
+          ]
+        },
+        {
+          "name": "Last Checked",
+          "kind": "date"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Offered",
+            "On The Shelf",
+            "Out",
+            "Being Fixed"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Big Bertha belt sander",
+        "Two-person post hole digger",
+        "Wet tile saw",
+        "Orange drain snake",
+        "Cast iron pipe threader",
+        "Squeaky hand truck",
+        "Cordless brad nailer",
+        "Twelve foot orchard ladder"
+      ],
+      "rows": [
+        {
+          "Tool": "Big Bertha belt sander",
+          "Bin Number": 41,
+          "Condition": "Good",
+          "Last Checked": "2026-12-19",
+          "Status": "On The Shelf"
+        },
+        {
+          "Tool": "Two-person post hole digger",
+          "Bin Number": 7,
+          "Condition": "Worn",
+          "Last Checked": "2026-12-05",
+          "Status": "Out"
+        },
+        {
+          "Tool": "Wet tile saw",
+          "Bin Number": 22,
+          "Condition": "Broken",
+          "Last Checked": "2026-12-19",
+          "Status": "Being Fixed"
+        },
+        {
+          "Tool": "Orange drain snake",
+          "Bin Number": 15,
+          "Condition": "Good",
+          "Last Checked": "2026-11-28",
+          "Status": "Out"
+        },
+        {
+          "Tool": "Cast iron pipe threader",
+          "Bin Number": 30,
+          "Condition": "Good",
+          "Last Checked": "2026-10-31",
+          "Status": "On The Shelf"
+        },
+        {
+          "Tool": "Squeaky hand truck",
+          "Bin Number": 3,
+          "Condition": "Worn",
+          "Last Checked": "2026-12-12",
+          "Status": "On The Shelf"
+        },
+        {
+          "Tool": "Cordless brad nailer",
+          "Bin Number": 18,
+          "Condition": "Broken",
+          "Last Checked": "2026-12-12",
+          "Status": "Being Fixed"
+        },
+        {
+          "Tool": "Twelve foot orchard ladder",
+          "Bin Number": 52,
+          "Condition": "Good",
+          "Last Checked": "2026-11-14",
+          "Status": "Out"
+        }
+      ]
+    },
+    "secondList": null,
+    "addFromPage": "Anyone can offer an old tool (Tool and Condition), saved as a new row in the main list, Tool Shelf, with Status set to Offered.",
+    "helperQuestion": "How many tools are Out right now, and which ones?",
+    "helperAnswer": "3: Two-person post hole digger, Orange drain snake, Twelve foot orchard ladder"
+  },
+  {
+    "id": "dubai-aquarium-visits",
+    "split": "test",
+    "from": "Operations manager of an aquarium service company, Dubai, UAE",
+    "message": "Good day. Kindly find our requirement below.\n\nWe service aquariums for hotels, clinics and villas in Dubai. Four technicians, around 50 tanks. Each technician keeps his own schedule on his phone. When one is off sick, nobody knows which tanks are due. In August we lost a full tank of fish, and the client with it.\n\nMain list (a project, in Taskade): Client Tanks. I will maintain it personally. The page displays whatever is in this list. Any row I change in Taskade must change on the page as well.\n\nColumns: Client, Area, Litres (number), Water, Next Visit (date), Technician. Water is Fresh, Salt or Brackish.\n\nFrom the page: a client requests an extra visit. Save it in a second list, Extra Visits: Client, Problem, Phone, Preferred Day (date). No rows at present.\n\nAutomatic: for every extra visit request, send an email to service@example.com with the client, the problem and the phone.\n\nAI assistant: one. I will ask it which tanks a technician has, and which clients are due next.\n\nRegards,\nFarida, 555-0178\n\nTanks to enter first:\n\n1. Marble Heron Hotel, Business Bay, 4200, Salt, 19-Jan-2027, Ramil\n2. Zomorrod Villa, Jumeirah, 900, Salt, 20-Jan-2027, Sunil\n3. Purple Camel Dental Clinic, Deira, 350, Fresh, 18-Jan-2027, Ramil\n4. Saffron Kite Lounge, Al Barsha, 1600, Brackish, 21-Jan-2027, Joseph\n5. Dune Lantern Spa, Mirdif, 1250, Salt, 25-Jan-2027, Sunil\n6. Captain Yusuf Showroom, Al Quoz, 2800, Fresh, 22-Jan-2027, Joseph",
+    "mainList": {
+      "name": "Client Tanks",
+      "columns": [
+        {
+          "name": "Client",
+          "kind": "text"
+        },
+        {
+          "name": "Area",
+          "kind": "text"
+        },
+        {
+          "name": "Litres",
+          "kind": "number"
+        },
+        {
+          "name": "Water",
+          "kind": "choice",
+          "choices": [
+            "Fresh",
+            "Salt",
+            "Brackish"
+          ]
+        },
+        {
+          "name": "Next Visit",
+          "kind": "date"
+        },
+        {
+          "name": "Technician",
+          "kind": "text"
+        }
+      ],
+      "rowNames": [
+        "Marble Heron Hotel",
+        "Zomorrod Villa",
+        "Purple Camel Dental Clinic",
+        "Saffron Kite Lounge",
+        "Dune Lantern Spa",
+        "Captain Yusuf Showroom"
+      ],
+      "rows": [
+        {
+          "Client": "Marble Heron Hotel",
+          "Area": "Business Bay",
+          "Litres": 4200,
+          "Water": "Salt",
+          "Next Visit": "2027-01-19",
+          "Technician": "Ramil"
+        },
+        {
+          "Client": "Zomorrod Villa",
+          "Area": "Jumeirah",
+          "Litres": 900,
+          "Water": "Salt",
+          "Next Visit": "2027-01-20",
+          "Technician": "Sunil"
+        },
+        {
+          "Client": "Purple Camel Dental Clinic",
+          "Area": "Deira",
+          "Litres": 350,
+          "Water": "Fresh",
+          "Next Visit": "2027-01-18",
+          "Technician": "Ramil"
+        },
+        {
+          "Client": "Saffron Kite Lounge",
+          "Area": "Al Barsha",
+          "Litres": 1600,
+          "Water": "Brackish",
+          "Next Visit": "2027-01-21",
+          "Technician": "Joseph"
+        },
+        {
+          "Client": "Dune Lantern Spa",
+          "Area": "Mirdif",
+          "Litres": 1250,
+          "Water": "Salt",
+          "Next Visit": "2027-01-25",
+          "Technician": "Sunil"
+        },
+        {
+          "Client": "Captain Yusuf Showroom",
+          "Area": "Al Quoz",
+          "Litres": 2800,
+          "Water": "Fresh",
+          "Next Visit": "2027-01-22",
+          "Technician": "Joseph"
+        }
+      ]
+    },
+    "secondList": {
+      "name": "Extra Visits",
+      "columns": [
+        {
+          "name": "Client",
+          "kind": "text"
+        },
+        {
+          "name": "Problem",
+          "kind": "text"
+        },
+        {
+          "name": "Phone",
+          "kind": "text"
+        },
+        {
+          "name": "Preferred Day",
+          "kind": "date"
+        }
+      ]
+    },
+    "addFromPage": "A client requests an extra visit (Client, Problem, Phone, Preferred Day), saved as a new row in the second list, Extra Visits.",
+    "helperQuestion": "Which salt tanks are bigger than 1000 litres?",
+    "helperAnswer": "Marble Heron Hotel and Dune Lantern Spa"
+  },
+  {
+    "id": "ibadan-generator-repairs",
+    "split": "test",
+    "from": "Generator repair shop owner, Ibadan, Nigeria",
+    "message": "good morning. i repair generators in ibadan, me and three boys. the wahala is that the shop is always full and things are mixing up. i will promise somebody friday, then friday i am telling him the part has not come and he is shouting in front of other customers. one time we even released a gen and remembered later that the man never paid his balance\n\nso i want one list, call it generators in shop. i will be updating it myself in taskade. whatever is in that list is what the page should show, if i change a row in taskade let the page change too. columns are customer, kva, fault, balance, promised date, status. kva is a number. balance is what the person is still owing me, number too, in naira. status is just came in, waiting for parts, on the bench, ready or collected\n\nwhen a new gen lands my boys should be able to add it from the page, same list, and it starts as just came in\n\nalso one ai helper. i will ask it who is owing me the most, or which ones are waiting for parts\n\nthe automatic one. every morning by 7 it should email me at gens@example.com all the ones that are ready but not yet collected, so i can call the owners to carry their gen\n\nput these ones inside to start, dont mind my typing\n\nmama tolani bakery, 10, not charging, 15000, 19 jan 2027, on the bench\nalhaja risikat cold room, 20, oil leak, 42000, 22 jan 2027, waiting for parts\nengr kolade bashorun, 3.5, hard to start, 0, 8 jan 2027, ready\nchief odunlami guest house, 27, smoking and losing power, 68000, 29 jan 2027, waiting for parts\nmr festus barbing saloon, 2.5, bad carburettor, 6500, 5 jan 2027, ready\nearly mango nursery school, 7.5, burnt coil, 23000, 15 jan 2027, on the bench\ndeaconess uduak tailoring, 5, no light coming out, 0, 22 dec 2026, collected",
+    "mainList": {
+      "name": "generators in shop",
+      "columns": [
+        {
+          "name": "customer",
+          "kind": "text"
+        },
+        {
+          "name": "kva",
+          "kind": "number"
+        },
+        {
+          "name": "fault",
+          "kind": "text"
+        },
+        {
+          "name": "balance",
+          "kind": "number"
+        },
+        {
+          "name": "promised date",
+          "kind": "date"
+        },
+        {
+          "name": "status",
+          "kind": "choice",
+          "choices": [
+            "just came in",
+            "waiting for parts",
+            "on the bench",
+            "ready",
+            "collected"
+          ]
+        }
+      ],
+      "rowNames": [
+        "mama tolani bakery",
+        "alhaja risikat cold room",
+        "engr kolade bashorun",
+        "chief odunlami guest house",
+        "mr festus barbing saloon",
+        "early mango nursery school",
+        "deaconess uduak tailoring"
+      ],
+      "rows": [
+        {
+          "customer": "mama tolani bakery",
+          "kva": 10,
+          "fault": "not charging",
+          "balance": 15000,
+          "promised date": "2027-01-19",
+          "status": "on the bench"
+        },
+        {
+          "customer": "alhaja risikat cold room",
+          "kva": 20,
+          "fault": "oil leak",
+          "balance": 42000,
+          "promised date": "2027-01-22",
+          "status": "waiting for parts"
+        },
+        {
+          "customer": "engr kolade bashorun",
+          "kva": 3.5,
+          "fault": "hard to start",
+          "balance": 0,
+          "promised date": "2027-01-08",
+          "status": "ready"
+        },
+        {
+          "customer": "chief odunlami guest house",
+          "kva": 27,
+          "fault": "smoking and losing power",
+          "balance": 68000,
+          "promised date": "2027-01-29",
+          "status": "waiting for parts"
+        },
+        {
+          "customer": "mr festus barbing saloon",
+          "kva": 2.5,
+          "fault": "bad carburettor",
+          "balance": 6500,
+          "promised date": "2027-01-05",
+          "status": "ready"
+        },
+        {
+          "customer": "early mango nursery school",
+          "kva": 7.5,
+          "fault": "burnt coil",
+          "balance": 23000,
+          "promised date": "2027-01-15",
+          "status": "on the bench"
+        },
+        {
+          "customer": "deaconess uduak tailoring",
+          "kva": 5,
+          "fault": "no light coming out",
+          "balance": 0,
+          "promised date": "2026-12-22",
+          "status": "collected"
+        }
+      ]
+    },
+    "secondList": null,
+    "addFromPage": "The workshop boys add a generator that has just arrived, saved as a new row in the main list, generators in shop, with status set to just came in.",
+    "helperQuestion": "which gen is ready but the owner is still owing me, and how much?",
+    "helperAnswer": "mr festus barbing saloon, 6500 naira"
+  },
+  {
+    "id": "bilbao-climbing-routes",
+    "split": "test",
+    "from": "Head route setter at a climbing gym, Bilbao, Spain",
+    "message": "Aupa! I'm Iker. Three of us set the routes at a climbing gym in Bilbao. We have like 70 up and we change some every Monday.\n\nTwo problems. A climber tells the person at the bar that a hold is spinning, the bar tells nobody, and a week later somebody falls. And old routes stay up for months because we forget when we made them.\n\nSo I want one list, Routes Up Now, and I take care of it in Taskade. The page for the climbers shows whatever is there. If I change a row in Taskade, it changes on the page. Columns: Route, Grade, Set on (the date), Status. Status is Open, Check needed or Coming down.\n\nOn the page a climber can report a bad hold. This goes to another list, Loose Holds, with Route, Hold colour, What happens and Climber. Empty for now. And automatic: somebody reports a hold, an email goes to setters@example.com with the route and what happens.\n\nLast thing, one AI helper, for us and for the climbers. They can ask it what is the hardest route open now, or when we set something.\n\nThese are on the walls today, put them in:\n\n- Abuela Con Prisa, 5c, 30 Nov 2026, Open\n- Pulpo Eléctrico, 6b, 21 Dec 2026, Open\n- The Quiet Dentist, 7a, 14 Dec 2026, Check needed\n- Sopa Fría, 6b, 5 Oct 2026, Coming down\n- Lunes Otra Vez, 6a+, 21 Dec 2026, Open\n- No Mires Abajo, 7b, 16 Nov 2026, Open\n- Tres Tornillos, 6c, 23 Nov 2026, Check needed\n- Moscas Y Miel, 5a, 2 Nov 2026, Open",
+    "mainList": {
+      "name": "Routes Up Now",
+      "columns": [
+        {
+          "name": "Route",
+          "kind": "text"
+        },
+        {
+          "name": "Grade",
+          "kind": "text"
+        },
+        {
+          "name": "Set on",
+          "kind": "date"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Open",
+            "Check needed",
+            "Coming down"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Abuela Con Prisa",
+        "Pulpo Eléctrico",
+        "The Quiet Dentist",
+        "Sopa Fría",
+        "Lunes Otra Vez",
+        "No Mires Abajo",
+        "Tres Tornillos",
+        "Moscas Y Miel"
+      ],
+      "rows": [
+        {
+          "Route": "Abuela Con Prisa",
+          "Grade": "5c",
+          "Set on": "2026-11-30",
+          "Status": "Open"
+        },
+        {
+          "Route": "Pulpo Eléctrico",
+          "Grade": "6b",
+          "Set on": "2026-12-21",
+          "Status": "Open"
+        },
+        {
+          "Route": "The Quiet Dentist",
+          "Grade": "7a",
+          "Set on": "2026-12-14",
+          "Status": "Check needed"
+        },
+        {
+          "Route": "Sopa Fría",
+          "Grade": "6b",
+          "Set on": "2026-10-05",
+          "Status": "Coming down"
+        },
+        {
+          "Route": "Lunes Otra Vez",
+          "Grade": "6a+",
+          "Set on": "2026-12-21",
+          "Status": "Open"
+        },
+        {
+          "Route": "No Mires Abajo",
+          "Grade": "7b",
+          "Set on": "2026-11-16",
+          "Status": "Open"
+        },
+        {
+          "Route": "Tres Tornillos",
+          "Grade": "6c",
+          "Set on": "2026-11-23",
+          "Status": "Check needed"
+        },
+        {
+          "Route": "Moscas Y Miel",
+          "Grade": "5a",
+          "Set on": "2026-11-02",
+          "Status": "Open"
+        }
+      ]
+    },
+    "secondList": {
+      "name": "Loose Holds",
+      "columns": [
+        {
+          "name": "Route",
+          "kind": "text"
+        },
+        {
+          "name": "Hold colour",
+          "kind": "text"
+        },
+        {
+          "name": "What happens",
+          "kind": "text"
+        },
+        {
+          "name": "Climber",
+          "kind": "text"
+        }
+      ]
+    },
+    "addFromPage": "A climber reports a bad hold (Route, Hold colour, What happens, Climber), saved as a new row in the second list, Loose Holds.",
+    "helperQuestion": "Which 6b is Open right now?",
+    "helperAnswer": "Pulpo Eléctrico"
+  },
+  {
+    "id": "dunedin-lost-property",
+    "split": "test",
+    "from": "Bus depot team lead, Dunedin, New Zealand",
+    "message": "Kia ora,\n\nCould you build us something for lost property? I'm the team lead at a bus depot in Dunedin and, for reasons lost to history, the cupboard is mine too. We get about twenty items a week. Each one gets a paper tag nobody can read a week later, the cupboard fills up, and when someone rings about a wallet we end up emptying the lot onto the lunch table.\n\nWhat I'm after is one list called Found Items, which I'll keep current myself in Taskade. The page should show whatever is on that list at the time, so if I alter a row in Taskade the page alters with it. The columns would be Item, Bus route (a number), Found on (a date), Shelf and Status. Status is either Waiting, Claimed or Sent to charity.\n\nDrivers should be able to add an item from the page at the end of a shift. It goes into the same list, as Waiting.\n\nI'd also like one AI helper the office can ask while a passenger is on the phone, for instance whether a pair of glasses was handed in this week.\n\nLastly, every Friday at 4 pm, please have an email sent automatically to depot@example.com with everything that is still Waiting.\n\nTo start it off, here is the cupboard as of this morning.\n\nItem                               Bus route   Found on      Shelf   Status\nTartan umbrella with duck handle   8           21 Dec 2026   B2      Waiting\nLeft cricket glove                 63          18 Dec 2026   A1      Waiting\nTrombone in black case             8           14 Dec 2026   Floor   Claimed\nGreen lunchbox marked Wiremu       8           22 Dec 2026   B2      Waiting\nKnitted possum scarf               37          16 Nov 2026   C4      Sent to charity\nReading glasses in shell case      3           22 Dec 2026   A1      Waiting\nSingle roller skate                63          1 Dec 2026    C4      Claimed\n\nNgā mihi,\nGraeme",
+    "mainList": {
+      "name": "Found Items",
+      "columns": [
+        {
+          "name": "Item",
+          "kind": "text"
+        },
+        {
+          "name": "Bus route",
+          "kind": "number"
+        },
+        {
+          "name": "Found on",
+          "kind": "date"
+        },
+        {
+          "name": "Shelf",
+          "kind": "text"
+        },
+        {
+          "name": "Status",
+          "kind": "choice",
+          "choices": [
+            "Waiting",
+            "Claimed",
+            "Sent to charity"
+          ]
+        }
+      ],
+      "rowNames": [
+        "Tartan umbrella with duck handle",
+        "Left cricket glove",
+        "Trombone in black case",
+        "Green lunchbox marked Wiremu",
+        "Knitted possum scarf",
+        "Reading glasses in shell case",
+        "Single roller skate"
+      ],
+      "rows": [
+        {
+          "Item": "Tartan umbrella with duck handle",
+          "Bus route": 8,
+          "Found on": "2026-12-21",
+          "Shelf": "B2",
+          "Status": "Waiting"
+        },
+        {
+          "Item": "Left cricket glove",
+          "Bus route": 63,
+          "Found on": "2026-12-18",
+          "Shelf": "A1",
+          "Status": "Waiting"
+        },
+        {
+          "Item": "Trombone in black case",
+          "Bus route": 8,
+          "Found on": "2026-12-14",
+          "Shelf": "Floor",
+          "Status": "Claimed"
+        },
+        {
+          "Item": "Green lunchbox marked Wiremu",
+          "Bus route": 8,
+          "Found on": "2026-12-22",
+          "Shelf": "B2",
+          "Status": "Waiting"
+        },
+        {
+          "Item": "Knitted possum scarf",
+          "Bus route": 37,
+          "Found on": "2026-11-16",
+          "Shelf": "C4",
+          "Status": "Sent to charity"
+        },
+        {
+          "Item": "Reading glasses in shell case",
+          "Bus route": 3,
+          "Found on": "2026-12-22",
+          "Shelf": "A1",
+          "Status": "Waiting"
+        },
+        {
+          "Item": "Single roller skate",
+          "Bus route": 63,
+          "Found on": "2026-12-01",
+          "Shelf": "C4",
+          "Status": "Claimed"
+        }
+      ]
+    },
+    "secondList": null,
+    "addFromPage": "A driver adds a found item, saved as a new row in the main list, Found Items, with Status set to Waiting.",
+    "helperQuestion": "What do we have from route 8 that is still Waiting?",
+    "helperAnswer": "Tartan umbrella with duck handle, and Green lunchbox marked Wiremu"
+  }
+]
