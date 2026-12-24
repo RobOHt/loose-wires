@@ -1,0 +1,173 @@
+diff --git a/packages/server/scripts/gen-taskade-mcp-tools-v2.ts b/packages/server/scripts/gen-taskade-mcp-tools-v2.ts
+index b89369d..cd94e6d 100644
+--- a/packages/server/scripts/gen-taskade-mcp-tools-v2.ts
++++ b/packages/server/scripts/gen-taskade-mcp-tools-v2.ts
+@@ -10,69 +10,15 @@ import {
+   TASKADE_V2_ACTION_HINTS,
+ } from '../src/constants.v2';
+ import { inlineSchemaRelativeRefs, nullEnumToNull } from './fixV2SpecSchemas';
+-
+-// Taskade API v2 is a flat RPC API whose operations omit `operationId`; the codegen
+-// derives tool names from the path (e.g. POST /promptAgent -> "promptAgent").
+-const deriveName = (p: string) => p.replace(/^\//, '').split('/')[0];
+-
+-// The prune keeps only the allow-listed paths and the component schemas that they
+-// reach. It scopes the generated surface to the enabled tools.
+-const pruneToEnabled = (doc: any) => {
+-  const enabled = new Set<string>(ENABLED_TASKADE_V2_ACTIONS);
+-  const paths: Record<string, unknown> = {};
+-  const matched = new Set<string>();
+-  for (const [p, ms] of Object.entries(doc.paths ?? {})) {
+-    if (enabled.has(deriveName(p))) {
+-      paths[p] = ms;
+-      matched.add(deriveName(p));
+-    }
+-  }
+-
+-  // Fail loudly if an allow-listed action has no matching path (typo, renamed/removed
+-  // upstream op). Without this the action is silently dropped and we ship fewer tools
+-  // than ENABLED_TASKADE_V2_ACTIONS declares, with a green build.
+-  const missing = [...enabled].filter((name) => !matched.has(name));
+-  if (missing.length > 0) {
+-    throw new Error(
+-      `v2 codegen: enabled action(s) have no matching path in taskade-public.v2.json: ${missing.join(', ')}`,
+-    );
+-  }
+-
+-  const allSchemas = doc.components?.schemas ?? {};
+-  const keep = new Set<string>();
+-  const walk = (node: any): void => {
+-    if (!node || typeof node !== 'object') {
+-      return;
+-    }
+-    if (Array.isArray(node)) {
+-      return node.forEach(walk);
+-    }
+-    for (const [k, v] of Object.entries(node)) {
+-      if (k === '$ref' && typeof v === 'string') {
+-        const m = v.match(/#\/components\/schemas\/(.+)$/);
+-        if (m && !keep.has(m[1])) {
+-          keep.add(m[1]);
+-          walk(allSchemas[m[1]]);
+-        }
+-      } else {
+-        walk(v);
+-      }
+-    }
+-  };
+-  walk(paths);
+-
+-  const schemas: Record<string, unknown> = {};
+-  for (const name of keep) {
+-    schemas[name] = allSchemas[name];
+-  }
+-  return { ...doc, paths, components: { ...doc.components, schemas } };
+-};
++import { pruneToEnabled } from './pruneV2Spec';
+ 
+ const raw = JSON.parse(fs.readFileSync('taskade-public.v2.json', 'utf8'));
+ let document;
+ try {
+   document = await dereference(
+-    nullEnumToNull(inlineSchemaRelativeRefs(pruneToEnabled(raw))) as never,
++    nullEnumToNull(
++      inlineSchemaRelativeRefs(pruneToEnabled(raw, ENABLED_TASKADE_V2_ACTIONS)),
++    ) as never,
+   );
+ } catch (error) {
+   // inlineSchemaRelativeRefs resolves a ref that points inside its own schema. A ref that
+diff --git a/packages/server/scripts/pruneV2Spec.test.ts b/packages/server/scripts/pruneV2Spec.test.ts
+new file mode 100644
+index 0000000..fd05588
+--- /dev/null
++++ b/packages/server/scripts/pruneV2Spec.test.ts
+@@ -0,0 +1,25 @@
++import { dereference } from '@readme/openapi-parser';
++import fs from 'fs';
++import path from 'path';
++import { describe, expect, it } from 'vitest';
++
++import { inlineSchemaRelativeRefs, nullEnumToNull } from './fixV2SpecSchemas';
++import { pruneToEnabled } from './pruneV2Spec';
++
++const spec = JSON.parse(
++  fs.readFileSync(path.join(__dirname, '..', 'taskade-public.v2.json'), 'utf8'),
++);
++const actions = [...new Set(Object.keys(spec.paths).map((p) => p.split('/')[1]))];
++
++describe('pruneToEnabled', () => {
++  it('keeps the whole schema when a ref points inside it', () => {
++    const { components } = pruneToEnabled(spec, ['getProject']);
++    expect(Object.keys(components.schemas)).toContain('Project');
++    expect(Object.keys(components.schemas).filter((name) => name.includes('/'))).toEqual([]);
++  });
++
++  it.each(actions)('leaves no broken ref when only %s is enabled', async (action) => {
++    const pruned = nullEnumToNull(inlineSchemaRelativeRefs(pruneToEnabled(spec, [action])));
++    await expect(dereference(pruned as never)).resolves.toBeDefined();
++  });
++});
+diff --git a/packages/server/scripts/pruneV2Spec.ts b/packages/server/scripts/pruneV2Spec.ts
+new file mode 100644
+index 0000000..a125795
+--- /dev/null
++++ b/packages/server/scripts/pruneV2Spec.ts
+@@ -0,0 +1,58 @@
++// Taskade API v2 is a flat RPC API whose operations omit `operationId`; the codegen
++// derives tool names from the path (e.g. POST /promptAgent -> "promptAgent").
++const deriveName = (p: string) => p.replace(/^\//, '').split('/')[0];
++
++// The prune keeps only the allow-listed paths and the component schemas that they
++// reach. It scopes the generated surface to the enabled tools.
++export const pruneToEnabled = (doc: any, actions: readonly string[]) => {
++  const enabled = new Set<string>(actions);
++  const paths: Record<string, unknown> = {};
++  const matched = new Set<string>();
++  for (const [p, ms] of Object.entries(doc.paths ?? {})) {
++    if (enabled.has(deriveName(p))) {
++      paths[p] = ms;
++      matched.add(deriveName(p));
++    }
++  }
++
++  // Fail loudly if an allow-listed action has no matching path (typo, renamed/removed
++  // upstream op). Without this the action is silently dropped and we ship fewer tools
++  // than ENABLED_TASKADE_V2_ACTIONS declares, with a green build.
++  const missing = [...enabled].filter((name) => !matched.has(name));
++  if (missing.length > 0) {
++    throw new Error(
++      `v2 codegen: enabled action(s) have no matching path in taskade-public.v2.json: ${missing.join(', ')}`,
++    );
++  }
++
++  const allSchemas = doc.components?.schemas ?? {};
++  const keep = new Set<string>();
++  const walk = (node: any): void => {
++    if (!node || typeof node !== 'object') {
++      return;
++    }
++    if (Array.isArray(node)) {
++      return node.forEach(walk);
++    }
++    for (const [k, v] of Object.entries(node)) {
++      if (k === '$ref' && typeof v === 'string') {
++        // A ref can point inside a schema, as `#/components/schemas/Project/properties/icon` does.
++        // Keep the whole schema, `Project`, or the dereference finds nothing at that path.
++        const m = v.match(/^#\/components\/schemas\/([^/]+)/);
++        if (m && !keep.has(m[1])) {
++          keep.add(m[1]);
++          walk(allSchemas[m[1]]);
++        }
++      } else {
++        walk(v);
++      }
++    }
++  };
++  walk(paths);
++
++  const schemas: Record<string, unknown> = {};
++  for (const name of keep) {
++    schemas[name] = allSchemas[name];
++  }
++  return { ...doc, paths, components: { ...doc.components, schemas } };
++};

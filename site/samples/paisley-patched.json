@@ -1,0 +1,438 @@
+{
+  "version": "1",
+  "name": "Scaffolds Up",
+  "description": "Scaffold check list, a fault report form, a helper and an email on each new fault.",
+  "items": {
+    "proj-scaffolds-up": {
+      "type": "space-bundle-project-item",
+      "projectId": "proj-scaffolds-up",
+      "rank": "a0",
+      "root": {
+        "type": "root",
+        "fields": {
+          "@gaffer": {
+            "type": "string",
+            "displayName": "Gaffer"
+          },
+          "@lifts": {
+            "type": "number",
+            "displayName": "Lifts"
+          },
+          "@next": {
+            "type": "DateTime",
+            "title": "Next check"
+          },
+          "@tag": {
+            "type": "Select",
+            "displayName": "Tag",
+            "options": {
+              "green": {
+                "id": "green",
+                "name": "Green",
+                "color": "#22c55e",
+                "rank": "0"
+              },
+              "amber": {
+                "id": "amber",
+                "name": "Amber",
+                "color": "#f59e0b",
+                "rank": "1"
+              },
+              "red": {
+                "id": "red",
+                "name": "Red",
+                "color": "#ef4444",
+                "rank": "2"
+              }
+            }
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "root-scaffolds",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Scaffolds Up"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [
+              {
+                "type": "text",
+                "id": "scaffold-1",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Corrie Vennel flats"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "children": [],
+                "attributes": {
+                  "@gaffer": "Shug Mulgrew",
+                  "@lifts": 5,
+                  "@next": {
+                    "type": "DateTime",
+                    "dateTime": {
+                      "date": "2027-01-19"
+                    }
+                  },
+                  "@tag": {
+                    "type": "Select",
+                    "optionId": "green"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "id": "scaffold-2",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Old Tannery gable"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "children": [],
+                "attributes": {
+                  "@gaffer": "Denise Affleck",
+                  "@lifts": 3,
+                  "@next": {
+                    "type": "DateTime",
+                    "dateTime": {
+                      "date": "2027-01-15"
+                    }
+                  },
+                  "@tag": {
+                    "type": "Select",
+                    "optionId": "amber"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "id": "scaffold-3",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Thistlebank school roof"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "children": [],
+                "attributes": {
+                  "@gaffer": "Shug Mulgrew",
+                  "@lifts": 2,
+                  "@next": {
+                    "type": "DateTime",
+                    "dateTime": {
+                      "date": "2027-01-20"
+                    }
+                  },
+                  "@tag": {
+                    "type": "Select",
+                    "optionId": "green"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "id": "scaffold-4",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Lochan Court stairwell"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "children": [],
+                "attributes": {
+                  "@gaffer": "Tam Breadie",
+                  "@lifts": 7,
+                  "@next": {
+                    "type": "DateTime",
+                    "dateTime": {
+                      "date": "2027-01-14"
+                    }
+                  },
+                  "@tag": {
+                    "type": "Select",
+                    "optionId": "red"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "id": "scaffold-5",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Braeside manse chimney"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "children": [],
+                "attributes": {
+                  "@gaffer": "Denise Affleck",
+                  "@lifts": 4,
+                  "@next": {
+                    "type": "DateTime",
+                    "dateTime": {
+                      "date": "2027-01-20"
+                    }
+                  },
+                  "@tag": {
+                    "type": "Select",
+                    "optionId": "green"
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "id": "scaffold-6",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Harelaw Mill frontage"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "children": [],
+                "attributes": {
+                  "@gaffer": "Tam Breadie",
+                  "@lifts": 6,
+                  "@next": {
+                    "type": "DateTime",
+                    "dateTime": {
+                      "date": "2027-01-18"
+                    }
+                  },
+                  "@tag": {
+                    "type": "Select",
+                    "optionId": "amber"
+                  }
+                }
+              }
+            ],
+            "format": {
+              "node": "h1",
+              "children": null
+            }
+          }
+        ]
+      }
+    },
+    "proj-site-faults": {
+      "type": "space-bundle-project-item",
+      "projectId": "proj-site-faults",
+      "rank": "a1",
+      "root": {
+        "type": "root",
+        "fields": {
+          "@site": {
+            "type": "string",
+            "displayName": "Site"
+          },
+          "@wrong": {
+            "type": "string",
+            "displayName": "What is wrong"
+          },
+          "@by": {
+            "type": "string",
+            "displayName": "Reported by"
+          },
+          "@phone": {
+            "type": "string",
+            "displayName": "Phone"
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "root-faults",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Site Faults"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [],
+            "format": {
+              "node": "h1",
+              "children": null
+            }
+          }
+        ]
+      }
+    },
+    "agent-scaffold-helper": {
+      "type": "space-bundle-agent-item",
+      "agentId": "agent-scaffold-helper",
+      "rank": "a2",
+      "template": {
+        "version": "1",
+        "name": "Scaffold Helper",
+        "description": "You help Rab's scaffold hire firm in Paisley. The Scaffolds Up project has one row for each scaffold: the row title is the site, with Gaffer, Lifts, Next check (a date) and Tag (Green, Amber or Red). The Site Faults project holds faults that builders report. Answer only from these projects and never make up a site, date or tag. Every scaffold must be checked at least every seven days. Say first if any check date is already past. Write dates as day/month/year. If you do not know today's date, ask. Keep answers short and plain. You do not change the lists.",
+        "introduction": "Ask me what is on red, or what is due a check next.",
+        "avatar": {
+          "type": "emoji",
+          "data": {
+            "value": "🏗️"
+          }
+        },
+        "commands": [
+          {
+            "id": "on_red",
+            "name": "What is on red",
+            "prompt": "List every scaffold in Scaffolds Up whose Tag is Red, with its site, gaffer, lifts and next check date. If none are Red, say so plainly. Use only what is in the list now.",
+            "mode": "default"
+          },
+          {
+            "id": "due_next",
+            "name": "Due a check next",
+            "prompt": "List the scaffolds in Scaffolds Up in order of Next check date, soonest first, with site, gaffer, date and tag. Put any date already past at the top and call it overdue. Also name any row with no date.",
+            "mode": "default"
+          }
+        ],
+        "conversationStarters": [
+          {
+            "id": "red",
+            "text": "What's on red?"
+          },
+          {
+            "id": "next",
+            "text": "What's due a check next?"
+          }
+        ],
+        "variables": {
+          "proj-scaffolds-up": {
+            "id": "proj-scaffolds-up",
+            "rank": "a0",
+            "type": "string",
+            "format": "taskade-project-id"
+          },
+          "proj-site-faults": {
+            "id": "proj-site-faults",
+            "rank": "a1",
+            "type": "string",
+            "format": "taskade-project-id"
+          }
+        },
+        "addToKnowledgeProjectVariables": [
+          {
+            "id": "proj-scaffolds-up",
+            "type": "agent-template-variable-input-type"
+          },
+          {
+            "id": "proj-site-faults",
+            "type": "agent-template-variable-input-type"
+          }
+        ]
+      }
+    },
+    "flow-new-fault-email": {
+      "type": "space-bundle-flow-item",
+      "flowId": "flow-new-fault-email",
+      "rank": "a3",
+      "template": {
+        "version": "2",
+        "flowTitle": "New site fault email",
+        "trigger": {
+          "type": "PIECE_TRIGGER",
+          "displayName": "When a fault is added to Site Faults",
+          "valid": true,
+          "settings": {
+            "pieceName": "@taskade/automade-internalpiece-taskade",
+            "pieceVersion": "1.0.0",
+            "triggerName": "task.added",
+            "input": {
+              "projectId": {
+                "type": "flow-template-variable-input-type",
+                "id": "proj-site-faults"
+              }
+            }
+          }
+        },
+        "actions": [
+          {
+            "name": "email-rab",
+            "type": "PIECE",
+            "displayName": "Email Rab",
+            "valid": true,
+            "settings": {
+              "pieceName": "@taskade/automade-internalpiece-taskade",
+              "pieceVersion": "1.0.0",
+              "actionName": "notify.email",
+              "input": {
+                "recipientEmail": "rab@example.com",
+                "subject": "New scaffold fault: {{ trigger[\"nodeText\"] }}",
+                "body": "A new fault has come in.\n\nSite and what is wrong: {{ trigger[\"nodeText\"] }}\n\nWho reported it and their phone number are in the Site Faults list in Taskade."
+              }
+            }
+          }
+        ],
+        "variables": {
+          "proj-site-faults": {
+            "id": "proj-site-faults",
+            "rank": "a0",
+            "type": "string",
+            "format": "taskade-project-id"
+          }
+        }
+      }
+    },
+    "default": {
+      "type": "space-bundle-app-item",
+      "appId": "default",
+      "rank": "a4",
+      "files": {
+        "src": {
+          "directory": {
+            "App.tsx": {
+              "file": {
+                "contents": "import * as React from 'react';\nimport { createNode, getFieldNumber, getFieldValue, getNodes, getTitle } from '@/lib/genesis-data';\n\n// The ids of projects/*.json after the build. The import replaces them with the new ids.\nconst SCAFFOLDS = 'proj-scaffolds-up';\nconst FAULTS = 'proj-site-faults';\n\ntype Row = Awaited<ReturnType<typeof getNodes>>[number];\n\nconst TAG_STYLE: Record<string, string> = {\n  Green: 'bg-green-100 text-green-900',\n  Amber: 'bg-amber-100 text-amber-900',\n  Red: 'bg-red-100 text-red-900',\n};\n\nconst EMPTY = { site: '', wrong: '', name: '', phone: '' };\n\n/** The date of a row as yyyy-mm-dd, or '' when it has none. */\nfunction nextCheck(row: Row): string {\n  return JSON.stringify(getFieldValue(row, 'Next check') ?? '').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] ?? '';\n}\n\nfunction today(): string {\n  const now = new Date();\n  const two = (n: number) => String(n).padStart(2, '0');\n  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;\n}\n\nexport default function App() {\n  const [rows, setRows] = React.useState<Row[]>([]);\n  const [status, setStatus] = React.useState('Loading...');\n  const [fault, setFault] = React.useState(EMPTY);\n  const [sending, setSending] = React.useState(false);\n  const [reply, setReply] = React.useState('');\n\n  // Reads the list again every 15 seconds and when the page comes back into view,\n  // so a change made in Taskade shows without a reload.\n  React.useEffect(() => {\n    async function load() {\n      try {\n        setRows(await getNodes(SCAFFOLDS));\n        setStatus('');\n      } catch (error) {\n        setStatus(`The list did not load: ${(error as Error).message}`);\n      }\n    }\n    load();\n    const timer = window.setInterval(load, 15000);\n    window.addEventListener('focus', load);\n    return () => {\n      window.clearInterval(timer);\n      window.removeEventListener('focus', load);\n    };\n  }, []);\n\n  async function report(event: React.FormEvent) {\n    event.preventDefault();\n    setSending(true);\n    setReply('');\n    try {\n      // The row title carries the site and the fault, because the email is written from it.\n      const { ignoredKeys } = await createNode(FAULTS, {\n        '/text': `${fault.site}: ${fault.wrong}`,\n        Site: fault.site,\n        'What is wrong': fault.wrong,\n        'Reported by': fault.name,\n        Phone: fault.phone,\n      });\n      setReply(ignoredKeys.length > 0 ? `Sent, but these were not saved: ${ignoredKeys.join(', ')}` : 'Thanks, your fault report is in.');\n      setFault(EMPTY);\n    } catch (error) {\n      setReply(`Your report did not send: ${(error as Error).message}`);\n    } finally {\n      setSending(false);\n    }\n  }\n\n  // Leaves out blank lines and the heading of the list. Soonest check comes first, undated rows last.\n  const scaffolds = rows\n    .filter((row) => {\n      const title = getTitle(row).trim();\n      const filled = getFieldValue(row, 'Tag') != null || getFieldValue(row, 'Gaffer') != null || nextCheck(row) !== '';\n      return filled || (title !== '' && title !== 'Scaffolds Up');\n    })\n    .sort((a, b) => (nextCheck(a) || '9999').localeCompare(nextCheck(b) || '9999'));\n\n  const input = 'w-full rounded-md border bg-background px-3 py-2';\n  const set = (key: keyof typeof EMPTY) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>\n    setFault({ ...fault, [key]: event.target.value });\n\n  return (\n    <main className=\"mx-auto max-w-3xl space-y-8 p-4 sm:p-8\">\n      <section className=\"space-y-3\">\n        <h1 className=\"text-2xl font-semibold\">Scaffolds Up</h1>\n        {status !== '' && <p role=\"status\">{status}</p>}\n        <div className=\"overflow-x-auto rounded-lg border\">\n          <table className=\"w-full text-left text-sm\">\n            <thead className=\"bg-secondary\">\n              <tr>\n                {['Site', 'Gaffer', 'Lifts', 'Next check', 'Tag'].map((name) => (\n                  <th key={name} className=\"p-3 font-medium\">{name}</th>\n                ))}\n              </tr>\n            </thead>\n            <tbody className=\"divide-y\">\n              {scaffolds.map((row) => {\n                const date = nextCheck(row);\n                const tag = String(getFieldValue(row, 'Tag') ?? '');\n                return (\n                  <tr key={row.id}>\n                    <td className=\"p-3\">{getTitle(row)}</td>\n                    <td className=\"p-3\">{getFieldValue(row, 'Gaffer')}</td>\n                    <td className=\"p-3\">{getFieldNumber(row, 'Lifts')}</td>\n                    <td className=\"whitespace-nowrap p-3\">\n                      {date.split('-').reverse().join('/')}\n                      {date !== '' && date < today() && <span className=\"ml-2 font-semibold text-red-700\">Overdue</span>}\n                    </td>\n                    <td className=\"p-3\">\n                      {tag !== '' && <span className={`rounded px-2 py-1 text-xs font-medium ${TAG_STYLE[tag] ?? 'bg-secondary'}`}>{tag}</span>}\n                    </td>\n                  </tr>\n                );\n              })}\n            </tbody>\n          </table>\n        </div>\n      </section>\n\n      <section className=\"space-y-3\">\n        <h2 className=\"text-xl font-semibold\">Report a fault</h2>\n        <form onSubmit={report} className=\"space-y-3\">\n          <label className=\"block space-y-1\">\n            <span>Site</span>\n            <input className={input} required value={fault.site} onChange={set('site')} />\n          </label>\n          <label className=\"block space-y-1\">\n            <span>What is wrong</span>\n            <textarea className={input} required rows={3} value={fault.wrong} onChange={set('wrong')} />\n          </label>\n          <label className=\"block space-y-1\">\n            <span>Reported by</span>\n            <input className={input} required value={fault.name} onChange={set('name')} />\n          </label>\n          <label className=\"block space-y-1\">\n            <span>Phone</span>\n            <input className={input} required type=\"tel\" value={fault.phone} onChange={set('phone')} />\n          </label>\n          <button disabled={sending} className=\"rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50\">\n            {sending ? 'Sending...' : 'Send report'}\n          </button>\n          {reply !== '' && <p role=\"status\">{reply}</p>}\n        </form>\n      </section>\n    </main>\n  );\n}\n"
+              }
+            },
+            "main.tsx": {
+              "file": {
+                "contents": "import './index.css';\nimport React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n"
+              }
+            },
+            "index.css": {
+              "file": {
+                "contents": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n@layer base {\n  :root {\n    --background: 0 0% 100%;\n    --foreground: 240 10% 3.9%;\n    --card: 0 0% 100%;\n    --card-foreground: 240 10% 3.9%;\n    --primary: 240 5.9% 10%;\n    --primary-foreground: 0 0% 98%;\n    --secondary: 240 4.8% 95.9%;\n    --secondary-foreground: 240 5.9% 10%;\n    --muted: 240 4.8% 95.9%;\n    --muted-foreground: 240 3.8% 46.1%;\n    --border: 240 5.9% 90%;\n    --ring: 240 5.9% 10%;\n    --radius: 0.5rem;\n  }\n}\n\n@layer base {\n  * {\n    @apply border-border;\n  }\n  body {\n    @apply bg-background text-foreground;\n  }\n}\n"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

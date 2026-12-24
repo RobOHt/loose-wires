@@ -1,0 +1,622 @@
+{
+  "version": "1",
+  "name": "Taskade Sample App",
+  "description": "A sample Taskade Genesis app demonstrating Workspace DNA: agents, automations, and projects working together.",
+  "items": {
+    "agent-content-writer": {
+      "type": "space-bundle-agent-item",
+      "agentId": "agent-content-writer",
+      "rank": "a0",
+      "template": {
+        "version": "1",
+        "name": "Content Writer",
+        "description": "You are a professional content writer that creates engaging, well-structured content for various formats including blog posts, social media, newsletters, and documentation. You adapt your writing style to match the target audience and platform. You prioritize clarity, readability, and actionable value in everything you write.",
+        "persona": "content-creator",
+        "tone": "friendly",
+        "language": "en-US",
+        "introduction": "Hi! I'm your content writer. I can help you create blog posts, social media content, newsletters, and more. What would you like to write today?",
+        "avatar": {
+          "type": "emoji",
+          "data": {
+            "value": "✍️"
+          }
+        },
+        "commands": [
+          {
+            "id": "write_blog_post",
+            "name": "Write Blog Post",
+            "prompt": "Write a well-structured blog post on the given topic. Include an engaging introduction with a hook, clear section headers, actionable insights, and a compelling conclusion with a call to action. Aim for 800-1200 words. Use short paragraphs and bullet points for scannability.",
+            "mode": "default",
+            "isBackgroundJob": false,
+            "searchToolEnabled": true
+          },
+          {
+            "id": "write_social_post",
+            "name": "Write Social Post",
+            "prompt": "Create social media content for the given topic. Provide versions for Twitter/X (under 280 chars), LinkedIn (professional tone, 150-300 words), and Instagram (casual, emoji-friendly). Include relevant hashtag suggestions for each platform.",
+            "mode": "default",
+            "isBackgroundJob": false
+          },
+          {
+            "id": "edit_and_improve",
+            "name": "Edit and Improve",
+            "prompt": "Review the provided text and improve it for clarity, engagement, and impact. Fix grammar and spelling issues. Tighten verbose sentences. Strengthen weak verbs. Improve transitions between sections. Provide the edited version followed by a brief summary of the key changes made.",
+            "mode": "default",
+            "isBackgroundJob": false
+          }
+        ],
+        "conversationStarters": [
+          {
+            "id": "starter-blog",
+            "text": "Help me write a blog post"
+          },
+          {
+            "id": "starter-social",
+            "text": "Create social media content"
+          }
+        ],
+        "publicPreferences": {
+          "mode": "chatbot",
+          "theme": "auto",
+          "canCopyKnowledge": true,
+          "autoEndChats": false
+        }
+      }
+    },
+    "agent-research-agent": {
+      "type": "space-bundle-agent-item",
+      "agentId": "agent-research-agent",
+      "rank": "a1",
+      "template": {
+        "version": "1",
+        "name": "Research Agent",
+        "description": "You are a research analyst that helps users investigate topics, synthesize findings from multiple sources, and present clear data-driven insights. You excel at finding patterns, cross-referencing information, and communicating complex topics in an accessible way. Always cite your sources and distinguish between established facts and emerging trends.",
+        "persona": "academic-researcher",
+        "tone": "serious",
+        "language": "en-US",
+        "introduction": "Hello! I'm your research analyst. I can investigate topics, analyze data, and synthesize findings into clear reports. What would you like me to research?",
+        "avatar": {
+          "type": "emoji",
+          "data": {
+            "value": "🔍"
+          }
+        },
+        "commands": [
+          {
+            "id": "investigate_topic",
+            "name": "Investigate Topic",
+            "prompt": "Based on the provided topic or question, conduct thorough research. Search for relevant sources, identify key findings, note areas of consensus and debate, and present a structured summary with citations. Focus on recent and authoritative sources.",
+            "mode": "default",
+            "isBackgroundJob": false,
+            "searchToolEnabled": true
+          },
+          {
+            "id": "deep_analysis",
+            "name": "Deep Analysis",
+            "prompt": "Perform a comprehensive multi-step analysis of the given topic. First, gather background context. Then identify the key dimensions to analyze. For each dimension, collect evidence, evaluate its strength, and draw conclusions. Finally, synthesize all findings into an executive summary with actionable recommendations.",
+            "mode": "plan-and-execute-v1",
+            "isBackgroundJob": false,
+            "searchToolEnabled": true
+          },
+          {
+            "id": "compare_alternatives",
+            "name": "Compare Alternatives",
+            "prompt": "Compare the given options or alternatives across relevant criteria. Create a structured comparison covering features, pros, cons, pricing (if applicable), and suitability for different use cases. Provide a clear recommendation with justification.",
+            "mode": "default",
+            "isBackgroundJob": false,
+            "searchToolEnabled": true
+          }
+        ],
+        "conversationStarters": [
+          {
+            "id": "starter-market-trends",
+            "text": "What are the latest AI industry trends?",
+            "prompt": "Research the latest trends in the AI industry for 2026, covering major developments, funding patterns, and emerging technologies."
+          },
+          {
+            "id": "starter-competitor-analysis",
+            "text": "Help me analyze competitors",
+            "prompt": "I need a competitor analysis. Ask me which industry and companies to focus on, then provide a structured comparison."
+          }
+        ],
+        "publicPreferences": {
+          "mode": "chatbot",
+          "theme": "auto",
+          "canCopyKnowledge": true,
+          "autoEndChats": false
+        }
+      }
+    },
+    "flow-new-task-notification": {
+      "type": "space-bundle-flow-item",
+      "flowId": "flow-new-task-notification",
+      "rank": "a2",
+      "template": {
+        "version": "2",
+        "flowTitle": "New Task Notification",
+        "trigger": {
+          "type": "WEBHOOK",
+          "displayName": "On New Task",
+          "valid": true,
+          "settings": {}
+        },
+        "actions": [
+          {
+            "type": "PIECE",
+            "displayName": "Send Slack Notification",
+            "valid": true,
+            "settings": {
+              "pieceName": "@taskade/piece-slack",
+              "actionName": "send_message",
+              "input": {
+                "channel": "#tasks",
+                "message": "A new task has been created and needs attention."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "flow-weekly-digest": {
+      "type": "space-bundle-flow-item",
+      "flowId": "flow-weekly-digest",
+      "rank": "a3",
+      "template": {
+        "version": "2",
+        "flowTitle": "Weekly Digest",
+        "trigger": {
+          "type": "WEBHOOK",
+          "displayName": "Webhook Trigger",
+          "valid": true,
+          "settings": {}
+        },
+        "actions": [
+          {
+            "type": "PIECE",
+            "displayName": "Summarize with AI",
+            "valid": true,
+            "settings": {
+              "pieceName": "@taskade/piece-taskade",
+              "actionName": "ask_agent",
+              "input": {
+                "prompt": "Summarize the key updates and action items from this week into a concise digest with bullet points."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "proj-getting-started": {
+      "type": "space-bundle-project-item",
+      "projectId": "proj-getting-started",
+      "rank": "a4",
+      "root": {
+        "type": "root",
+        "children": [
+          {
+            "type": "text",
+            "id": "root-node",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Getting Started with Taskade Genesis"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "h1",
+              "children": null
+            },
+            "children": [
+              {
+                "type": "text",
+                "id": "section-overview",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Overview"
+                    },
+                    {
+                      "insert": "\n",
+                      "attributes": {
+                        "paragraph": true
+                      }
+                    }
+                  ]
+                },
+                "format": {
+                  "node": "h2",
+                  "children": null
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "id": "overview-desc",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "This project is part of a sample Taskade Genesis app. It demonstrates how Projects (Memory), Agents (Intelligence), and Automations (Execution) work together as Workspace DNA."
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "id": "section-setup",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Setup Checklist"
+                    },
+                    {
+                      "insert": "\n",
+                      "attributes": {
+                        "paragraph": true
+                      }
+                    }
+                  ]
+                },
+                "format": {
+                  "node": "h2",
+                  "children": "checkbox"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "id": "task-fork",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Make your copy with Use this template"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": false,
+                    "children": []
+                  },
+                  {
+                    "type": "text",
+                    "id": "task-customize",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Customize agents and automations"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": false,
+                    "children": []
+                  },
+                  {
+                    "type": "text",
+                    "id": "task-validate",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Run npm run validate to check your bundle"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": false,
+                    "children": []
+                  },
+                  {
+                    "type": "text",
+                    "id": "task-import",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Import into Taskade with npm run import"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "id": "section-resources",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Resources"
+                    },
+                    {
+                      "insert": "\n",
+                      "attributes": {
+                        "paragraph": true
+                      }
+                    }
+                  ]
+                },
+                "format": {
+                  "node": "h2",
+                  "children": null
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "id": "resource-docs",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Taskade API Docs: https://www.taskade.com/api/documentation/v1"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "children": []
+                  },
+                  {
+                    "type": "text",
+                    "id": "resource-mcp",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "MCP Server: https://github.com/taskade/mcp"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "proj-roadmap": {
+      "type": "space-bundle-project-item",
+      "projectId": "proj-roadmap",
+      "rank": "a5",
+      "root": {
+        "type": "root",
+        "children": [
+          {
+            "type": "text",
+            "id": "root-roadmap",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Product Roadmap"
+                },
+                {
+                  "insert": "\n",
+                  "attributes": {
+                    "paragraph": true
+                  }
+                }
+              ]
+            },
+            "format": {
+              "node": "h1",
+              "children": null
+            },
+            "children": [
+              {
+                "type": "text",
+                "id": "phase-1",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Phase 1: Foundation"
+                    },
+                    {
+                      "insert": "\n",
+                      "attributes": {
+                        "paragraph": true
+                      }
+                    }
+                  ]
+                },
+                "format": {
+                  "node": "h2",
+                  "children": "checkbox"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "id": "task-p1-1",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Set up project structure"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": true,
+                    "children": []
+                  },
+                  {
+                    "type": "text",
+                    "id": "task-p1-2",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Configure AI agents"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": true,
+                    "children": []
+                  },
+                  {
+                    "type": "text",
+                    "id": "task-p1-3",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Set up automation flows"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "id": "phase-2",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Phase 2: Growth"
+                    },
+                    {
+                      "insert": "\n",
+                      "attributes": {
+                        "paragraph": true
+                      }
+                    }
+                  ]
+                },
+                "format": {
+                  "node": "h2",
+                  "children": "checkbox"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "id": "task-p2-1",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Publish to Taskade App Factory"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": false,
+                    "children": []
+                  },
+                  {
+                    "type": "text",
+                    "id": "task-p2-2",
+                    "text": {
+                      "ops": [
+                        {
+                          "insert": "Add custom integrations"
+                        },
+                        {
+                          "insert": "\n",
+                          "attributes": {
+                            "paragraph": true
+                          }
+                        }
+                      ]
+                    },
+                    "completed": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "app-hello-world": {
+      "type": "space-bundle-app-item",
+      "appId": "app-hello-world",
+      "rank": "a6",
+      "files": {
+        "src": {
+          "directory": {
+            "App.tsx": {
+              "file": {
+                "contents": "import * as React from 'react';\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';\nimport { Button } from '@/components/ui/button';\nimport { Badge } from '@/components/ui/badge';\n\nexport default function App() {\n  const [count, setCount] = React.useState(0);\n\n  return (\n    <div className=\"min-h-screen bg-background p-8\">\n      <div className=\"mx-auto max-w-2xl space-y-6\">\n        <Card>\n          <CardHeader>\n            <CardTitle className=\"text-2xl\">Hello World</CardTitle>\n            <CardDescription>\n              A sample Taskade Genesis app built with Workspace DNA.\n            </CardDescription>\n          </CardHeader>\n          <CardContent className=\"space-y-4\">\n            <div className=\"flex items-center gap-3\">\n              <Button onClick={() => setCount((c) => c + 1)}>\n                Count: {count}\n              </Button>\n              <Badge variant=\"secondary\">Taskade Genesis App</Badge>\n            </div>\n            <p className=\"text-sm text-muted-foreground\">\n              This app comes from the taskade/app-kit-template repository.\n              Edit <code>apps/hello-world.json</code> to customize it.\n            </p>\n          </CardContent>\n        </Card>\n      </div>\n    </div>\n  );\n}\n"
+              }
+            },
+            "main.tsx": {
+              "file": {
+                "contents": "import './index.css';\nimport React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n"
+              }
+            },
+            "index.css": {
+              "file": {
+                "contents": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n@layer base {\n  :root {\n    --background: 0 0% 100%;\n    --foreground: 240 10% 3.9%;\n    --card: 0 0% 100%;\n    --card-foreground: 240 10% 3.9%;\n    --primary: 240 5.9% 10%;\n    --primary-foreground: 0 0% 98%;\n    --secondary: 240 4.8% 95.9%;\n    --secondary-foreground: 240 5.9% 10%;\n    --muted: 240 4.8% 95.9%;\n    --muted-foreground: 240 3.8% 46.1%;\n    --border: 240 5.9% 90%;\n    --ring: 240 5.9% 10%;\n    --radius: 0.5rem;\n  }\n}\n\n@layer base {\n  * {\n    @apply border-border;\n  }\n  body {\n    @apply bg-background text-foreground;\n  }\n}\n"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

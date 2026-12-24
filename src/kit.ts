@@ -195,8 +195,9 @@ function valueFix(fields: Obj, key: string, value: Json): string | null {
 
 /** Places where the product's own exports hold the id of another item. */
 const REF_PATHS: [RegExp, ItemKind][] = [
-  [/\.settings\.input\.projectId\.id$/, "project"],
-  [/\.settings\.input\.agentId\.id$/, "agent"],
+  // An export wraps the id in an object. A kit made by hand often has the plain id.
+  [/\.settings\.input\.projectId(\.id)?$/, "project"],
+  [/\.settings\.input\.agentId(\.id)?$/, "agent"],
   [/^\.toolbox\[\d+\]\.config\.flowId\.id$/, "automation"],
   [/^\.addToKnowledgeProjectVariables\[\d+\]\.id$/, "project"],
 ];
@@ -261,7 +262,9 @@ export function kitFromBundle(raw: unknown, file = "workspace.json"): Kit {
   if (isObj(bundle) && isObj(bundle.item)) bundle = bundle.item;
   if (isObj(bundle) && isObj(bundle.bundleData)) bundle = bundle.bundleData;
   if (!isObj(bundle) || !isObj(bundle.items)) throw new Error('not an App Kit bundle, because it has no "items"');
-  const kit = emptyKit("ids", str(bundle.name) || "App Kit");
+  // A bundle that the template built has ids such as proj-roadmap. An export has ids such as Pj8sK2nV4wQx6ZbE.
+  const byHand = Object.keys(bundle.items).some((id) => id.startsWith(PREFIX.project) || id.startsWith(PREFIX.app));
+  const kit = emptyKit(byHand ? "names" : "ids", str(bundle.name) || "App Kit");
   for (const [key, item] of Object.entries(bundle.items)) {
     if (!isObj(item)) continue;
     const at = `${file} › ${key}`;
@@ -313,7 +316,9 @@ export function kitFromFiles(input: Map<string, string>): Kit {
   const naming = isObj(manifest) && manifest.formatVersion != null ? "names" : "ids";
   // Kits exported with `npm run export` keep their ids, and the manifest lists them.
   const exported = isObj(manifest) && isObj(manifest.exportedItems) ? new Set(Object.keys(manifest.exportedItems)) : new Set();
-  const idFor = (kind: ItemKind, stem: string) => (naming === "ids" || exported.has(stem) ? stem : PREFIX[kind] + stem);
+  // The patched template builds the app as "default". Its own script says so.
+  const fixed = /'apps' \? 'default'/.test(files.get("scripts/assemble.ts") ?? "");
+  const idFor = (kind: ItemKind, stem: string) => (naming === "ids" || exported.has(stem) ? stem : kind === "app" && fixed ? "default" : PREFIX[kind] + stem);
 
   const kit = emptyKit(naming, isObj(manifest) ? str(manifest.name) || "App Kit" : "App Kit");
   for (const [folder, kind] of FOLDERS)

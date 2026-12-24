@@ -47,6 +47,9 @@ describe("a kit made by hand", () => {
     expect(report.wires.every((wire) => wire.ok)).toBe(true);
     expect(report.wires.map((wire) => `${wire.from} ${wire.label} ${wire.to}`).sort()).toEqual(["agent-helper knows proj-nets", "app-nets reads proj-nets", "app-nets saves to proj-nets"]);
   });
+  it("has nothing loose when it comes from the patched template", () => {
+    expect(kit({ "scripts/assemble.ts": "return kind.dir === 'apps' ? 'default' : name" }).findings).toEqual([]);
+  });
   it("explains a file name used in place of an id", () => {
     expect(one(kit({}, { "App.tsx": APP.replace('"proj-nets"', '"nets"') }), "missing-project")).toContain('Use "proj-nets"');
   });

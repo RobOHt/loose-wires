@@ -91,7 +91,8 @@ function closest<T>(wanted: string, options: T[], name: (option: T) => string): 
   return score <= Math.max(1, Math.floor(target.length / 3)) ? best : undefined;
 }
 
-const stem = (file: string) => file.replace(/^.*\//, "").replace(/\.json$/, "");
+/** The file name behind an item, from its path or, in a built bundle, from its id. */
+const stem = (file: string) => file.replace(/^.* › /, "").replace(/^.*\//, "").replace(/\.json$/, "").replace(/^(proj|template|agent|flow|team|app)-/, "");
 const list = (names: string[], most = 6) => (names.length > most ? `${names.slice(0, most).join(", ")} and ${names.length - most} more` : names.join(", "));
 
 export function check(kit: Kit): Report {
@@ -159,7 +160,7 @@ export function check(kit: Kit): Report {
     const byFile = options.find((option) => stem(option.file) === id || option.name === id);
     const near = byFile ?? closest(id, options, (option) => option.id) ?? closest(id, options, (option) => stem(option.file)) ?? closest(id, options, (option) => option.name);
     if (byFile && kit.naming === "names")
-      return `Use "${byFile.id}". The file is ${byFile.file}, and the build puts "${byFile.id.slice(0, byFile.id.length - stem(byFile.file).length)}" before its name.`;
+      return `Use "${byFile.id}". The build puts "${byFile.id.slice(0, byFile.id.length - stem(byFile.file).length)}" before the file name, and the import replaces only the full id.`;
     if (near) return `Did you mean "${near.id}" (${near.name})?`;
     if (options.length === 0) return `The kit holds no ${NOUN[kind]}. Add it, or take this out.`;
     return `The kit holds ${list(options.map((option) => `"${option.id}" (${option.name})`), 4)}.`;
@@ -301,8 +302,15 @@ export function check(kit: Kit): Report {
     }
   }
 
-  return { kit, findings: findings.sort((a, b) => Number(a.level === "look") - Number(b.level === "look")), wires: unique(wires), unread, uses };
+  return { kit, findings: findings.sort((a, b) => rank(a) - rank(b)), wires: unique(wires), unread, uses };
 }
+
+/** The faults that take the whole app away come first, and the ones to look at come last. */
+const FIRST: Rule[] = ["field-shape", "app-id", "missing-entry", "missing-import", "unplugged-app", "missing-project"];
+const rank = (finding: Finding) => {
+  const place = FIRST.indexOf(finding.rule);
+  return (finding.level === "look" ? 100 : 0) + (place < 0 ? FIRST.length : place);
+};
 
 const article = (kind: ItemKind) => (/^[aeiou]/.test(NOUN[kind]) ? `an ${NOUN[kind]}` : `a ${NOUN[kind]}`);
 

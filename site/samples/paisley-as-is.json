@@ -1,0 +1,355 @@
+{
+  "version": "1",
+  "name": "Scaffolds Up",
+  "description": "Scaffold check dates and site fault reports for a scaffold hire firm in Paisley.",
+  "items": {
+    "proj-scaffolds-up": {
+      "type": "space-bundle-project-item",
+      "projectId": "proj-scaffolds-up",
+      "rank": "a0",
+      "root": {
+        "type": "root",
+        "fields": {
+          "@gaffer": {
+            "type": "string",
+            "displayName": "Gaffer"
+          },
+          "@lifts": {
+            "type": "number",
+            "displayName": "Lifts"
+          },
+          "@nextCheck": {
+            "type": "DateTime",
+            "displayName": "Next check"
+          },
+          "@tag": {
+            "type": "Select",
+            "displayName": "Tag",
+            "options": [
+              {
+                "id": "green",
+                "name": "Green"
+              },
+              {
+                "id": "amber",
+                "name": "Amber"
+              },
+              {
+                "id": "red",
+                "name": "Red"
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "scaffolds-up-root",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Scaffolds Up"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": [
+              {
+                "type": "text",
+                "id": "scaffold-1",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Corrie Vennel flats"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "attributes": {
+                  "@gaffer": "Shug Mulgrew",
+                  "@lifts": 5,
+                  "@nextCheck": "2027-01-19",
+                  "@tag": "green"
+                },
+                "children": []
+              },
+              {
+                "type": "text",
+                "id": "scaffold-2",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Old Tannery gable"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "attributes": {
+                  "@gaffer": "Denise Affleck",
+                  "@lifts": 3,
+                  "@nextCheck": "2027-01-15",
+                  "@tag": "amber"
+                },
+                "children": []
+              },
+              {
+                "type": "text",
+                "id": "scaffold-3",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Thistlebank school roof"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "attributes": {
+                  "@gaffer": "Shug Mulgrew",
+                  "@lifts": 2,
+                  "@nextCheck": "2027-01-20",
+                  "@tag": "green"
+                },
+                "children": []
+              },
+              {
+                "type": "text",
+                "id": "scaffold-4",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Lochan Court stairwell"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "attributes": {
+                  "@gaffer": "Tam Breadie",
+                  "@lifts": 7,
+                  "@nextCheck": "2027-01-14",
+                  "@tag": "red"
+                },
+                "children": []
+              },
+              {
+                "type": "text",
+                "id": "scaffold-5",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Braeside manse chimney"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "attributes": {
+                  "@gaffer": "Denise Affleck",
+                  "@lifts": 4,
+                  "@nextCheck": "2027-01-20",
+                  "@tag": "green"
+                },
+                "children": []
+              },
+              {
+                "type": "text",
+                "id": "scaffold-6",
+                "text": {
+                  "ops": [
+                    {
+                      "insert": "Harelaw Mill frontage"
+                    },
+                    {
+                      "insert": "\n"
+                    }
+                  ]
+                },
+                "attributes": {
+                  "@gaffer": "Tam Breadie",
+                  "@lifts": 6,
+                  "@nextCheck": "2027-01-18",
+                  "@tag": "amber"
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "preferences": {
+        "defaultView": "table"
+      }
+    },
+    "agent-scaffold-helper": {
+      "type": "space-bundle-agent-item",
+      "agentId": "agent-scaffold-helper",
+      "rank": "a1",
+      "template": {
+        "version": "1",
+        "name": "Scaffold Helper",
+        "description": "You answer questions about the Scaffolds Up list for a small scaffold hire firm in Paisley. Use only what is in the list. Keep answers short and plain. Never guess a date, a tag or a site.",
+        "language": "en-GB",
+        "introduction": "Ask me what's on red, or what's due a check next.",
+        "commands": [
+          {
+            "id": "on_red",
+            "name": "What's on red",
+            "mode": "default",
+            "prompt": "List every scaffold in Scaffolds Up whose Tag is Red. For each one give the site, gaffer, lifts and next check date. If none are Red, say so plainly. Use only the list and do not guess anything that is missing."
+          },
+          {
+            "id": "due_next",
+            "name": "Due a check next",
+            "mode": "default",
+            "prompt": "List the scaffolds in Scaffolds Up in order of Next check date, soonest first, with site, gaffer, date and tag. Dates are day/month/year in the UK. Say which are overdue if you know today's date, and point out any row with no date."
+          }
+        ],
+        "conversationStarters": [
+          {
+            "id": "red",
+            "text": "What's on red?"
+          },
+          {
+            "id": "next",
+            "text": "What's due a check next?"
+          }
+        ],
+        "variables": {
+          "proj-scaffolds-up": {
+            "id": "proj-scaffolds-up",
+            "rank": "a0",
+            "type": "string"
+          }
+        },
+        "addToKnowledgeProjectVariables": [
+          {
+            "id": "proj-scaffolds-up",
+            "type": "agent-template-variable-input-type"
+          }
+        ]
+      }
+    },
+    "flow-new-fault-email": {
+      "type": "space-bundle-flow-item",
+      "flowId": "flow-new-fault-email",
+      "rank": "a2",
+      "template": {
+        "version": "2",
+        "flowTitle": "New site fault: email Rab",
+        "trigger": {
+          "type": "PIECE_TRIGGER",
+          "displayName": "Task added to Site Faults",
+          "valid": true,
+          "settings": {
+            "pieceName": "@taskade/piece-taskade",
+            "triggerName": "task.added",
+            "input": {
+              "projectId": "proj-site-faults"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "PIECE",
+            "displayName": "Email Rab",
+            "valid": true,
+            "settings": {
+              "pieceName": "@taskade/piece-gmail",
+              "actionName": "sendEmail",
+              "input": {
+                "to": [
+                  "rab@example.com"
+                ],
+                "subject": "New site fault",
+                "bodyText": "A new fault has been reported. Open the Site Faults list in Taskade to see the site and what is wrong."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "proj-site-faults": {
+      "type": "space-bundle-project-item",
+      "projectId": "proj-site-faults",
+      "rank": "a3",
+      "root": {
+        "type": "root",
+        "fields": {
+          "@wrong": {
+            "type": "string",
+            "displayName": "What is wrong"
+          },
+          "@reportedBy": {
+            "type": "string",
+            "displayName": "Reported by"
+          },
+          "@phone": {
+            "type": "string",
+            "displayName": "Phone"
+          }
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "site-faults-root",
+            "text": {
+              "ops": [
+                {
+                  "insert": "Site Faults"
+                },
+                {
+                  "insert": "\n"
+                }
+              ]
+            },
+            "children": []
+          }
+        ]
+      },
+      "preferences": {
+        "defaultView": "table"
+      }
+    },
+    "app-scaffolds-up": {
+      "type": "space-bundle-app-item",
+      "appId": "app-scaffolds-up",
+      "rank": "a4",
+      "files": {
+        "src": {
+          "directory": {
+            "App.tsx": {
+              "file": {
+                "contents": "import * as React from 'react';\nimport { useLiveNodes } from '@/hooks/use-live-nodes';\nimport { createNode } from '@/lib/genesis-data';\nimport { FAULTS_PROJECT_ID, SCAFFOLDS_PROJECT_ID } from './projects';\n\n// A column value can be keyed by field path, field id or column name.\nfunction read(node: any, id: string, name: string): string {\n  let value =\n    node.fieldValues?.['/attributes/' + id] ?? node.fieldValues?.[name] ?? node.attributes?.[id];\n  if (value && typeof value === 'object') value = value.start?.date ?? value.name;\n  return value === undefined || value === null ? '' : String(value);\n}\n\nfunction title(node: any): string {\n  const value = node.fieldValues?.['/text'] ?? node.title ?? node.text;\n  if (typeof value === 'string') return value.trim();\n  return (value?.ops ?? []).map((op: any) => op.insert).join('').trim();\n}\n\n// 2027-01-19 -> 19/01/2027\nfunction ukDate(value: string): string {\n  const m = value.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);\n  return m ? m[3] + '/' + m[2] + '/' + m[1] : value;\n}\n\nconst TAG_COLOURS: Record<string, string> = {\n  green: 'bg-green-100 text-green-900',\n  amber: 'bg-amber-100 text-amber-900',\n  red: 'bg-red-100 text-red-900',\n};\n\nconst EMPTY = { site: '', wrong: '', by: '', phone: '' };\nconst FIELDS = [\n  ['site', 'Site'],\n  ['wrong', 'What is wrong'],\n  ['by', 'Reported by'],\n  ['phone', 'Phone'],\n] as const;\n\nfunction FaultForm() {\n  const [form, setForm] = React.useState(EMPTY);\n  const [status, setStatus] = React.useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');\n\n  async function send(event: React.FormEvent) {\n    event.preventDefault();\n    setStatus('sending');\n    try {\n      await createNode(FAULTS_PROJECT_ID, {\n        '/text': form.site,\n        'What is wrong': form.wrong,\n        'Reported by': form.by,\n        Phone: form.phone,\n      });\n      setForm(EMPTY);\n      setStatus('sent');\n    } catch {\n      setStatus('failed');\n    }\n  }\n\n  return (\n    <form onSubmit={send} className=\"space-y-3\">\n      <h2 className=\"text-xl font-semibold\">Report a fault</h2>\n      {FIELDS.map(([key, label]) => (\n        <label key={key} className=\"block text-sm\">\n          {label}\n          <input\n            required\n            type={key === 'phone' ? 'tel' : 'text'}\n            value={form[key]}\n            onChange={(e) => setForm({ ...form, [key]: e.target.value })}\n            className=\"mt-1 block w-full rounded-md border bg-background p-2\"\n          />\n        </label>\n      ))}\n      <button disabled={status === 'sending'} className=\"rounded-md bg-primary px-4 py-2 text-primary-foreground\">\n        {status === 'sending' ? 'Sending...' : 'Send'}\n      </button>\n      {status === 'sent' && <p>Fault sent. Thank you.</p>}\n      {status === 'failed' && <p className=\"text-red-700\">That did not send. Please try again or ring us.</p>}\n    </form>\n  );\n}\n\nexport default function App() {\n  const { nodes } = useLiveNodes(SCAFFOLDS_PROJECT_ID);\n  const rows = (nodes ?? []).filter((node: any) => title(node) !== 'Scaffolds Up');\n\n  return (\n    <main className=\"mx-auto max-w-3xl space-y-8 p-4\">\n      <section className=\"space-y-3\">\n        <h1 className=\"text-2xl font-bold\">Scaffolds Up</h1>\n        {rows.length === 0 && <p className=\"text-muted-foreground\">No scaffolds to show.</p>}\n        <div className=\"overflow-x-auto\">\n          <table className=\"w-full text-left text-sm\">\n            <thead>\n              <tr className=\"border-b\">\n                {['Site', 'Gaffer', 'Lifts', 'Next check', 'Tag'].map((h) => (\n                  <th key={h} className=\"p-2\">{h}</th>\n                ))}\n              </tr>\n            </thead>\n            <tbody>\n              {rows.map((node: any) => {\n                const tag = read(node, '@tag', 'Tag').toLowerCase();\n                return (\n                  <tr key={node.id} className=\"border-b\">\n                    <td className=\"p-2\">{title(node)}</td>\n                    <td className=\"p-2\">{read(node, '@gaffer', 'Gaffer')}</td>\n                    <td className=\"p-2\">{read(node, '@lifts', 'Lifts')}</td>\n                    <td className=\"p-2\">{ukDate(read(node, '@nextCheck', 'Next check'))}</td>\n                    <td className=\"p-2\">\n                      <span className={'rounded px-2 py-1 capitalize ' + (TAG_COLOURS[tag] ?? '')}>{tag}</span>\n                    </td>\n                  </tr>\n                );\n              })}\n            </tbody>\n          </table>\n        </div>\n      </section>\n      <FaultForm />\n    </main>\n  );\n}\n"
+              }
+            },
+            "index.css": {
+              "file": {
+                "contents": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n@layer base {\n  :root {\n    --background: 0 0% 100%;\n    --foreground: 240 10% 3.9%;\n    --card: 0 0% 100%;\n    --card-foreground: 240 10% 3.9%;\n    --primary: 240 5.9% 10%;\n    --primary-foreground: 0 0% 98%;\n    --secondary: 240 4.8% 95.9%;\n    --secondary-foreground: 240 5.9% 10%;\n    --muted: 240 4.8% 95.9%;\n    --muted-foreground: 240 3.8% 46.1%;\n    --border: 240 5.9% 90%;\n    --ring: 240 5.9% 10%;\n    --radius: 0.5rem;\n  }\n}\n\n@layer base {\n  * {\n    @apply border-border;\n  }\n  body {\n    @apply bg-background text-foreground;\n  }\n}\n"
+              }
+            },
+            "main.tsx": {
+              "file": {
+                "contents": "import './index.css';\nimport React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n"
+              }
+            },
+            "projects.ts": {
+              "file": {
+                "contents": "// The two Taskade lists this page uses. If the page shows no rows after an import,\n// put each list's project id (the last part of its address in Taskade) here.\nexport const SCAFFOLDS_PROJECT_ID = 'proj-scaffolds-up';\nexport const FAULTS_PROJECT_ID = 'proj-site-faults';\n"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
