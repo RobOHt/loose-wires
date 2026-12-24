@@ -43,7 +43,12 @@ async function walk(page: Page, name: string, phone: boolean) {
   ok(`${name}: seven apps do not open, one import is refused, twelve apps open`, [/Does not open/g, /Import refused/g, /Opens/g].map((word) => captions.match(word)?.length).join() === "7,1,12", captions);
   ok(`${name}: three live screenshots load`, await page.locator(".shot img").evaluateAll((images) => images.length === 3 && images.every((image) => (image as HTMLImageElement).naturalWidth > 600)));
   ok(`${name}: nothing sticks out sideways`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  if (shots) await page.screenshot({ path: join(shots, `${name}-top.png`) });
+  if (shots) {
+    // The whole opening on a desk, and what fits the screen on a phone.
+    const hero = await page.locator(".hero").boundingBox();
+    const size = page.viewportSize()!;
+    await page.screenshot({ path: join(shots, `${name}-top.png`), ...(phone ? {} : { fullPage: true, clip: { x: 0, y: 0, width: size.width, height: Math.ceil(hero!.y + hero!.height + 24) } }) });
+  }
 
   await (phone ? page.locator('nav a[href="#check"]').tap() : page.locator('nav a[href="#check"]').click());
   ok(`${name}: the first sample opens by itself with three loose wires`, await settle(/3 loose wires/), await verdict().catch(() => "no verdict"));
